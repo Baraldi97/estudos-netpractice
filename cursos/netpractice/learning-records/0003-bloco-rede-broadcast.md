@@ -1,0 +1,11 @@
+# LR-0003: Ainda confunde a máscara com o endereço de rede
+
+- Data: 2026-12-03
+- Tipo: lacuna observada
+- Status: ativo
+
+Na parada p2 da Aula 0003 (IP 10.8.3.140/26), respondeu 192 para o tamanho do bloco, 255.255.255.192 para a rede e 192 para o broadcast. Ou seja: reconhece o octeto que interessa da máscara (192), mas usa o valor da máscara como resposta nos três campos. Não fez 256 − 192 para achar o bloco, tratou a máscara como endereço de rede e tomou o começo do bloco seguinte (192) como broadcast, sem o prefixo 10.8.3.
+
+**Evidência:** print da parada enviado no chat, primeira tentativa, todos os campos marcados como errados.
+
+**Implicações:** o tamanho do bloco é pré-requisito de todas as regras dos níveis 6 a 10 (bloco por fio, rota que cobre o destino, sobreposição). Antes de avançar, reforçar "rede = endereço onde começa o bloco que contém o IP; broadcast = último endereço antes do próximo bloco; máscara é a régua, não o endereço", com vários exercícios de cabeça. Corresponde à aula 3 do mapa do curso (rede, broadcast, faixa), condensada na cena 2 da Aula 0003. Conferir se a segunda tentativa saiu certa antes de decidir.
