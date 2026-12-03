@@ -197,6 +197,11 @@ button.bit { padding: 0; min-width: 0; }
 .netsim svg .no circle, .netsim svg .no rect { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
 .netsim svg text { fill: var(--fg); font-family: var(--serif); font-size: 13px; }
 .netsim svg text.ip { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.netsim svg text, .topo-svg text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+@media (max-width: 560px) {
+  .netsim svg text { font-size: 19px; }
+  .netsim svg text.ip { font-size: 15px; }
+}
 .netsim .nos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .8rem; margin: .6rem 0; }
 .netsim .no-card { border: 1px solid var(--rule); border-radius: 4px; padding: .5rem .7rem; font-size: .95rem; }
 .netsim .no-card h4 { margin: 0 0 .3rem; font-weight: 400; }
@@ -209,6 +214,67 @@ button.bit { padding: 0; min-width: 0; }
 .netsim .objetivos li { margin: .2rem 0; }
 .netsim .log { font-family: var(--mono); font-size: .8rem; color: var(--muted); max-height: 12rem; overflow: auto; white-space: pre-wrap;
   border-top: 1px solid var(--rule); padding-top: .4rem; margin-top: .4rem; }
+
+/* Topologia animada das cenas (topo.js) */
+.topo-svg { width: 100%; height: auto; max-height: 20rem; display: block; overflow: visible; }
+.topo-svg .tenl { stroke: var(--rule); stroke-width: 2.5; transition: stroke .3s, stroke-width .3s; }
+.topo-svg .tenl.ativo { stroke: var(--fg); stroke-width: 3.5; }
+.topo-svg .tenl.falha { stroke: var(--erro); stroke-dasharray: 6 5; }
+.topo-svg .forma { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; transition: stroke .3s, stroke-width .3s, fill .3s; }
+.topo-svg .tno.ativo .forma { stroke-width: 3.5; }
+.topo-svg .tno.ok .forma { stroke: var(--ok); stroke-width: 3; }
+.topo-svg .tno.falha .forma { stroke: var(--erro); stroke-width: 3; }
+.topo-svg .tno.pista .forma { stroke-dasharray: 4 3; stroke-width: 3; }
+.topo-svg .tno.apagado { opacity: .35; }
+.topo-svg text { fill: var(--fg); font-family: var(--serif); }
+.topo-svg text.nome { font-size: 17px; }
+.topo-svg .tno.internet text.nome, .topo-svg .tno.switch text.nome { font-size: 16px; }
+.topo-svg text.sub { font-family: var(--mono); font-size: 14px; fill: var(--muted); }
+.topo-svg .tno.ok text.sub, .topo-svg .tno.falha text.sub, .topo-svg .tno.ativo text.sub, .topo-svg .tno.pista text.sub { fill: var(--fg); }
+.topo-svg text.selo { font-size: 22px; font-weight: 600; font-family: var(--mono); }
+.topo-svg text.selo.ok { fill: var(--ok); }
+.topo-svg text.selo.falha { fill: var(--erro); }
+.topo-svg text.rotulo-enl { font-family: var(--mono); font-size: 13px; fill: var(--rede); }
+.topo-svg .pacote { fill: var(--fg); transition: transform .6s ease, opacity .3s; }
+.topo-svg .pacote.volta { fill: var(--muted); }
+@media (max-width: 560px) {
+  .topo-svg text.nome { font-size: 26px; }
+  .topo-svg .tno.internet text.nome, .topo-svg .tno.switch text.nome { font-size: 21px; }
+  .topo-svg text.sub { font-size: 20px; }
+  .topo-svg text.rotulo-enl { font-size: 15px; }
+  .topo-svg text.selo { font-size: 30px; }
+}
+.topo-svg .bolha { fill: none; stroke: var(--rede); stroke-width: 1.5; stroke-dasharray: 5 4; transition: opacity .4s; }
+
+/* Régua de um octeto (topo.js) */
+.regua { position: relative; padding: 2.2rem 0 1.6rem; margin: .5rem 0; font-family: var(--mono); }
+.regua-trilho { position: relative; height: 2.4rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--bg); }
+.regua-bloco { position: absolute; top: 0; bottom: 0; border-right: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; font-size: .8rem; overflow: hidden; transition: background .3s; }
+.regua-bloco span { white-space: nowrap; padding: 0 .2rem; }
+.regua-bloco.usado { background: var(--rede-bg); color: var(--rede); border-right: 2px solid var(--rede); }
+.regua-bloco.atual { background: var(--rede-bg); color: var(--rede); outline: 2px solid var(--rede); outline-offset: -2px; }
+.regua-bloco.choque { background: transparent; outline: 2px solid var(--erro); outline-offset: -2px; color: var(--erro); }
+.regua-marca { position: absolute; top: -1.6rem; bottom: -.2rem; width: 0; border-left: 2px solid var(--host); }
+.regua-marca span { position: absolute; top: -.2rem; left: .25rem; color: var(--host); font-size: .9rem; white-space: nowrap; }
+.regua-ticks { position: relative; height: 1.2rem; font-size: .72rem; color: var(--muted); }
+.regua-ticks span { position: absolute; top: .2rem; transform: translateX(-50%); }
+.regua-chave { position: absolute; top: .2rem; height: 1.6rem; border: 2px solid var(--fg); border-bottom: 0; border-radius: 4px 4px 0 0; text-align: center; font-size: .85rem; }
+.regua-chave span { position: relative; top: -1.1rem; background: var(--bg); padding: 0 .4rem; }
+
+/* Elementos de cena compartilhados */
+.cena-linhas { display: grid; gap: .35rem; margin: .6rem 0 0; font-size: 1.05rem; }
+.cena-linhas .mono { font-size: 1rem; }
+.tabela-rotas { font-family: var(--mono); font-size: .95rem; border-collapse: collapse; margin: .4rem 0; }
+.tabela-rotas td, .tabela-rotas th { padding: .15rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; }
+.tabela-rotas th { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--muted); }
+.tabela-rotas tr.ok td { color: var(--ok); }
+.tabela-rotas tr.ativo td { background: var(--bg-2); font-weight: 600; }
+.tabela-rotas tr.falha td { color: var(--erro); text-decoration: line-through; }
+.grade-rotas { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+@media (max-width: 560px) {
+  .tabela-rotas { font-size: .78rem; }
+  .tabela-rotas td, .tabela-rotas th { padding: .15rem .3rem; }
+}
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print {

@@ -23,6 +23,7 @@ A defesa sorteia 3 níveis entre 6 e 10 (aba Evaluation da interface), com 15 mi
 ## Aulas prontas e o que destravam
 - Aula 0001, binário e IPv4 (`lessons/0001-binario-e-ipv4/`): base para todos os níveis; sozinha não resolve nenhum. Junto com as aulas 2 a 4, destrava os níveis 1 e 2.
 - Aula 0002, máscara e CIDR (`lessons/0002-mascara-e-cidr/`): ler a máscara do nível 2 em diante e reconhecer máscara inválida. Referência: `reference/mascaras.html`.
+- Aula 0003, níveis 6 a 10: as regras e o método (`lessons/0003-niveis-6-a-10/`), pedida pelo Rodrigo em 2026-12-03 como visão de conjunto da defesa. Condensa as aulas 3, 4 e 6 a 12 do mapa em 10 cenas (cerca de 10 min, acima do limite de 6 min a pedido dele), só com redes inventadas. Cobre: tamanho do bloco (rede, broadcast, faixa), sub-rede por fio e switch, rota e next hop vizinho, primeira rota que casa, ida e volta, Internet (RFC 1918, sem default, rota explícita de volta), divisão de bloco sem sobreposição e o método de diagnóstico. Destrava os níveis 6 a 10 (6: regras 1, 2 e 4; 7: regras 1 a 3 e sobreposição; 8 a 10: tudo, com o 10 quase só diagnóstico). Componente novo: `assets/topo.js` (topologia animada e régua de octeto).
 
 ## Níveis resolvidos sozinho
 _(registrar aqui só com evidência: nível, data, tempo, se precisou de ajuda)_

@@ -252,9 +252,9 @@
     net = JSON.parse(JSON.stringify(net));
     container.innerHTML = "";
     container.classList.add("netsim");
-    var W = 600, H = 260;
+    var W = 600, H = 280;
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Topologia da rede" });
-    function pos(no) { return { x: 40 + (no.x / 100) * (W - 80), y: 30 + (no.y / 100) * (H - 70) }; }
+    function pos(no) { return { x: 70 + (no.x / 100) * (W - 140), y: 30 + (no.y / 100) * (H - 90) }; }
     net.enlaces.forEach(function (e) {
       var a = net.ifs.find(function (i) { return i.id === e[0]; });
       var b = net.ifs.find(function (i) { return i.id === e[1]; });
@@ -327,7 +327,15 @@
     function atualizarRotulos() {
       net.nos.forEach(function (no) {
         var ips = net.ifs.filter(function (i) { return i.no === no.id && i.ip; }).map(function (i) { return i.ip; });
-        rotulosIp[no.id].textContent = no.tipo === "switch" ? "" : ips.join("  ");
+        var alvo = rotulosIp[no.id];
+        while (alvo.firstChild) alvo.removeChild(alvo.firstChild);
+        if (no.tipo === "switch") return;
+        ips.forEach(function (ip, i) {
+          // um IP por linha: roteador com várias interfaces não sobrepõe os rótulos
+          var t = svgEl("tspan", { x: alvo.getAttribute("x"), dy: i ? "1.15em" : 0 });
+          t.textContent = ip;
+          alvo.appendChild(t);
+        });
       });
     }
     function nome(id) { return net.nos.find(function (n) { return n.id === id; }).nome; }

@@ -1,0 +1,783 @@
+{
+ "id": "0003-niveis-6-a-10",
+ "numero": "0003",
+ "titulo": "Níveis 6 a 10: as regras e o método",
+ "voz": "pt-BR-FranciscaNeural",
+ "rate": "+0%",
+ "fechamento": {
+  "seguir": "Você acertou todas as paradas de primeira. Próximo passo: abrir os níveis 6 a 10 no simulador oficial, um de cada vez, com cronômetro de 5 minutos e sem calculadora.",
+  "reforcar": "Alguma parada exigiu segunda tentativa. Antes dos níveis oficiais, reveja a cena de cada parada que você errou e refaça os dois exercícios do simulador (zere os resultados e tente acertar de primeira)."
+ },
+ "cenas": [
+  {
+   "id": "cena-01",
+   "titulo": "O que os níveis 6 a 10 têm em comum",
+   "narracao": "Na defesa, a aba Evaluation sorteia três níveis entre o seis e o dez, e você tem quinze minutos para os três. Dá uns cinco minutos por nível. Parece pouco, mas esses cinco níveis são variações das mesmas quatro regras. Primeira: cada fio é uma sub-rede, com um bloco só dela, sem invadir o bloco das outras. Segunda: quem não é vizinho só é alcançado por uma rota, que aponta para o próximo roteador. Terceira: todo objetivo é testado na ida e na volta. Quarta: a Internet só fala com endereço público, e precisa de uma rota de volta até você. Por cima das quatro regras, um método: ler a rede, seguir o pacote e achar a primeira falha. Nesta aula eu uso só redes inventadas, no mesmo estilo dos níveis. Não é a resposta de nenhum deles. É o raciocínio que resolve todos. No final, você aplica tudo num simulador e depois encara os níveis oficiais sozinho.",
+   "visual": {
+    "descricao": "A conta 15 minutos dividido por 3 níveis; as quatro regras aparecem uma a uma; por fim, a linha do método.",
+    "passos": [
+     "cinco minutos por nível",
+     "cada fio é uma sub-rede",
+     "quem não é vizinho",
+     "na ida e na volta",
+     "a Internet só fala",
+     "um método"
+    ]
+   },
+   "paradas": []
+  },
+  {
+   "id": "cena-02",
+   "titulo": "Ferramenta de bolso: o tamanho do bloco",
+   "narracao": "Antes das regras, uma ferramenta que você vai usar o tempo todo. Pegue o IP dez ponto oito ponto três ponto setenta e sete, barra vinte e sete. Na aula passada você viu que barra vinte e sete é duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e vinte e quatro. O octeto que interessa é o que não é duzentos e cinquenta e cinco nem zero: o duzentos e vinte e quatro. Faça duzentos e cinquenta e seis menos duzentos e vinte e quatro. Dá trinta e dois. Esse é o tamanho do bloco: as sub-redes barra vinte e sete andam de trinta e dois em trinta e dois. Zero, trinta e dois, sessenta e quatro, noventa e seis, e assim por diante. O setenta e sete cai no bloco que começa no sessenta e quatro. Então a rede é ponto sessenta e quatro, e o broadcast é o último número antes do próximo bloco, ponto noventa e cinco. Os IPs que você pode usar numa interface vão do sessenta e cinco ao noventa e quatro. Rede e broadcast, a interface recusa.",
+   "visual": {
+    "descricao": "O IP e a máscara; o octeto 224 em destaque; a conta 256 menos 224; uma régua de 0 a 255 dividida em blocos de 32, com o 77 marcado no bloco 64 a 95.",
+    "passos": [
+     "dez ponto oito ponto tres ponto setenta e sete",
+     "O octeto que interessa",
+     "Dá trinta e dois",
+     "Zero, trinta e dois",
+     "a rede é ponto sessenta e quatro",
+     "Os IPs que você pode usar"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p1-revisao-28",
+     "resumo": "/28 em decimal (revisão da Aula 0002)",
+     "tipo": "campos",
+     "pergunta": "Quanto é <code>/28</code> em decimal?",
+     "campos": [
+      {
+       "rotulo": "/28 em decimal",
+       "resposta": "255.255.255.240",
+       "tipo": "ip"
+      }
+     ],
+     "explicacao": "28 = 3 × 8 + 4: três octetos 255 e o quarto degrau da escada, 240. Com a ferramenta desta cena: o bloco de um /28 é 256 − 240 = 16.",
+     "dica": "Divida 28 por oito. O quociente diz quantos octetos valem 255, e o resto diz o degrau (1 = 128, 2 = 192, 3 = 224, 4 = 240). A Aula 0002 tem a cena das contas.",
+     "cena": "cena-02"
+    },
+    {
+     "id": "p2-bloco",
+     "resumo": "Bloco, rede e broadcast de 10.8.3.140/26",
+     "tipo": "campos",
+     "pergunta": "IP <code>10.8.3.140/26</code>. Ache o tamanho do bloco, a rede e o broadcast.",
+     "campos": [
+      {
+       "rotulo": "Tamanho do bloco",
+       "resposta": "64",
+       "tipo": "numero"
+      },
+      {
+       "rotulo": "Rede",
+       "resposta": "10.8.3.128",
+       "tipo": "ip"
+      },
+      {
+       "rotulo": "Broadcast",
+       "resposta": "10.8.3.191",
+       "tipo": "ip"
+      }
+     ],
+     "explicacao": "/26 = 255.255.255.192, e 256 − 192 = 64. Os blocos começam em 0, 64, 128 e 192. O 140 cai no bloco do 128: rede 10.8.3.128 e broadcast 10.8.3.191, um antes do 192. Os IPs utilizáveis vão de .129 a .190.",
+     "dica": "O octeto que interessa é o último da máscara /26 (192). Bloco = 256 − 192. Depois liste os múltiplos do bloco e pegue o maior que não passa de 140.",
+     "cena": "cena-02"
+    }
+   ]
+  },
+  {
+   "id": "cena-03",
+   "titulo": "Regra 1: cada fio é uma sub-rede",
+   "narracao": "Primeira regra. Olhe para cada fio da topologia e pergunte: quem está nas duas pontas? Se é um host ligado direto num roteador, as duas interfaces formam uma sub-rede. Se é um switch, todo mundo pendurado nele forma uma sub-rede só, porque o switch não tem IP: ele só repassa. Dentro de uma sub-rede, todas as interfaces usam a mesma máscara e IPs do mesmo bloco, sem repetir. E um roteador tem uma interface em cada sub-rede, nunca duas na mesma. Veja este switch. A interface do roteador R1 é dez ponto oito ponto três ponto noventa e quatro, barra vinte e sete. O bloco vai do sessenta e quatro ao noventa e cinco. Um host com final setenta entra. Um host com final noventa e sete, não: ele está no bloco seguinte, mesmo pendurado no mesmo switch. Nos níveis, quase sempre um lado do fio já vem preenchido e travado. Esse lado é a sua pista: ele diz qual é o bloco.",
+   "visual": {
+    "descricao": "Dois hosts num switch ligado ao roteador R1. A sub-rede do switch é contornada. O host com final 70 recebe um visto, o com final 97 recebe um X. Por fim, a interface travada de R1 é marcada como pista.",
+    "passos": [
+     "quem está nas duas pontas",
+     "Se é um switch",
+     "a mesma máscara",
+     "uma interface em cada sub-rede",
+     "Veja este switch",
+     "final setenta entra",
+     "final noventa e sete",
+     "sua pista"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p3-mesmo-bloco",
+     "resumo": "Escolher um IP no bloco do switch",
+     "tipo": "escolha",
+     "pergunta": "A interface de R1 no switch é <code>10.8.3.94/27</code>. Qual IP pode ir num host desse switch?",
+     "opcoes": [
+      "<code>10.8.3.64/27</code>",
+      "<code>10.8.3.95/27</code>",
+      "<code>10.8.3.81/27</code>",
+      "<code>10.8.3.97/27</code>"
+     ],
+     "correta": 2,
+     "porque": [
+      ".64 é o endereço de rede do bloco 64 a 95. A interface recusa.",
+      ".95 é o broadcast do bloco 64 a 95. A interface recusa.",
+      ".81 está no bloco 64 a 95, não é rede nem broadcast e não repete o .94 de R1.",
+      ".97 está no bloco seguinte, de 96 a 127. Mesmo no mesmo switch, R1 não o alcança direto."
+     ],
+     "explicacao": "Bloco do /27: 32. O .94 cai no bloco que começa no 64, então os utilizáveis vão de .65 a .94.",
+     "cena": "cena-03"
+    }
+   ]
+  },
+  {
+   "id": "cena-04",
+   "titulo": "Regra 2: a rota leva até o vizinho",
+   "narracao": "Segunda regra. Quando uma máquina precisa mandar um pacote, ela faz uma pergunta: o destino está numa das minhas sub-redes? Se está, manda direto. Se não está, ela consulta a tabela, o campo Routes. Cada linha diz: para este destino, entregue para este next hop. O destino é uma rede, escrita como endereço de rede, barra n. A palavra default vale o mesmo que zero ponto zero ponto zero ponto zero barra zero, ou seja, qualquer destino. E o next hop tem uma exigência que derruba muita gente: ele precisa ser o IP de um vizinho, numa sub-rede ligada diretamente à máquina. Não adianta apontar para a interface do outro lado do roteador, porque ela não é vizinha. No host, a tabela costuma ter uma linha só: default, apontando para o roteador da sua sub-rede, que é o gateway. Um detalhe do simulador: ele lê as rotas de cima para baixo e usa a primeira que casa. Um roteador de verdade escolheria a mais específica. Então, no NetPractice, default fica sempre por último.",
+   "visual": {
+    "descricao": "Uma corrente A, R1, R2, B com os IPs. As tabelas de rotas se preenchem linha a linha; uma rota com next hop do outro lado do roteador aparece riscada; no fim, uma tabela com default por cima de uma rota específica e a versão corrigida.",
+    "passos": [
+     "o destino está numa das minhas sub-redes",
+     "consulta a tabela",
+     "para este destino",
+     "A palavra default",
+     "precisa ser o IP de um vizinho",
+     "Não adianta apontar",
+     "No host",
+     "de cima para baixo",
+     "default fica sempre por último"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p4-rota-errada",
+     "resumo": "Achar a rota com next hop errado",
+     "tipo": "escolha",
+     "formato": "tabela",
+     "pergunta": "Rede da cena: A <code>10.8.3.70/27</code> · R1 <code>10.8.3.94/27</code> e <code>10.8.3.201/30</code> · R2 <code>10.8.3.202/30</code> e <code>10.8.4.1/26</code> · B <code>10.8.4.20/26</code>. Clique na rota errada.",
+     "cabecalho": [
+      "Máquina",
+      "Destino",
+      "Next hop"
+     ],
+     "linhas": [
+      [
+       "A",
+       "default",
+       "10.8.3.94"
+      ],
+      [
+       "R1",
+       "10.8.4.0/26",
+       "10.8.3.202"
+      ],
+      [
+       "B",
+       "default",
+       "10.8.4.1"
+      ],
+      [
+       "R2",
+       "10.8.3.64/27",
+       "10.8.3.94"
+      ]
+     ],
+     "opcoes": [
+      "A",
+      "R1",
+      "B",
+      "R2"
+     ],
+     "correta": 3,
+     "porque": [
+      "Essa está certa: 10.8.3.94 é R1, vizinho de A no mesmo bloco /27.",
+      "Essa está certa: 10.8.4.0/26 é a rede de B, e 10.8.3.202 é R2, vizinho de R1 no fio /30.",
+      "Essa está certa: 10.8.4.1 é R2, vizinho de B na mesma /26.",
+      "10.8.3.94 é a interface de R1 do lado de A, e ela não está em nenhuma sub-rede de R2."
+     ],
+     "explicacao": "O next hop de R2 precisa ser 10.8.3.201, a ponta de R1 no fio entre os dois. O next hop sempre está numa sub-rede ligada diretamente à máquina dona da rota.",
+     "cena": "cena-04"
+    }
+   ]
+  },
+  {
+   "id": "cena-05",
+   "titulo": "Regra 3: ida e volta",
+   "narracao": "Terceira regra. O simulador testa cada objetivo duas vezes. Primeiro a ida, que aparece no log como Forward way. Depois a volta, Reverse way, com origem e destino trocados. A volta não aproveita nada da ida: cada máquina do caminho precisa saber voltar por conta própria. Siga o pacote de A até B. A manda para o gateway, R1. R1 casa a rota da rede de B e entrega para R2. R2 tem B numa sub-rede sua e entrega direto. A ida passou. Agora a volta. B manda para o seu gateway, R2. E R2 se pergunta: o destino, final setenta, está numa das minhas sub-redes? Não. Tenho uma rota que cubra esse IP? Se não tiver, o log mostra destination does not match any route, e o objetivo falha na volta, mesmo com a ida perfeita. Por isso, sempre que escrever uma rota de ida, escreva na mesma hora a rota de volta no roteador do outro lado.",
+   "visual": {
+    "descricao": "A mesma corrente. Um pacote anda de A até B, um salto por fala. Depois volta de B para R2 e para ali, com X vermelho e a mensagem do log.",
+    "passos": [
+     "duas vezes",
+     "Forward way",
+     "Reverse way",
+     "Siga o pacote",
+     "A manda para o gateway",
+     "R1 casa a rota",
+     "R2 tem B",
+     "A ida passou",
+     "Agora a volta",
+     "B manda para o seu gateway",
+     "R2 se pergunta",
+     "destination does not match any route",
+     "sempre que escrever"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p5-onde-para",
+     "resumo": "Prever onde a volta para",
+     "tipo": "escolha",
+     "pergunta": "Mesma rede. A rota de R2 para o lado de A agora é <code>10.8.3.0/28 =&gt; 10.8.3.201</code>, e B tem <code>default =&gt; 10.8.4.1</code>. A manda para B. Onde o pacote da volta para?",
+     "opcoes": [
+      "Para no host B",
+      "Para no router R2",
+      "Para no router R1",
+      "Chega no host A"
+     ],
+     "correta": 1,
+     "porque": [
+      "B tem default para R2, então o pacote sai de B sem problema.",
+      "R2 não tem o .70 em nenhuma sub-rede, e 10.8.3.0/28 cobre só de .0 a .15. Nenhuma rota casa: destination does not match any route.",
+      "O pacote nem chega a R1: antes disso, R2 precisaria de uma rota que cobrisse o .70.",
+      "Para chegar em A, R2 precisaria de uma rota que cobrisse o .70, como 10.8.3.64/27."
+     ],
+     "explicacao": "Uma rota só casa se o destino estiver dentro do bloco dela. /28 tem bloco 16: 10.8.3.0/28 vai de .0 a .15, e o .70 fica de fora.",
+     "cena": "cena-05"
+    }
+   ]
+  },
+  {
+   "id": "cena-06",
+   "titulo": "Regra 4: a Internet",
+   "narracao": "Quarta regra, a dos níveis com Internet. Para o simulador, a Internet é mais uma máquina, com interface, IP e tabela de rotas. Ela tem duas manias. A primeira: ela descarta destino privado. Os blocos privados da RFC mil novecentos e dezoito são três. Dez barra oito. Cento e setenta e dois ponto dezesseis barra doze, que vai do cento e setenta e dois ponto dezesseis até o cento e setenta e dois ponto trinta e um. E cento e noventa e dois ponto cento e sessenta e oito barra dezesseis. Um host que precisa falar com a Internet tem que ter IP fora desses blocos. A segunda mania: a Internet não aceita rota default. Ela precisa de uma rota com destino explícito, que cubra a rede dos seus hosts, com next hop no roteador que encosta nela. Do seu lado, a saída é o contrário: o roteador da borda usa default, apontando para o IP da Internet. Resumindo: default para sair, rota explícita para voltar.",
+   "visual": {
+    "descricao": "Host, roteador e Internet em linha. Os três blocos privados aparecem riscados em vermelho. A rota default na Internet aparece recusada; a rota explícita para a rede do host aparece aceita; a rota default do roteador aponta para a Internet.",
+    "passos": [
+     "mais uma máquina",
+     "descarta destino privado",
+     "Dez barra oito",
+     "Cento e setenta e dois ponto dezesseis barra doze",
+     "E cento e noventa e dois",
+     "não aceita rota default",
+     "cubra a rede dos seus hosts",
+     "o roteador da borda usa default",
+     "default para sair"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p6-ip-publico",
+     "resumo": "Reconhecer o IP público",
+     "tipo": "escolha",
+     "pergunta": "Qual destes hosts pode ter um objetivo com a Internet?",
+     "opcoes": [
+      "<code>172.20.9.5</code>",
+      "<code>192.168.7.5</code>",
+      "<code>10.200.9.5</code>",
+      "<code>172.40.9.5</code>"
+     ],
+     "correta": 3,
+     "porque": [
+      "172.20 está entre 172.16 e 172.31: é o bloco privado 172.16.0.0/12.",
+      "192.168 é o bloco privado 192.168.0.0/16.",
+      "Todo 10.x.x.x é do bloco privado 10.0.0.0/8.",
+      "172.40 fica fora de 172.16 a 172.31, então é público."
+     ],
+     "explicacao": "A pegadinha é o /12: ele vai de 172.16 a 172.31. Qualquer 172 fora dessa faixa é público, e a Internet do simulador o roteia.",
+     "cena": "cena-06"
+    }
+   ]
+  },
+  {
+   "id": "cena-07",
+   "titulo": "Dividir um bloco sem sobrepor",
+   "narracao": "Nos níveis mais altos, a primeira regra fica mais exigente: vários fios dividem o mesmo bloco, e uma sub-rede não pode invadir a outra. Se dois blocos se sobrepõem, um roteador encontra o destino em duas interfaces ao mesmo tempo, e o simulador recusa. O jeito seguro é arrumar a casa do maior para o menor. Imagine o bloco duzentos e três ponto zero ponto cento e treze ponto zero, barra vinte e quatro, uma faixa reservada para exemplos. A rede um precisa de até cinquenta hosts. Barra vinte e seis dá sessenta e dois IPs utilizáveis, então ela ocupa do zero ao sessenta e três. A rede dois precisa de até vinte e cinco: barra vinte e sete, com trinta utilizáveis, do sessenta e quatro ao noventa e cinco. O fio entre dois roteadores precisa de só dois IPs: barra trinta, do noventa e seis ao noventa e nove, com o noventa e sete e o noventa e oito para as interfaces. Cada bloco começa num múltiplo do próprio tamanho, e o próximo começa onde o anterior acabou. E tem um bônus: como tudo coube no barra vinte e quatro, uma única rota para esse barra vinte e quatro cobre as três sub-redes de uma vez.",
+   "visual": {
+    "descricao": "Uma régua de 0 a 255 do último octeto. Primeiro dois blocos sobrepostos em vermelho; depois a régua limpa recebe o /26, o /27 e o /30, cada um no seu lugar; por fim, uma chave sobre a régua inteira mostra a rota /24.",
+    "passos": [
+     "uma sub-rede não pode invadir a outra",
+     "em duas interfaces ao mesmo tempo",
+     "do maior para o menor",
+     "Imagine o bloco",
+     "A rede um",
+     "A rede dois",
+     "O fio entre dois roteadores",
+     "múltiplo do próprio tamanho",
+     "uma única rota"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p7-sem-sobrepor",
+     "resumo": "Escolher um /30 sem sobreposição",
+     "tipo": "escolha",
+     "pergunta": "Em <code>203.0.113.0/24</code> já estão em uso <code>.0/26</code>, <code>.64/27</code> e <code>.96/30</code>. Falta um /30 para outro fio entre roteadores. Qual não invade nenhum bloco?",
+     "opcoes": [
+      "<code>203.0.113.100/30</code>",
+      "<code>203.0.113.60/30</code>",
+      "<code>203.0.113.92/30</code>",
+      "<code>203.0.113.64/30</code>"
+     ],
+     "correta": 0,
+     "porque": [
+      ".100/30 vai de .100 a .103, logo depois do .99, onde o último bloco acabou.",
+      ".60/30 vai de .60 a .63, dentro da rede .0/26, que vai de 0 a 63.",
+      ".92/30 vai de .92 a .95, dentro da rede .64/27, que vai de 64 a 95.",
+      ".64/30 vai de .64 a .67, dentro da rede .64/27, que vai de 64 a 95."
+     ],
+     "explicacao": "Para checar sobreposição, escreva a faixa de cada bloco (início e início + tamanho − 1) e veja se alguma se cruza.",
+     "cena": "cena-07"
+    }
+   ]
+  },
+  {
+   "id": "cena-08",
+   "titulo": "O método, passo a passo",
+   "narracao": "Agora o método, que junta tudo. Passo um: leia a topologia e conte as sub-redes. Cada fio entre duas interfaces é uma, e cada switch, com tudo o que está pendurado nele, é uma. Passo dois: em cada sub-rede, ache o campo travado. Ele define o bloco, e você preenche o resto dentro dele. Passo três: leia os objetivos e, para cada um, siga a ida, máquina por máquina, sempre com as mesmas três perguntas. O destino está numa das minhas sub-redes? Se não, qual é a primeira rota que casa? O next hop dessa rota é um vizinho? Passo quatro: faça o mesmo na volta. Passo cinco: se tem Internet, confira se os hosts são públicos e se a Internet tem rota até eles. Só então aperte Check again. Se algo falhar, procure no log a primeira mensagem de erro: ela aponta a máquina onde o pacote morreu. Agora pratique numa rede como a dos níveis do meio: dois hosts, dois roteadores em série e quase tudo em branco.",
+   "visual": {
+    "descricao": "Os cinco passos do método aparecem um a um, com as três perguntas em destaque no passo três; depois, o botão Check again e a ideia de ler o log até o primeiro erro.",
+    "passos": [
+     "Passo um",
+     "Passo dois",
+     "Passo três",
+     "Passo quatro",
+     "Passo cinco",
+     "Check again",
+     "primeira mensagem de erro",
+     "Agora pratique"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p8-netsim-serie",
+     "resumo": "Simulador: dois roteadores em série",
+     "tipo": "netsim",
+     "pergunta": "Faça A falar com B. Os campos cinza estão travados: são as suas pistas. Siga a ida e a volta de cabeça antes de apertar <em>Check again</em>, porque o painel conta acerto de primeira.",
+     "explicacao": "Ida e volta passaram. Repare no que decidiu cada campo: a máscara decimal de R1 dizia o bloco de A, o IP travado .253 pedia um bloco pequeno que não invadisse a rede de A, e cada rota apontou para a ponta vizinha do fio entre os roteadores.",
+     "dica": "Leia o log de cima para baixo e ache a primeira linha que não é progresso. Ela diz em qual máquina o pacote parou e por quê. Faça as três perguntas naquela máquina.",
+     "cena": "cena-08",
+     "rede": {
+      "nos": [
+       {
+        "id": "A",
+        "tipo": "host",
+        "nome": "A",
+        "x": 0,
+        "y": 40
+       },
+       {
+        "id": "R1",
+        "tipo": "router",
+        "nome": "R1",
+        "x": 33,
+        "y": 40
+       },
+       {
+        "id": "R2",
+        "tipo": "router",
+        "nome": "R2",
+        "x": 66,
+        "y": 40
+       },
+       {
+        "id": "B",
+        "tipo": "host",
+        "nome": "B",
+        "x": 100,
+        "y": 40
+       }
+      ],
+      "ifs": [
+       {
+        "id": "a1",
+        "no": "A",
+        "ip": "",
+        "mascara": "",
+        "editIp": true,
+        "editMascara": true
+       },
+       {
+        "id": "r1a",
+        "no": "R1",
+        "ip": "172.21.4.62",
+        "mascara": "255.255.255.192",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r1b",
+        "no": "R1",
+        "ip": "172.21.4.253",
+        "mascara": "",
+        "editIp": false,
+        "editMascara": true
+       },
+       {
+        "id": "r2a",
+        "no": "R2",
+        "ip": "",
+        "mascara": "",
+        "editIp": true,
+        "editMascara": true
+       },
+       {
+        "id": "r2b",
+        "no": "R2",
+        "ip": "172.21.5.1",
+        "mascara": "/24",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "b1",
+        "no": "B",
+        "ip": "",
+        "mascara": "",
+        "editIp": true,
+        "editMascara": true
+       }
+      ],
+      "enlaces": [
+       [
+        "a1",
+        "r1a"
+       ],
+       [
+        "r1b",
+        "r2a"
+       ],
+       [
+        "r2b",
+        "b1"
+       ]
+      ],
+      "rotas": [
+       {
+        "id": "ra",
+        "no": "A",
+        "destino": "default",
+        "gateway": "",
+        "editDestino": false,
+        "editGateway": true
+       },
+       {
+        "id": "rr1",
+        "no": "R1",
+        "destino": "",
+        "gateway": "",
+        "editDestino": true,
+        "editGateway": true
+       },
+       {
+        "id": "rr2",
+        "no": "R2",
+        "destino": "",
+        "gateway": "",
+        "editDestino": true,
+        "editGateway": true
+       },
+       {
+        "id": "rb",
+        "no": "B",
+        "destino": "default",
+        "gateway": "",
+        "editDestino": false,
+        "editGateway": true
+       }
+      ],
+      "objetivos": [
+       {
+        "de": "A",
+        "para": "B"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cena-09",
+   "titulo": "Diagnóstico numa rede completa",
+   "narracao": "Último exemplo, do jeito dos níveis finais: quase tudo já vem preenchido, e o trabalho é achar o que está errado. São três hosts, um switch, dois roteadores e a Internet, usando o bloco duzentos e três ponto zero ponto cento e treze. Vamos aplicar o método no primeiro objetivo: o host A fala com a Internet. Ida. A Internet não está na sub-rede de A, então A usa default e entrega para R1. R1 também não tem a Internet por perto, usa default e entrega para R2. R2 tem a Internet num fio direto, então entrega. A ida passou. Agora a volta. A Internet procura uma rota para o IP de A. A rota dela, barra vinte e seis, cobre do zero ao sessenta e três, e A está ali dentro. Ela entrega para R2. R2 tem uma rota para essa rede e entrega para R1. R1 tem A no switch e entrega direto. Objetivo cumprido. Os outros dois objetivos falham. Agora é com você: as mesmas três perguntas, máquina por máquina, nos dois sentidos. E conserte só o que estiver errado.",
+   "visual": {
+    "descricao": "A rede completa: A e C no switch, R1, R2 com o host D, e a Internet. Um pacote faz a ida de A até a Internet e a volta, salto a salto, com a rota da Internet em destaque. No fim, os objetivos de C e D ficam com ponto de interrogação.",
+    "passos": [
+     "quase tudo já vem preenchido",
+     "São três hosts",
+     "o host A fala com a Internet",
+     "entrega para R1",
+     "entrega para R2",
+     "então entrega",
+     "A ida passou",
+     "Agora a volta",
+     "cobre do zero ao sessenta e tres",
+     "Ela entrega para R2",
+     "e entrega para R1",
+     "entrega direto",
+     "Objetivo cumprido",
+     "Os outros dois objetivos falham"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p9-netsim-completa",
+     "resumo": "Simulador: diagnóstico com Internet",
+     "tipo": "netsim",
+     "pergunta": "Os três objetivos precisam passar. Só dois campos estão abertos. Siga cada objetivo na ida e na volta antes de apertar <em>Check again</em>.",
+     "explicacao": "Os três objetivos passaram. Com .70/26, C ficava no bloco 64 a 127: achava que D (.65) era vizinho e mandava direto pelo switch, e o gateway .62 nem estava no bloco dele. E a rota da Internet cobria só o bloco do switch, então D ficava sem volta. Uma rota mais curta, como /25 ou /24, cobre as duas redes.",
+     "dica": "Para cada objetivo que falha, ache no log a máquina onde ele morre. Pergunte: o IP desta máquina está no bloco do seu fio? A rota que deveria casar cobre mesmo o destino?",
+     "cena": "cena-09",
+     "rede": {
+      "nos": [
+       {
+        "id": "A",
+        "tipo": "host",
+        "nome": "A",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "id": "C",
+        "tipo": "host",
+        "nome": "C",
+        "x": 0,
+        "y": 85
+       },
+       {
+        "id": "S",
+        "tipo": "switch",
+        "nome": "S",
+        "x": 18,
+        "y": 40
+       },
+       {
+        "id": "R1",
+        "tipo": "router",
+        "nome": "R1",
+        "x": 40,
+        "y": 40
+       },
+       {
+        "id": "R2",
+        "tipo": "router",
+        "nome": "R2",
+        "x": 68,
+        "y": 40
+       },
+       {
+        "id": "D",
+        "tipo": "host",
+        "nome": "D",
+        "x": 86,
+        "y": 90
+       },
+       {
+        "id": "I",
+        "tipo": "internet",
+        "nome": "Internet",
+        "x": 100,
+        "y": 40
+       }
+      ],
+      "ifs": [
+       {
+        "id": "a1",
+        "no": "A",
+        "ip": "203.0.113.10",
+        "mascara": "/26",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "c1",
+        "no": "C",
+        "ip": "203.0.113.70",
+        "mascara": "/26",
+        "editIp": true,
+        "editMascara": false
+       },
+       {
+        "id": "s1",
+        "no": "S"
+       },
+       {
+        "id": "s2",
+        "no": "S"
+       },
+       {
+        "id": "s3",
+        "no": "S"
+       },
+       {
+        "id": "r1a",
+        "no": "R1",
+        "ip": "203.0.113.62",
+        "mascara": "/26",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r1b",
+        "no": "R1",
+        "ip": "203.0.113.97",
+        "mascara": "/30",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r2a",
+        "no": "R2",
+        "ip": "203.0.113.98",
+        "mascara": "/30",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r2c",
+        "no": "R2",
+        "ip": "203.0.113.94",
+        "mascara": "/27",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r2b",
+        "no": "R2",
+        "ip": "198.51.100.2",
+        "mascara": "/30",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "d1",
+        "no": "D",
+        "ip": "203.0.113.65",
+        "mascara": "/27",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "i1",
+        "no": "I",
+        "ip": "198.51.100.1",
+        "mascara": "/30",
+        "editIp": false,
+        "editMascara": false
+       }
+      ],
+      "enlaces": [
+       [
+        "a1",
+        "s1"
+       ],
+       [
+        "c1",
+        "s2"
+       ],
+       [
+        "s3",
+        "r1a"
+       ],
+       [
+        "r1b",
+        "r2a"
+       ],
+       [
+        "r2c",
+        "d1"
+       ],
+       [
+        "r2b",
+        "i1"
+       ]
+      ],
+      "rotas": [
+       {
+        "id": "ra",
+        "no": "A",
+        "destino": "default",
+        "gateway": "203.0.113.62",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rc",
+        "no": "C",
+        "destino": "default",
+        "gateway": "203.0.113.62",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rr1",
+        "no": "R1",
+        "destino": "default",
+        "gateway": "203.0.113.98",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rr2a",
+        "no": "R2",
+        "destino": "203.0.113.0/26",
+        "gateway": "203.0.113.97",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rr2b",
+        "no": "R2",
+        "destino": "default",
+        "gateway": "198.51.100.1",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rd",
+        "no": "D",
+        "destino": "default",
+        "gateway": "203.0.113.94",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "ri",
+        "no": "I",
+        "destino": "203.0.113.0/26",
+        "gateway": "198.51.100.2",
+        "editDestino": true,
+        "editGateway": false
+       }
+      ],
+      "objetivos": [
+       {
+        "de": "A",
+        "para": "I"
+       },
+       {
+        "de": "C",
+        "para": "D"
+       },
+       {
+        "de": "D",
+        "para": "I"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cena-10",
+   "titulo": "Fechamento",
+   "narracao": "Recapitulando. Um: cada fio é uma sub-rede, com bloco próprio, e o campo travado diz qual é. Dois: o que não é vizinho vai por rota, o next hop é sempre um vizinho direto, e no simulador vale a primeira rota que casa. Três: todo objetivo precisa de ida e volta, e com a Internet a volta exige IP público e uma rota explícita até você. Agora o desafio. Abra os níveis seis a dez, um de cada vez, e cronometre. A meta é cinco minutos por nível, sem calculadora, explicando em voz alta por que cada campo está certo. Se travar, me diga qual objetivo falha e o que você já tentou, que eu te ajudo em escada, sem entregar a resposta. Abaixo do vídeo estão o resumo, as fontes e o seu resultado nas paradas. Bons estudos.",
+   "visual": {
+    "descricao": "Os três pontos do resumo aparecem um a um; depois, o desafio com o cronômetro de 5 minutos.",
+    "passos": [
+     "Um: cada fio",
+     "Dois: o que não é vizinho",
+     "Três: todo objetivo",
+     "Agora o desafio"
+    ]
+   },
+   "paradas": []
+  }
+ ]
+}
