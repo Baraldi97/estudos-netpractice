@@ -91,4 +91,6 @@ check(N("203.0.113.254/30") == N("203.0.113.253/30") and not sobrepoe("203.0.113
 check(not sobrepoe("203.0.113.128/26", "203.0.113.252/30") and not sobrepoe("203.0.113.128/26", "203.0.113.0/25"), "sv2 H3")
 check(N("192.0.2.18/30") == N("192.0.2.17/30") and util("192.0.2.18/30") and util("192.0.2.17/30"), "sv2 Internet")
 check(cobre("203.0.113.0/24", "203.0.113.130") and cobre("203.0.113.0/24", "203.0.113.20"), "sv2 rota Internet")
+# Cena 1b: a casa
+check(A("192.168.0.1") in N("192.168.0.23/24") and mask(24) == "255.255.255.0" and privado("192.168.0.23"), "casa")
 print(f"{ok} conferências OK")

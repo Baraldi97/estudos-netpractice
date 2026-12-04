@@ -30,7 +30,7 @@
 </head>
 <body>
 <main>
-  <nav class="topo"><a href="../../../../index.html">NetPractice · início</a><span>Aula 0004 · cerca de 16 min + 16 paradas + laboratório</span></nav>
+  <nav class="topo"><a href="../../../../index.html">NetPractice · início</a><span>Aula 0004 · cerca de 19 min + 17 paradas + laboratório</span></nav>
   <h1>A defesa passo a passo: do bloco ao diagnóstico</h1>
   <p class="sub">Quatro movimentos em passos pequenos, três resoluções comentadas no formato dos níveis 6 a 10 e duas redes para você resolver, tudo com redes inventadas.</p>
   <p class="legenda-cores">Cores fixas do curso: <span class="rede">azul = rede (o CEP)</span>, <span class="host">laranja = host (as casas)</span>, escuro = broadcast (o megafone), <span class="ok">verde = passou</span>, <span class="erro">vermelho = falhou</span>.</p>
@@ -54,16 +54,17 @@
 
   <div class="cartao">
     <h3>Desafio</h3>
-    <p>1. Laboratório, modo desafio: 10 seguidas sem errar. 2. Os níveis 6 a 10 no simulador oficial, um por vez, 5 minutos cada, sem calculadora. Antes de cada <em>Check again</em>, faça o ritual da cena 13: fio por fio, placa por placa, ida e volta.</p>
+    <p>1. Laboratório, modo desafio: 10 seguidas sem errar. 2. Os níveis 6 a 10 no simulador oficial, um por vez, 5 minutos cada, sem calculadora. Antes de cada <em>Check again</em>, faça o ritual da cena 14: fio por fio, placa por placa, ida e volta.</p>
     <p class="nota">Se travar, me conte no chat qual objetivo falha, o que diz a primeira linha vermelha do log e o que você já tentou.</p>
   </div>
 
   <h3>Que cena cada nível da defesa usa</h3>
   <ul>
-    <li>Nível 6: cenas 2 a 5 e 9 (bloco, fio e Internet). Resolução comentada no mesmo formato: cena 10.</li>
-    <li>Nível 7: cenas 6 a 8 (loteamento, placas e volta). Resolução: cena 11, sem a Internet.</li>
-    <li>Nível 8: cenas 6 a 9, com ramal saindo para a Internet. Resolução: cena 11.</li>
-    <li>Níveis 9 e 10: tudo, com ênfase em diagnóstico. Método: cena 12 e o ritual da cena 13.</li>
+    <li>Base de tudo: cena 2 (a sua casa: host, interface, switch, roteador, gateway).</li>
+    <li>Nível 6: cenas 3 a 6 e 10 (bloco, fio e Internet). Resolução comentada no mesmo formato: cena 11.</li>
+    <li>Nível 7: cenas 7 a 9 (loteamento, placas e volta). Resolução: cena 12, sem a Internet.</li>
+    <li>Nível 8: cenas 7 a 10, com ramal saindo para a Internet. Resolução: cena 12.</li>
+    <li>Níveis 9 e 10: tudo, com ênfase em diagnóstico. Método: cena 13 e o ritual da cena 14.</li>
   </ul>
 
   <h3>Fontes primárias</h3>
@@ -83,6 +84,10 @@
     <li><a href="../../../../index.html">Todas as aulas</a></li>
   </ul>
   <p class="nota">Ficou alguma dúvida? Me pergunte no chat do projeto. Posso refazer uma cena mais devagar, montar mais redes no formato de um nível ou te arguir sobre o conteúdo.</p>
+
+  <h2>Glossário da aula</h2>
+  <p class="nota">Todos os termos definidos nas cenas, em ordem alfabética. Clique no nome da cena para rever onde ele aparece. Durante o vídeo, a caixa <em>Termos desta cena</em> abaixo da legenda mostra só os da cena atual.</p>
+  <section id="glossario"></section>
 
   <h2>Transcrição</h2>
   <section class="transcricao" id="transcricao"></section>
@@ -180,7 +185,8 @@
           "<div class='aparece' id='c1m1'><b>2</b>Fio<span>as duas pontas na mesma rua</span></div>" +
           "<div class='aparece' id='c1m2'><b>3</b>Rota<span>placas de estrada</span></div>" +
           "<div class='aparece' id='c1m3'><b>4</b>Volta<span>a carta precisa voltar</span></div></div>" +
-          "<p class='aparece' id='c1x'><span class='caixa'>3 resoluções comentadas · 2 redes para você</span></p>"));
+          "<p class='aparece' id='c1x'><span class='caixa'>3 resoluções comentadas · 2 redes para você</span></p>" +
+          "<p class='cartao-casa aparece' id='c1casa'><b>antes</b>uma visita à sua casa: o celular, a TV e o Wi-Fi já são um nível</p>"));
       },
       passo: function (n) {
         var t = this.t; t.limpar();
@@ -189,8 +195,56 @@
         this.f.estado(pistas, n >= 3 ? ["w-m", "r-ip", "w-rt", "r-rt", "i-rt"] : []);
         if (n >= 3) { t.selo("W", "?", ""); t.selo("R", "?", ""); t.balao("R", "deduza pelas pistas"); }
         ligaLista(["c1m0", "c1m1", "c1m2", "c1m3"], n, 4);
-        liga("c1x", n >= 8);
+        liga("c1x", n >= 8); liga("c1casa", n >= 9);
       }
+    },
+
+    /* 1b. A sua casa já é um nível */
+    "cena-01b": {
+      montar: function (el) {
+        var box = div("", "", "c1bt"); el.appendChild(box);
+        this.t = T.criar(box, {
+          largura: 600, altura: 340, rotulo: "Celular, TV, impressora e lâmpada ligados à caixinha do Wi-Fi, que leva à Internet",
+          nos: [
+            { id: "cel", tipo: "host", nome: "celular", x: 60, y: 20, sub: ".23", balao: "direita" },
+            { id: "tv", tipo: "host", nome: "smart TV", x: 60, y: 105, sub: ".31" },
+            { id: "imp", tipo: "host", nome: "impressora", x: 60, y: 190, sub: ".40" },
+            { id: "luz", tipo: "host", nome: "lâmpada", x: 60, y: 275, sub: ".52" },
+            { id: "S", tipo: "switch", nome: "switch", x: 260, y: 148 },
+            { id: "R", tipo: "router", nome: "roteador", x: 410, y: 148, sub: ".1" },
+            { id: "I", tipo: "internet", nome: "Internet", x: 545, y: 148, sub: "operadora" }
+          ],
+          enlaces: [["cel", "S"], ["tv", "S"], ["imp", "S"], ["luz", "S"], ["S", "R"], ["R", "I"]]
+        });
+        var d = div("cena-dupla"); el.appendChild(d);
+        d.appendChild(div("aparece", "<div class='tela-celular'><p style='margin:0 0 .3rem'><em>Ajustes › Wi-Fi › (i)</em></p>" +
+          "<div class='lin' id='c1bl0'><span>Endereço IP</span><span>192.168.0.23</span></div>" +
+          "<div class='lin' id='c1bl1'><span>Máscara de Sub-rede</span><span>255.255.255.0</span></div>" +
+          "<div class='lin' id='c1bl2'><span>Roteador</span><span>192.168.0.1</span></div></div>", "c1bc"));
+        d.appendChild(div("", "<p class='nota' style='margin:0 0 .3rem'>todos na rede <span class='mono rede'>192.168.0.0/24</span>: o número abaixo de cada aparelho é o fim do IP</p>" +
+          "<p class='aparece' id='c1bp' style='margin:0'><em>A caixinha do Wi-Fi = </em><span class='caixa'>switch</span> + <span class='caixa'>roteador</span></p>" +
+          "<table class='analogia aparece' id='c1bm'><tr><th>no celular</th><th>no NetPractice</th></tr>" +
+          "<tr id='c1bm0'><td>Endereço IP</td><td>Interface: IP</td></tr>" +
+          "<tr id='c1bm1'><td>Máscara de Sub-rede</td><td>Interface: Mask</td></tr>" +
+          "<tr id='c1bm2'><td>Roteador (gateway)</td><td>Routes: <span class='mono'>default =&gt; 192.168.0.1</span></td></tr></table>"));
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        var hosts = ["cel", "tv", "imp", "luz"];
+        if (n >= 1 && n < 4) hosts.forEach(function (h) { t.no(h, "ativo"); });
+        if (n === 2) t.balao("cel", "host: manda e recebe", "");
+        if (n === 3) { hosts.forEach(function (h) { t.enlace(h, "S", "ativo"); }); t.balao("cel", "interface: a placa Wi-Fi", ""); }
+        if (n === 5) { t.no("S", "ativo"); hosts.forEach(function (h) { t.enlace(h, "S", "ativo"); }); t.balao("S", "junta a casa", ""); }
+        if (n === 6) { t.no("R", "ativo"); t.enlace("S", "R", "ativo"); t.enlace("R", "I", "ativo"); t.balao("R", "liga casa e operadora", ""); }
+        if (n >= 10 && n < 12) { t.no("R", "ativo"); t.balao("R", "gateway: a porta de saída", ""); }
+        if (n === 11) anima(t, [mover("cel"), mover("S", "", function (t) { t.enlace("cel", "S", "ativo"); }), mover("R", "", function (t) { t.enlace("S", "R", "ativo"); }), mover("I", "", function (t) { t.enlace("R", "I", "ativo"); })]);
+        liga("c1bp", n >= 4);
+        liga("c1bc", n >= 7);
+        liga("c1bl0", n >= 8); liga("c1bl1", n >= 9); liga("c1bl2", n >= 10);
+        liga("c1bm", n >= 12);
+        ["c1bm0", "c1bm1", "c1bm2"].forEach(function (id, i) { linhaCls(id, n >= 12 && i === 2 ? "on" : ""); });
+      },
+      sair: pararAnim
     },
 
     /* 2. A barra de chocolate */
@@ -260,6 +314,8 @@
           "<tr class='aparece' id='c4a1'><td>megafone</td><td>broadcast <span class='mono'>.191</span></td></tr>" +
           "<tr class='aparece' id='c4a2'><td>casas</td><td>interfaces <span class='host mono'>.161 a .190</span></td></tr>" +
           "<tr class='aparece' id='c4a3'><td>CEP da rua seguinte</td><td>próxima rede <span class='mono'>.192</span></td></tr></table>" +
+          "<p class='cartao-casa aparece' id='c4dh'><b>na sua casa</b>o celular chega sem IP e grita no megafone: “alguém me dá um endereço?”. O roteador responde. Isso é o DHCP.</p>" +
+          "<p class='cartao-casa aparece' id='c4ca'><b>na sua casa</b>celular, TV e impressora moram na mesma rua: dá para imprimir e espelhar a tela com a Internet fora do ar.</p>" +
           "<p class='aparece' id='c4c' style='margin:.4rem 0 0'><em>Três confusões:</em></p><ul class='confusoes'>" +
           "<li class='aparece' id='c4c0'><span class='x'>✗</span>máscara .224 é a rede → <span class='ok'>é a faca</span></li>" +
           "<li class='aparece' id='c4c1'><span class='x'>✗</span>IP .163 é a rede → <span class='ok'>é uma casa</span></li>" +
@@ -267,15 +323,16 @@
       },
       passo: function (n) {
         liga("c4ip", n >= 1);
-        liga("c4a0", n >= 3); liga("c4a1", n >= 4); liga("c4a2", n >= 5); liga("c4a3", n >= 6);
-        liga("c4c", n >= 7); ligaLista(["c4c0", "c4c1", "c4c2"], n, 8);
+        liga("c4a0", n >= 3); liga("c4a1", n >= 4); liga("c4a2", n >= 6); liga("c4a3", n >= 8);
+        liga("c4dh", n === 5); liga("c4ca", n === 7);
+        liga("c4c", n >= 9); ligaLista(["c4c0", "c4c1", "c4c2"], n, 10);
         var e = { tam: n >= 1 ? 32 : 256, cortes: n >= 1, cels: [], nums: [], pedacos: [] };
         if (n >= 2) { e.marca = [163, "163"]; e.cels.push([163, "marcado"]); e.pedacos.push({ ini: 160, tam: 32 }); }
-        if (n >= 5) e.cels.push([[161, 190], "host"], [163, "host marcado"]);
+        if (n >= 6) e.cels.push([[161, 190], "host"], [163, "host marcado"]);
         if (n >= 3) { e.cels.push([160, "rede"]); e.nums.push([160]); }
         if (n >= 4) { e.cels.push([191, "bc"]); e.nums.push([191]); }
-        if (n >= 6) { e.cels.push([192, "prox"]); e.nums.push([192]); }
-        if (n >= 8) e.cels.push([[0, 255], ""], [160, "rede"], [[161, 190], "host"], [191, "bc"], [163, "host marcado"], [192, "prox"]);
+        if (n >= 8) { e.cels.push([192, "prox"]); e.nums.push([192]); }
+        if (n >= 10) e.cels.push([[0, 255], ""], [160, "rede"], [[161, 190], "host"], [191, "bc"], [163, "host marcado"], [192, "prox"]);
         this.c.estado(e);
       }
     },
@@ -376,7 +433,8 @@
         el.appendChild(div("so", "<table class='placa-grande'><tr><th>destino (uma rua: CEP/barra)</th><th></th><th>next hop (um vizinho)</th></tr>" +
           "<tr><td id='c7d'>10.40.7.128/26</td><td style='border:0'>=&gt;</td><td id='c7h'>10.40.7.249</td></tr></table>" +
           linhas("c7r", ["<span class='regra'><strong>Regra de ouro:</strong> o next hop é uma casa numa rua do próprio roteador.</span>",
-            "<span class='nota'>Carta: você entrega ao carteiro da esquina, não ao destinatário do outro lado da cidade.</span>"]), "c7p"));
+            "<span class='nota'>Carta: você entrega ao carteiro da esquina, não ao destinatário do outro lado da cidade.</span>"]) +
+          "<div class='cartao-casa aparece' id='c7cel'><b>no seu celular</b>" + tabela("c7tc", "Routes do celular", [["default", "192.168.0.1 (o Wi-Fi)"]]) + "</div>", "c7p"));
         var parte = div("so", "", "c7t"); el.appendChild(parte);
         this.t = corrente(parte);
         parte.appendChild(div("grade-rotas", tabela("c7ta", "Routes de A", [["default", "10.40.7.1"]]) +
@@ -388,19 +446,19 @@
       },
       passo: function (n) {
         var t = this.t; t.limpar();
-        liga("c7p", n >= 1 && n < 6); liga("c7t", n >= 6 && n < 10); liga("c7f", n >= 10);
+        liga("c7p", n >= 1 && n < 7); liga("c7t", n >= 7 && n < 11); liga("c7f", n >= 11);
         $("c7d").className = n === 2 ? "on" : ""; $("c7h").className = n >= 3 && n < 6 ? "on" : "";
-        liga("c7r0", n >= 4); liga("c7r1", n >= 5);
-        ["c7ta", "c7t1", "c7t2"].forEach(function (id) { liga(id, n >= 6); });
-        linhaCls("c7ta-0", n === 7 ? "ativo" : ""); linhaCls("c7t1-0", n === 8 ? "ativo" : "");
-        if (n === 6) t.no("A", "ativo");
-        if (n === 7) { anima(t, [mover("A"), mover("R1", "", function (t) { t.enlace("A", "R1", "ativo"); })]); }
-        if (n === 8) { t.enlace("A", "R1", "ativo"); anima(t, [mover("R1"), mover("R2", "", function (t) { t.enlace("R1", "R2", "ativo"); t.balao("R2", "sou o .249"); })]); }
-        if (n === 9) { t.enlace("A", "R1", "ativo"); t.enlace("R1", "R2", "ativo"); anima(t, [mover("R2"), mover("B", "", function (t) { t.enlace("R2", "B", "ativo"); t.no("B", "ok"); t.selo("B", "✓", "ok"); })]); }
-        liga("c7x", n >= 10); liga("c7y", n >= 12);
-        linhaCls("c7x-0", n === 10 ? "varre" : n >= 11 ? "ativo" : "");
-        linhaCls("c7x-1", n === 10 ? "varre d1" : n >= 11 ? "falha" : "");
-        linhaCls("c7y-0", n >= 12 ? "ok" : ""); linhaCls("c7y-1", "");
+        liga("c7r0", n >= 4); liga("c7r1", n >= 5); liga("c7cel", n >= 6); liga("c7tc", n >= 6); linhaCls("c7tc-0", n >= 6 ? "ativo" : "");
+        ["c7ta", "c7t1", "c7t2"].forEach(function (id) { liga(id, n >= 7); });
+        linhaCls("c7ta-0", n === 8 ? "ativo" : ""); linhaCls("c7t1-0", n === 9 ? "ativo" : "");
+        if (n === 7) t.no("A", "ativo");
+        if (n === 8) { anima(t, [mover("A"), mover("R1", "", function (t) { t.enlace("A", "R1", "ativo"); })]); }
+        if (n === 9) { t.enlace("A", "R1", "ativo"); anima(t, [mover("R1"), mover("R2", "", function (t) { t.enlace("R1", "R2", "ativo"); t.balao("R2", "sou o .249"); })]); }
+        if (n === 10) { t.enlace("A", "R1", "ativo"); t.enlace("R1", "R2", "ativo"); anima(t, [mover("R2"), mover("B", "", function (t) { t.enlace("R2", "B", "ativo"); t.no("B", "ok"); t.selo("B", "✓", "ok"); })]); }
+        liga("c7x", n >= 11); liga("c7y", n >= 13);
+        linhaCls("c7x-0", n === 11 ? "varre" : n >= 12 ? "ativo" : "");
+        linhaCls("c7x-1", n === 11 ? "varre d1" : n >= 12 ? "falha" : "");
+        linhaCls("c7y-0", n >= 13 ? "ok" : ""); linhaCls("c7y-1", "");
       },
       sair: pararAnim
     },
@@ -446,8 +504,10 @@
           "<table class='analogia'><tr><th>telefone</th><th>rede</th></tr>" +
           "<tr class='aparece' id='c9a0'><td>ramal 204</td><td>IP privado (RFC 1918)</td></tr>" +
           "<tr class='aparece' id='c9a1'><td>número com DDD</td><td>IP público</td></tr>" +
+          "<tr class='aparece' id='c9a3'><td>telefonista do PABX</td><td>NAT no roteador de casa</td></tr>" +
           "<tr class='aparece' id='c9a2'><td>lista telefônica</td><td>placa da Internet para a sua rede</td></tr></table>" +
           "<ul class='privados' style='margin:.3rem 0'><li class='aparece' id='c9p0'>10.0.0.0/8</li><li class='aparece' id='c9p1'>172.16.0.0/12</li><li class='aparece' id='c9p2'>192.168.0.0/16</li></ul>" +
+          "<p class='cartao-casa aparece' id='c9cel'><b>no seu celular</b><span class='mono'>192.168.0.23</span> é ramal: existe em milhões de casas. Na saída, o roteador troca pelo IP público da casa (NAT). <span class='erro'>O simulador não tem NAT.</span></p>" +
           "<div class='aparece' id='c9rg'><p class='nota' style='margin:0'>segundo octeto do 172.x: só <span class='erro'>16 a 31</span> é ramal</p><div id='c9regua'></div></div>"));
         var dir = div("aparece", "", "c9d"); d.appendChild(dir);
         this.t = T.criar(dir, {
@@ -466,15 +526,16 @@
       passo: function (n) {
         var t = this.t; t.limpar();
         liga("c9m", n >= 1); liga("c9a0", n >= 2); ligaLista(["c9p0", "c9p1", "c9p2"], n, 3); liga("c9rg", n >= 4);
-        liga("c9a1", n >= 5); liga("c9d", n >= 6); liga("c9t", n >= 6); liga("c9a2", n >= 7); liga("c9f", n >= 10);
-        linhaCls("c9t-0", n >= 6 ? "falha" : "");
-        $("c9t-1").style.visibility = n >= 8 ? "visible" : "hidden"; linhaCls("c9t-1", n >= 9 ? "falha" : n >= 8 ? "ativo" : "");
-        $("c9t-2").style.visibility = n >= 9 ? "visible" : "hidden"; linhaCls("c9t-2", n >= 9 ? "ok" : "");
-        if (n >= 6 && n < 8) t.balao("I", "default? recuso", "falha");
-        if (n === 8) { t.balao("I", ".70 não está no /31", "falha"); t.no("I", "falha"); }
-        if (n >= 9) { t.balao("I", "volto pelo .64/27", "ok"); t.no("I", "ok"); t.enlace("R", "I", "ativo"); t.enlace("H", "R", "ativo"); }
-        if (n === 9) anima(t, [mover("I", "volta"), mover("R", "volta"), mover("H", "volta", function (t) { t.selo("H", "✓", "ok"); })]);
-        if (n >= 10) t.selo("H", "✓", "ok");
+        liga("c9cel", n === 5 || n === 6); liga("c9a3", n >= 6);
+        liga("c9a1", n >= 7); liga("c9d", n >= 8); liga("c9t", n >= 8); liga("c9a2", n >= 9); liga("c9f", n >= 12);
+        linhaCls("c9t-0", n >= 8 ? "falha" : "");
+        $("c9t-1").style.visibility = n >= 10 ? "visible" : "hidden"; linhaCls("c9t-1", n >= 11 ? "falha" : n >= 10 ? "ativo" : "");
+        $("c9t-2").style.visibility = n >= 11 ? "visible" : "hidden"; linhaCls("c9t-2", n >= 11 ? "ok" : "");
+        if (n >= 8 && n < 10) t.balao("I", "default? recuso", "falha");
+        if (n === 10) { t.balao("I", ".70 não está no /31", "falha"); t.no("I", "falha"); }
+        if (n >= 11) { t.balao("I", "volto pelo .64/27", "ok"); t.no("I", "ok"); t.enlace("R", "I", "ativo"); t.enlace("H", "R", "ativo"); }
+        if (n === 11) anima(t, [mover("I", "volta"), mover("R", "volta"), mover("H", "volta", function (t) { t.selo("H", "✓", "ok"); })]);
+        if (n >= 12) t.selo("H", "✓", "ok");
       },
       sair: pararAnim
     },
@@ -701,7 +762,7 @@
 
   NP.Player.iniciar({
     raiz: $("player"), roteiro: "roteiro.json", cues: "cues.json", visuais: visuais,
-    transcricao: $("transcricao"), painel: $("painel")
+    transcricao: $("transcricao"), painel: $("painel"), glossario: $("glossario")
   }).then(function (api) { window.NPAula = api; });
   NP.Choco.laboratorio($("laboratorio"));
 })();

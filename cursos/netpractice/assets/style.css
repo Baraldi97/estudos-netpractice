@@ -397,3 +397,19 @@ table.analogia tr.aparece.on { opacity: 1; }
 .lab-msg { min-height: 1.6em; }
 .barra-instr { margin: 0 0 .4rem; }
 .barra-parada { max-width: 34rem; }
+
+/* Termos da cena e glossário (player.js) */
+.termos-cena { margin-top: .6rem; font-size: .92rem; border-top: 1px solid var(--rule); padding-top: .3rem; max-width: var(--medida); }
+.termos-cena[hidden] { display: none; }
+.termos-cena summary { cursor: pointer; color: var(--muted); font-style: italic; }
+.termos-cena dl, dl.glossario { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .8rem; margin: .3rem 0; }
+.termos-cena dt, dl.glossario dt { font-family: var(--mono); font-size: .88rem; color: var(--rede); }
+.termos-cena dd, dl.glossario dd { margin: 0; }
+@media (max-width: 560px) { .termos-cena dl, dl.glossario { grid-template-columns: 1fr; } .termos-cena dd, dl.glossario dd { margin-bottom: .3rem; } }
+.cartao-casa { border-left: 3px solid var(--host); padding: .2rem .8rem; margin: .5rem 0; max-width: var(--medida); }
+.cartao-casa b { font-style: italic; font-weight: 400; color: var(--host); margin-right: .3rem; }
+.tela-celular { border: 1px solid var(--fg); border-radius: 14px; padding: .6rem .9rem; max-width: 17rem; font-size: .95rem; }
+.tela-celular .lin { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--rule); padding: .2rem 0; transition: background .4s; }
+.tela-celular .lin span:last-child { font-family: var(--mono); }
+.tela-celular .lin.on { background: var(--bg-2); }
+.tela-celular .lin.on span:last-child { color: var(--rede); font-weight: 600; }

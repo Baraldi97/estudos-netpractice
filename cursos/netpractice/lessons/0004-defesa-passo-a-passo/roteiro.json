@@ -12,7 +12,7 @@
   {
    "id": "cena-01",
    "titulo": "O NetPractice é um sudoku",
-   "narracao": "Na defesa, você recebe três níveis sorteados entre o seis e o dez, e tem quinze minutos para os três. Parece pouco. Mas olhe para um nível com outros olhos: ele é um sudoku. Alguns campos vêm travados, em cinza. São as casas dadas do sudoku. Elas não estão ali por acaso: cada número travado obriga os vizinhos a terem certos valores. O seu trabalho não é chutar, é deduzir. Nesta aula, a gente monta essa dedução em quatro movimentos. Primeiro, o bloco: quantos endereços cabem em cada pedaço da rede. Segundo, o fio: as duas pontas de um fio moram no mesmo pedaço. Terceiro, a rota: placas de estrada que levam o pacote até quem não é vizinho. Quarto, a volta: todo pacote precisa conseguir voltar, inclusive da Internet. Depois, eu resolvo com você, passo a passo, três redes inventadas no formato dos níveis da defesa. E você resolve duas sozinho, no simulador, aqui mesmo na aula.",
+   "narracao": "Na defesa, você recebe três níveis sorteados entre o seis e o dez, e tem quinze minutos para os três. Parece pouco. Mas olhe para um nível com outros olhos: ele é um sudoku. Alguns campos vêm travados, em cinza. São as casas dadas do sudoku. Elas não estão ali por acaso: cada número travado obriga os vizinhos a terem certos valores. O seu trabalho não é chutar, é deduzir. Nesta aula, a gente monta essa dedução em quatro movimentos. Primeiro, o bloco: quantos endereços cabem em cada pedaço da rede. Segundo, o fio: as duas pontas de um fio moram no mesmo pedaço. Terceiro, a rota: placas de estrada que levam o pacote até quem não é vizinho. Quarto, a volta: todo pacote precisa conseguir voltar, inclusive da Internet. Depois, eu resolvo com você, passo a passo, três redes inventadas no formato dos níveis da defesa. E você resolve duas sozinho, no simulador, aqui mesmo na aula. Mas antes de tudo, uma visita à sua casa, porque ela já é um nível.",
    "visual": {
     "descricao": "Uma rede pequena com a ficha de campos: os travados aparecem hachurados como as casas dadas do sudoku. Depois, os quatro movimentos da aula.",
     "passos": [
@@ -23,15 +23,101 @@
      "Segundo, o fio",
      "Terceiro, a rota",
      "Quarto, a volta",
-     "eu resolvo com você"
+     "eu resolvo com você",
+     "uma visita à sua casa"
     ]
    },
-   "paradas": []
+   "paradas": [],
+   "termos": [
+    {
+     "termo": "nível",
+     "def": "uma rede quebrada do simulador, com objetivos para fazer passar"
+    },
+    {
+     "termo": "Goal",
+     "def": "objetivo: dois aparelhos que precisam se falar, na ida e na volta"
+    },
+    {
+     "termo": "campo travado",
+     "def": "campo cinza que você não pode editar: é uma pista"
+    }
+   ]
+  },
+  {
+   "id": "cena-01b",
+   "titulo": "A sua casa já é um nível",
+   "narracao": "Olhe para a sua casa, porque ela já é um nível do NetPractice. O celular, a smart TV, a impressora e a lâmpada inteligente são hosts. Host é qualquer aparelho na ponta da rede: ele manda e recebe pacotes, mas não repassa os pacotes dos outros. Cada aparelho tem uma interface, a placa de rede, com fio ou Wi-Fi. E cada interface tem um IP, o endereço do aparelho na rede. A caixinha do Wi-Fi, que veio da operadora, faz dois papéis ao mesmo tempo. Do lado de dentro, ela é um switch: junta todos os aparelhos da casa na mesma rede. E ela também é um roteador: o aparelho que liga uma rede a outra, aqui a sua casa à rede da operadora, e dali à Internet. Faça um teste agora. No iPhone, abra Ajustes, Wi-Fi, e toque no i ao lado da rede. No Android, toque na rede conectada e abra os detalhes. Você vai achar três números. O endereço IP do celular, algo como cento e noventa e dois ponto cento e sessenta e oito ponto zero ponto vinte e três. A máscara, quase sempre duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto zero. E o roteador, também chamado de gateway, algo como cento e noventa e dois ponto cento e sessenta e oito ponto zero ponto um. Gateway é a porta de saída: para onde o celular manda tudo o que não é da casa. No NetPractice, é exatamente a rota default de um host, apontando para o roteador.",
+   "visual": {
+    "descricao": "A casa desenhada como topologia: celular, TV, impressora e lâmpada ligados ao switch do Wi-Fi, que liga ao roteador e à Internet. Ao lado, a tela de detalhes do Wi-Fi do celular e a tradução de cada campo para o NetPractice.",
+    "passos": [
+     "são hosts",
+     "Host é qualquer aparelho",
+     "Cada aparelho tem uma interface",
+     "faz dois papéis",
+     "ela é um switch",
+     "ela também é um roteador",
+     "Faça um teste agora",
+     "O endereço IP do celular",
+     "A máscara, quase sempre",
+     "também chamado de gateway",
+     "Gateway é a porta de saída",
+     "No NetPractice, é exatamente"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p00-casa",
+     "resumo": "O campo Roteador do celular no NetPractice",
+     "tipo": "escolha",
+     "pergunta": "Nos detalhes do Wi-Fi do celular aparece <code>Roteador: 192.168.0.1</code>. No NetPractice, esse número é o quê?",
+     "opcoes": [
+      "IP da interface do celular",
+      "Next hop da rota default",
+      "Máscara da interface do celular",
+      "Destino da rota default dele"
+     ],
+     "correta": 1,
+     "porque": [
+      "O IP do celular é o outro campo, o 192.168.0.23.",
+      "É para onde o celular manda tudo o que não é da casa: default => 192.168.0.1.",
+      "A máscara é o 255.255.255.0.",
+      "O destino da default é qualquer lugar (0.0.0.0/0), não um IP."
+     ],
+     "explicacao": "Gateway, ou roteador, é o next hop da rota default do host. E ele precisa estar na mesma rua do celular: 192.168.0.1 e 192.168.0.23 estão no mesmo /24.",
+     "cena": "cena-01b"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "host",
+     "def": "aparelho na ponta da rede (celular, TV, impressora); não repassa pacote dos outros"
+    },
+    {
+     "termo": "interface",
+     "def": "a placa de rede de um aparelho; cada uma tem um IP e uma máscara"
+    },
+    {
+     "termo": "IP",
+     "def": "o endereço de uma interface, quatro números de 0 a 255"
+    },
+    {
+     "termo": "switch",
+     "def": "junta aparelhos na mesma rede e só repassa; no NetPractice não tem IP"
+    },
+    {
+     "termo": "roteador",
+     "def": "liga uma rede a outra; tem uma interface em cada rede"
+    },
+    {
+     "termo": "gateway",
+     "def": "o roteador de saída de um host: o next hop da rota default"
+    }
+   ]
   },
   {
    "id": "cena-02",
    "titulo": "A barra de chocolate: o tamanho do bloco",
-   "narracao": "Comece pelo último octeto. Ele vai de zero a duzentos e cinquenta e cinco: são duzentos e cinquenta e seis valores. Pense numa barra de chocolate com duzentos e cinquenta e seis quadradinhos, dezesseis por linha. A máscara é a faca: ela decide de quantos em quantos quadradinhos a barra vai ser quebrada. Veja a barra vinte e seis. Em decimal, ela é duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto cento e noventa e dois. Faça duzentos e cinquenta e seis menos cento e noventa e dois. Dá sessenta e quatro. A barra quebra em quatro pedaços de sessenta e quatro. Existe um segundo caminho até o mesmo número. A barra vinte e seis deixa seis bits para os hosts, porque trinta e dois menos vinte e seis dá seis. E dois elevado a seis é sessenta e quatro. Os dois caminhos sempre concordam. Agora troque a faca. Com barra vinte e sete, duzentos e cinquenta e seis menos duzentos e vinte e quatro: pedaços de trinta e dois. Com barra vinte e oito, pedaços de dezesseis, uma linha inteira da barra. Com barra trinta, pedaços de quatro, o menor fio que o simulador aceita. Quanto maior o número depois da barra, menor o pedaço.",
+   "narracao": "Um IP tem quatro números separados por pontos. Cada um se chama octeto, porque é feito de oito bits, e vai de zero a duzentos e cinquenta e cinco: são duzentos e cinquenta e seis valores. Comece pelo último octeto. Pense numa barra de chocolate com duzentos e cinquenta e seis quadradinhos, dezesseis por linha. A máscara é a faca: ela decide de quantos em quantos quadradinhos a barra vai ser quebrada. Veja a barra vinte e seis. Em decimal, ela é duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto cento e noventa e dois. Faça duzentos e cinquenta e seis menos cento e noventa e dois. Dá sessenta e quatro. A barra quebra em quatro pedaços de sessenta e quatro. Existe um segundo caminho até o mesmo número. Um IP tem trinta e dois bits. Os bits de rede são a parte que todos da mesma rede compartilham, como o cento e noventa e dois ponto cento e sessenta e oito ponto zero de todos os aparelhos da sua casa. Os bits de host são a parte que muda de aparelho para aparelho: o último número, vinte e três no celular, quarenta na TV. A barra vinte e seis deixa seis bits para os hosts, porque trinta e dois menos vinte e seis dá seis. E dois elevado a seis é sessenta e quatro. Os dois caminhos sempre concordam. Agora troque a faca. Com barra vinte e sete, duzentos e cinquenta e seis menos duzentos e vinte e quatro: pedaços de trinta e dois. Com barra vinte e oito, pedaços de dezesseis, uma linha inteira da barra. Com barra trinta, pedaços de quatro, o menor fio que o simulador aceita. Quanto maior o número depois da barra, menor o pedaço.",
    "visual": {
     "descricao": "Barra de 16 por 16 quadradinhos. A conta 256 menos 192, os 6 bits de host em laranja, e a barra se quebrando em pedaços de 64, 32, 16 e 4.",
     "passos": [
@@ -89,6 +175,28 @@
      "dica": "Ache o octeto da máscara que não é 255 nem 0 e faça 256 menos ele. Para /n, converta antes: /25 = 128, /27 = 224.",
      "cena": "cena-02"
     }
+   ],
+   "termos": [
+    {
+     "termo": "octeto",
+     "def": "cada um dos 4 números do IP: 8 bits, de 0 a 255"
+    },
+    {
+     "termo": "máscara",
+     "def": "diz quantos bits do IP são de rede; /26 = 26 bits de rede"
+    },
+    {
+     "termo": "bits de rede",
+     "def": "a parte do IP igual para todos da mesma rede"
+    },
+    {
+     "termo": "bits de host",
+     "def": "a parte do IP que muda de aparelho para aparelho"
+    },
+    {
+     "termo": "bloco",
+     "def": "quantos endereços cabem em cada sub-rede: 256 menos o octeto da máscara"
+    }
    ]
   },
   {
@@ -126,12 +234,22 @@
      "dica": "Quantas vezes o 16 cabe inteiro em 200? Multiplique de volta. Os rótulos à esquerda da barra contam de 16 em 16.",
      "cena": "cena-03"
     }
+   ],
+   "termos": [
+    {
+     "termo": "sub-rede",
+     "def": "um pedaço da barra: um bloco de endereços alinhado"
+    },
+    {
+     "termo": "múltiplo",
+     "def": "0, b, 2b, 3b...: os únicos começos possíveis de um bloco de tamanho b"
+    }
    ]
   },
   {
    "id": "cena-04",
    "titulo": "CEP, casa e megafone",
-   "narracao": "Cada pedaço é uma rua, e cada rua tem três tipos de endereço. Pegue o IP cento e setenta e dois ponto dezenove ponto trinta ponto cento e sessenta e três, barra vinte e sete. Pedaços de trinta e dois. Trinta e dois cabe cinco vezes em cento e sessenta e três, e cinco vezes trinta e dois dá cento e sessenta. O primeiro quadradinho da rua, o cento e sessenta, é o endereço de rede. Pense nele como o CEP: ele identifica a rua inteira, e ninguém mora no CEP. O último quadradinho, o cento e noventa e um, é o broadcast. Ele é o megafone da rua: o que chega nele vai para todos. Também não é casa de ninguém. Entre os dois ficam as casas, do cento e sessenta e um ao cento e noventa. São os IPs que você pode pôr numa interface. E o cento e noventa e dois? É o CEP da rua seguinte. O broadcast é sempre o próximo começo menos um. Agora, as três confusões que mais custam pontos. A máscara, duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e vinte e quatro, não é a rede: ela é a faca, não um endereço. O IP da interface, o cento e sessenta e três, também não é a rede: ele é uma casa. E o broadcast não é o cento e noventa e dois: esse já pertence à rua vizinha.",
+   "narracao": "Cada pedaço é uma rua, e cada rua tem três tipos de endereço. Pegue o IP cento e setenta e dois ponto dezenove ponto trinta ponto cento e sessenta e três, barra vinte e sete. Pedaços de trinta e dois. Trinta e dois cabe cinco vezes em cento e sessenta e três, e cinco vezes trinta e dois dá cento e sessenta. O primeiro quadradinho da rua, o cento e sessenta, é o endereço de rede. Pense nele como o CEP: ele identifica a rua inteira, e ninguém mora no CEP. O último quadradinho, o cento e noventa e um, é o broadcast. Ele é o megafone da rua: o que chega nele vai para todos. Também não é casa de ninguém. E você usa esse megafone todo dia. Quando o celular entra no Wi-Fi, ele ainda não tem IP. Então ele grita para a rede inteira, pelo broadcast, pedindo um endereço, e o roteador responde. Esse pedido tem nome: DHCP. Entre os dois ficam as casas, do cento e sessenta e um ao cento e noventa. São os IPs que você pode pôr numa interface. Na sua casa, o celular, a TV e a impressora são casas da mesma rua. Por isso você imprime e espelha a tela mesmo com a Internet fora do ar: ninguém precisa sair da rua. E o cento e noventa e dois? É o CEP da rua seguinte. O broadcast é sempre o próximo começo menos um. Agora, as três confusões que mais custam pontos. A máscara, duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e vinte e quatro, não é a rede: ela é a faca, não um endereço. O IP da interface, o cento e sessenta e três, também não é a rede: ele é uma casa. E o broadcast não é o cento e noventa e dois: esse já pertence à rua vizinha.",
    "visual": {
     "descricao": "Barra cortada de 32 em 32 com a rua de 160 a 191: o CEP em azul, as casas em laranja, o megafone escuro e o CEP da rua seguinte tracejado. Ao lado, a analogia e as três confusões.",
     "passos": [
@@ -139,7 +257,9 @@
      "Trinta e dois cabe cinco vezes",
      "é o endereço de rede",
      "é o broadcast",
+     "Quando o celular entra no Wi-Fi",
      "Entre os dois ficam as casas",
+     "Na sua casa, o celular",
      "E o cento e noventa e dois",
      "as três confusões",
      "ela é a faca",
@@ -192,12 +312,26 @@
      "explicacao": "Rede e broadcast nunca vão numa interface. O simulador recusa os dois.",
      "cena": "cena-04"
     }
+   ],
+   "termos": [
+    {
+     "termo": "endereço de rede",
+     "def": "o primeiro do bloco (o CEP); identifica a rede, ninguém usa"
+    },
+    {
+     "termo": "broadcast",
+     "def": "o último do bloco (o megafone); fala com todos da rede"
+    },
+    {
+     "termo": "DHCP",
+     "def": "o pedido de IP que o celular faz por broadcast ao entrar no Wi-Fi (RFC 2131)"
+    }
    ]
   },
   {
    "id": "cena-05",
    "titulo": "Mesmo fio, mesmo pedaço",
-   "narracao": "Um fio liga duas interfaces, e as duas pontas moram na mesma rua. Isso dá três exigências: a mesma máscara, o mesmo pedaço e casas diferentes. Um switch não muda nada disso. Ele é só um corredor: tudo o que está pendurado nele, incluindo a interface do roteador, mora na mesma rua. Agora volta o sudoku. Imagine um roteador cuja máscara, do lado do switch, veio travada em barra vinte e seis. Do outro lado do switch, um host com o IP travado em cento e noventa e oito ponto cinquenta e um ponto cem ponto quarenta e cinco, e a máscara aberta. Primeira dedução: a máscara do host tem que ser barra vinte e seis, igual à do roteador. Segunda dedução: com pedaços de sessenta e quatro, o quarenta e cinco mora no pedaço de zero a sessenta e três. Terceira dedução: o IP do roteador tem que ser uma casa desse pedaço, do um ao sessenta e dois, menos o quarenta e cinco, que já tem dono. Repare: dois campos travados decidiram os campos abertos. É isso que você vai fazer em cada fio da defesa.",
+   "narracao": "Um fio liga duas interfaces, e as duas pontas moram na mesma rua. Isso dá três exigências: a mesma máscara, o mesmo pedaço e casas diferentes. Um switch não muda nada disso. Switch é o aparelho que liga várias máquinas na mesma rede e só repassa os pacotes: no NetPractice, ele nem tem IP. Na sua casa, as portas de trás do roteador Wi-Fi e o próprio Wi-Fi fazem esse papel. Ele é um corredor: tudo o que está pendurado nele, incluindo a interface do roteador, mora na mesma rua. Agora volta o sudoku. Imagine um roteador cuja máscara, do lado do switch, veio travada em barra vinte e seis. Do outro lado do switch, um host com o IP travado em cento e noventa e oito ponto cinquenta e um ponto cem ponto quarenta e cinco, e a máscara aberta. Primeira dedução: a máscara do host tem que ser barra vinte e seis, igual à do roteador. Segunda dedução: com pedaços de sessenta e quatro, o quarenta e cinco mora no pedaço de zero a sessenta e três. Terceira dedução: o IP do roteador tem que ser uma casa desse pedaço, do um ao sessenta e dois, menos o quarenta e cinco, que já tem dono. Repare: dois campos travados decidiram os campos abertos. É isso que você vai fazer em cada fio da defesa.",
    "visual": {
     "descricao": "Host, switch e roteador, com a ficha de campos. A máscara travada passa para o host, a barra mostra o pedaço de 0 a 63 com o 45 ocupado, e o IP do roteador é escolhido entre as casas livres.",
     "passos": [
@@ -231,6 +365,16 @@
      ],
      "explicacao": "255.255.255.240 dá pedaços de 16. O 16 cabe 2 vezes em 45: a rua vai de .32 a .47. Casas livres: .33 a .46, menos o .45.",
      "cena": "cena-05"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "enlace",
+     "def": "o fio entre duas interfaces; cada fio é uma sub-rede"
+    },
+    {
+     "termo": "switch",
+     "def": "corredor: tudo o que está nele é a mesma sub-rede"
     }
    ]
   },
@@ -274,12 +418,18 @@
      "explicacao": "Para checar sobreposição, escreva cada lote como faixa (começo a fim) e veja se as faixas se cruzam.",
      "cena": "cena-06"
     }
+   ],
+   "termos": [
+    {
+     "termo": "sobreposição",
+     "def": "dois blocos com endereços em comum; o roteador recusa"
+    }
    ]
   },
   {
    "id": "cena-07",
    "titulo": "Placas de estrada: destino e next hop",
-   "narracao": "Quando o destino não mora em nenhuma rua do roteador, ele consulta a tabela de rotas, que na tela se chama Routes. Cada linha é uma placa de estrada. À esquerda, o destino: uma rua inteira, escrita como CEP e barra. À direita, o next hop: para quem entregar o pacote. E aqui vem a regra de ouro. O next hop é sempre um vizinho direto, uma casa na mesma rua de uma das interfaces do roteador. Você não entrega uma carta para alguém do outro lado da cidade: entrega para o carteiro da esquina. Siga o pacote nesta rede, que é o loteamento da cena anterior. O host A, no ponto cem, quer falar com B, no ponto cento e cinquenta. A tem uma rota default apontando para R1, no ponto um. R1 lê as placas: dez ponto quarenta ponto sete ponto cento e vinte e oito barra vinte e seis, next hop ponto duzentos e quarenta e nove, que é R2, vizinho no fio do meio. R2 tem B na própria rua e entrega direto. Mais um detalhe do simulador: ele lê as placas de cima para baixo e obedece a primeira que serve. A default serve para tudo. Se ela estiver no topo, engole o resto. Por isso, a default vai sempre por último.",
+   "narracao": "Quando o destino não mora em nenhuma rua do roteador, ele consulta a tabela de rotas, que na tela se chama Routes. Cada linha é uma placa de estrada. À esquerda, o destino: uma rua inteira, escrita como CEP e barra. À direita, o next hop, o próximo salto: o aparelho que recebe o pacote em seguida. E aqui vem a regra de ouro. O next hop é sempre um vizinho direto, uma casa na mesma rua de uma das interfaces do roteador. Você não entrega uma carta para alguém do outro lado da cidade: entrega para o carteiro da esquina. O seu celular tem a tabela mais simples que existe, com uma linha só: default, next hop cento e noventa e dois ponto cento e sessenta e oito ponto zero ponto um, o roteador Wi-Fi. Default quer dizer qualquer destino que não tenha placa própria. Siga o pacote nesta rede, que é o loteamento da cena anterior. O host A, no ponto cem, quer falar com B, no ponto cento e cinquenta. A tem uma rota default apontando para R1, no ponto um. R1 lê as placas: dez ponto quarenta ponto sete ponto cento e vinte e oito barra vinte e seis, next hop ponto duzentos e quarenta e nove, que é R2, vizinho no fio do meio. R2 tem B na própria rua e entrega direto. Mais um detalhe do simulador: ele lê as placas de cima para baixo e obedece a primeira que serve. A default serve para tudo. Se ela estiver no topo, engole o resto. Por isso, a default vai sempre por último.",
    "visual": {
     "descricao": "Uma tabela de rotas vira placas de estrada. A corrente A, R1, R2 e B com os IPs da cena 6; o pacote anda placa a placa. Depois, a mesma tabela lida de cima para baixo, com a default no lugar errado e no lugar certo.",
     "passos": [
@@ -288,6 +438,7 @@
      "À direita, o next hop",
      "a regra de ouro",
      "o carteiro da esquina",
+     "O seu celular tem a tabela",
      "Siga o pacote",
      "A tem uma rota default",
      "R1 lê as placas",
@@ -340,18 +491,40 @@
      "explicacao": "O next hop é sempre uma casa na mesma rua de uma interface do roteador que escreve a placa.",
      "cena": "cena-07"
     }
+   ],
+   "termos": [
+    {
+     "termo": "Routes",
+     "def": "a tabela de rotas: placas destino => next hop"
+    },
+    {
+     "termo": "destino",
+     "def": "a rede que a placa cobre, escrita como endereço de rede/máscara"
+    },
+    {
+     "termo": "next hop",
+     "def": "o próximo aparelho a receber o pacote; sempre um vizinho direto"
+    },
+    {
+     "termo": "default",
+     "def": "0.0.0.0/0: qualquer destino sem placa própria"
+    },
+    {
+     "termo": "first match",
+     "def": "o simulador usa a primeira placa que serve, de cima para baixo"
+    }
    ]
   },
   {
    "id": "cena-08",
    "titulo": "A carta de volta",
-   "narracao": "O simulador testa cada objetivo duas vezes: a ida, que no log aparece como Forward way, e a volta, Reverse way. Pense numa carta: ela só vale se a resposta conseguir voltar. A resposta é outro pacote, que faz o caminho inteiro no sentido contrário e consulta as placas de cada roteador de novo. Veja a mesma rede, agora com um erro. A placa de R2 para o lado de A ficou dez ponto quarenta ponto sete ponto zero, barra vinte e seis. A ida de A até B passa, porque ela não depende dessa placa. Agora a volta. B entrega a resposta para R2. R2 procura o ponto cem. Não está em nenhuma rua dele. Ele lê a placa: zero barra vinte e seis cobre do zero ao sessenta e três. O cem fica de fora. Nenhuma placa serve, e o pacote morre em R2. No log, você vê a ida OK e a volta KO. O hábito que evita isso: toda vez que escrever uma placa de ida num roteador, escreva na hora a placa de volta no roteador do outro lado.",
+   "narracao": "O simulador testa cada objetivo duas vezes: a ida, que no log aparece como Forward way, e a volta, Reverse way. Pense no celular abrindo um site: o pedido sai, mas a página que aparece na tela é a resposta, e ela só chega porque existe caminho de volta até o seu IP. Como uma carta, que só vale se a resposta conseguir voltar. A resposta é outro pacote, que faz o caminho inteiro no sentido contrário e consulta as placas de cada roteador de novo. Veja a mesma rede, agora com um erro. A placa de R2 para o lado de A ficou dez ponto quarenta ponto sete ponto zero, barra vinte e seis. A ida de A até B passa, porque ela não depende dessa placa. Agora a volta. B entrega a resposta para R2. R2 procura o ponto cem. Não está em nenhuma rua dele. Ele lê a placa: zero barra vinte e seis cobre do zero ao sessenta e três. O cem fica de fora. Nenhuma placa serve, e o pacote morre em R2. No log, você vê a ida OK e a volta KO. O hábito que evita isso: toda vez que escrever uma placa de ida num roteador, escreva na hora a placa de volta no roteador do outro lado.",
    "visual": {
     "descricao": "A corrente da cena anterior. O pacote vai de A até B e volta até R2, onde para. A barra mostra a placa .0/26 cobrindo de 0 a 63 e o 100 do lado de fora.",
     "passos": [
      "a ida, que no log",
      "a volta, Reverse way",
-     "Pense numa carta",
+     "Pense no celular abrindo um site",
      "agora com um erro",
      "A ida de A até B passa",
      "Agora a volta",
@@ -384,12 +557,26 @@
      "explicacao": "Duas perguntas para cada placa: o destino cobre o alvo? O next hop é vizinho?",
      "cena": "cena-08"
     }
+   ],
+   "termos": [
+    {
+     "termo": "Forward way",
+     "def": "a ida do pacote, no log"
+    },
+    {
+     "termo": "Reverse way",
+     "def": "a volta da resposta, no log"
+    },
+    {
+     "termo": "log",
+     "def": "o relatório abaixo da rede que diz onde o pacote parou"
+    }
    ]
   },
   {
    "id": "cena-09",
    "titulo": "A Internet não liga para ramal",
-   "narracao": "A Internet do simulador tem duas manias. A primeira: ela não entrega pacote para endereço privado. Pense no ramal de uma empresa. O ramal duzentos e quatro existe em milhares de empresas, então a operadora não tem como saber para qual delas ligar. Os endereços privados, definidos na RFC mil novecentos e dezoito, são os ramais da Internet. São três blocos: dez barra oito; cento e setenta e dois ponto dezesseis barra doze, que vai do cento e setenta e dois ponto dezesseis até o cento e setenta e dois ponto trinta e um; e cento e noventa e dois ponto cento e sessenta e oito barra dezesseis. Um host que precisa falar com a Internet tem que ter um número completo, um IP público. A segunda mania: a Internet não aceita rota default. Ela precisa de uma placa explícita que cubra a sua rede, como uma lista telefônica que tem o seu número. Uma armadilha comum é a Internet vir com uma placa barra trinta e um, que cobre só dois endereços. Troque pelo bloco que contém os seus hosts. Resumo: para sair, a default do roteador basta. Para voltar, a Internet precisa do seu CEP.",
+   "narracao": "A Internet do simulador tem duas manias. A primeira: ela não entrega pacote para endereço privado. Pense no ramal de uma empresa. O ramal duzentos e quatro existe em milhares de empresas, então a operadora não tem como saber para qual delas ligar. Os endereços privados, definidos na RFC mil novecentos e dezoito, são os ramais da Internet. São três blocos: dez barra oito; cento e setenta e dois ponto dezesseis barra doze, que vai do cento e setenta e dois ponto dezesseis até o cento e setenta e dois ponto trinta e um; e cento e noventa e dois ponto cento e sessenta e oito barra dezesseis. O cento e noventa e dois ponto cento e sessenta e oito ponto zero ponto vinte e três do seu celular é um ramal: existe em milhões de casas. Na vida real, o roteador da operadora troca esse ramal pelo IP público da sua casa antes de o pacote sair. Essa troca se chama NAT. O simulador do NetPractice não tem NAT. Por isso, lá, um host que precisa falar com a Internet tem que ter um número completo, um IP público. A segunda mania: a Internet não aceita rota default. Ela precisa de uma placa explícita que cubra a sua rede, como uma lista telefônica que tem o seu número. Uma armadilha comum é a Internet vir com uma placa barra trinta e um, que cobre só dois endereços. Troque pelo bloco que contém os seus hosts. Resumo: para sair, a default do roteador basta. Para voltar, a Internet precisa do seu CEP.",
    "visual": {
     "descricao": "A analogia do ramal em tabela, os três blocos privados e a régua do 172.16 ao 172.31. Depois, a rede host, roteador e Internet, com a placa default recusada, a placa /31 que não cobre o host e a placa certa.",
     "passos": [
@@ -397,6 +584,8 @@
      "Pense no ramal",
      "são os ramais da Internet",
      "até o cento e setenta e dois ponto trinta e um",
+     "do seu celular é um ramal",
+     "Essa troca se chama NAT",
      "um IP público",
      "não aceita rota default",
      "uma lista telefônica",
@@ -447,6 +636,24 @@
      ],
      "explicacao": "Dois pedaços vizinhos de 32 que formam um pedaço alinhado de 64 cabem numa placa /26. Isso só funciona porque o .64 é múltiplo de 64.",
      "cena": "cena-09"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "IP privado",
+     "def": "ramal: 10/8, 172.16/12, 192.168/16 (RFC 1918)"
+    },
+    {
+     "termo": "IP público",
+     "def": "número completo, único na Internet"
+    },
+    {
+     "termo": "NAT",
+     "def": "troca do ramal pelo IP público na saída de casa; o simulador não tem"
+    },
+    {
+     "termo": "RFC",
+     "def": "documento oficial que define um padrão da Internet"
     }
    ]
   },
@@ -637,6 +844,12 @@
        }
       ]
      }
+    }
+   ],
+   "termos": [
+    {
+     "termo": "Check again",
+     "def": "o botão que testa todos os objetivos"
     }
    ]
   },
@@ -960,6 +1173,12 @@
       ]
      }
     }
+   ],
+   "termos": [
+    {
+     "termo": "diagnóstico",
+     "def": "achar a primeira falha e perguntar por que até chegar num campo editável"
+    }
    ]
   },
   {
@@ -1000,6 +1219,12 @@
      ],
      "explicacao": "Cada mensagem do log aponta uma regra. Esta aponta o next hop: ele precisa ser vizinho direto.",
      "cena": "cena-13"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "pré-mortem",
+     "def": "imaginar que deu errado antes de começar, para prevenir"
     }
    ]
   },

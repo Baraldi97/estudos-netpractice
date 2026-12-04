@@ -3,8 +3,10 @@
      raiz: Element,               // <section class="player">
      roteiro: "roteiro.json", cues: "cues.json",
      visuais: { "cena-01": { montar(el, api), passo(n, api), sair() } },
-     transcricao: Element, painel: Element
+     transcricao: Element, painel: Element,
+     glossario: Element            // opcional: glossário de todos os termos da aula
    })
+   Campo opcional por cena: termos:[{termo, def}] aparece na caixa "Termos desta cena".
    Cada cena do roteiro: {id, titulo, narracao, visual:{descricao, passos:[âncoras]}, paradas:[...]}.
    Uma âncora é um trecho literal da narração: quando a fala chega nele, o
    visual recebe passo(n). Funciona igual com MP3 (cues.json com tempo por
@@ -70,7 +72,10 @@
     var visual = el("div", { class: "visual" });
     var areaParada = el("div", { class: "parada-area", hidden: "" });
     var legenda = el("div", { class: "legenda", "aria-live": "off" });
-    palco.appendChild(tituloCena); palco.appendChild(visual); palco.appendChild(areaParada); palco.appendChild(legenda);
+    var termosBox = el("details", { class: "termos-cena", hidden: "" });
+    if (ls("get", "np-termos") !== false) termosBox.setAttribute("open", "");
+    termosBox.addEventListener("toggle", function () { ls("set", "np-termos", termosBox.open); });
+    palco.appendChild(tituloCena); palco.appendChild(visual); palco.appendChild(areaParada); palco.appendChild(legenda); palco.appendChild(termosBox);
 
     var bPrev = el("button", { type: "button", "aria-label": "Cena anterior (seta esquerda)", title: "Cena anterior (←)", text: "⏮" });
     var bPlay = el("button", { type: "button", class: "primario", "aria-label": "Tocar (espaço)", title: "Tocar ou pausar (espaço)", text: "▶" });
@@ -136,7 +141,18 @@
 
     // ---------- Cena ----------
     function vis() { return (op.visuais || {})[cenas[idx].dados.id]; }
+    function montarTermos() {
+      var t = cenas[idx].dados.termos || [];
+      termosBox.innerHTML = "";
+      termosBox.hidden = !t.length || emParada;
+      if (!t.length) return;
+      termosBox.appendChild(el("summary", { text: "Termos desta cena (" + t.length + ")" }));
+      var dl = el("dl");
+      t.forEach(function (x) { dl.appendChild(el("dt", { text: x.termo })); dl.appendChild(el("dd", { text: x.def })); });
+      termosBox.appendChild(dl);
+    }
     function montarVisual() {
+      montarTermos();
       var v = vis();
       visual.innerHTML = "";
       passoAtual = -1;
@@ -295,11 +311,12 @@
       proxima();
     }
     function abrirParada() {
-      emParada = true; visual.hidden = true; legenda.hidden = true; areaParada.hidden = false;
+      emParada = true; visual.hidden = true; legenda.hidden = true; termosBox.hidden = true; areaParada.hidden = false;
       bPlay.disabled = true;
     }
     function fecharParada() {
       emParada = false; visual.hidden = false; areaParada.hidden = true; areaParada.innerHTML = "";
+      termosBox.hidden = !((cenas[idx] && cenas[idx].dados.termos) || []).length;
       bPlay.disabled = false; atualizarCC();
     }
     function salvarResultados() { ls("set", chave + "-paradas", resultados); }
@@ -392,6 +409,26 @@
         op.transcricao.appendChild(bloco);
       });
     }
+    function montarGlossario() {
+      if (!op.glossario) return;
+      var vistos = {}, lista = [];
+      cenas.forEach(function (c, i) {
+        (c.dados.termos || []).forEach(function (x) {
+          var k = x.termo.toLowerCase();
+          if (!vistos[k]) { vistos[k] = 1; lista.push({ t: x.termo, d: x.def, i: i }); }
+        });
+      });
+      lista.sort(function (a, b) { return a.t.localeCompare(b.t, "pt"); });
+      var dl = el("dl", { class: "glossario" });
+      lista.forEach(function (x) {
+        var dt = el("dt");
+        var a = el("a", { href: "#player", text: x.t, title: "Ir para a cena " + (x.i + 1) });
+        a.addEventListener("click", function (e) { e.preventDefault(); irPara(x.i, 0, false); raiz.scrollIntoView({ behavior: "smooth" }); });
+        dt.appendChild(a);
+        dl.appendChild(dt); dl.appendChild(el("dd", { text: x.d + " (cena " + (x.i + 1) + ")" }));
+      });
+      op.glossario.innerHTML = ""; op.glossario.appendChild(dl);
+    }
     function marcarTranscricao() {
       if (!op.transcricao) return;
       Array.prototype.forEach.call(op.transcricao.querySelectorAll(".cena-trans"), function (b) {
@@ -444,6 +481,7 @@
       cues = c || { cenas: {} };
       montarCenas();
       montarTranscricao();
+      montarGlossario();
       montarPainel();
       var salvo = ls("get", chave + "-pos");
       irPara(salvo && salvo.cena < cenas.length ? salvo.cena : 0, salvo ? salvo.t : 0, false);
