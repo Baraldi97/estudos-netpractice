@@ -282,3 +282,118 @@ button.bit { padding: 0; min-width: 0; }
   .controles, .acoes, button { display: none !important; }
   body { font-size: 11pt; }
 }
+
+/* ---------- Aula 0004 em diante: componentes reutilizáveis ---------- */
+/* Barra de chocolate do último octeto (choco.js). Cores fixas: azul = rede (CEP),
+   laranja = casas (hosts), escuro = broadcast (megafone), vermelho = erro. */
+.choco-svg { width: 100%; height: auto; max-height: 26rem; display: block; overflow: visible; }
+.choco-svg .cq { fill: var(--bg-2); stroke: var(--rule); stroke-width: 1; transition: transform .7s cubic-bezier(.3,.7,.2,1), fill .35s, stroke .35s, opacity .35s; }
+.choco-svg .cq.clicavel { cursor: pointer; }
+.choco-svg .cq.clicavel:hover { stroke: var(--fg); stroke-width: 2; }
+.choco-svg .cq.rede { fill: var(--rede); stroke: var(--rede); }
+.choco-svg .cq.host { fill: var(--host-bg); stroke: var(--host-bg); }
+.choco-svg .cq.bc { fill: var(--fg); stroke: var(--fg); }
+.choco-svg .cq.usado { fill: var(--rede-bg); stroke: var(--rede-bg); }
+.choco-svg .cq.ok { fill: var(--ok); stroke: var(--ok); }
+.choco-svg .cq.marcado { stroke: var(--host); stroke-width: 3; }
+.choco-svg .cq.prox { fill: none; stroke: var(--muted); stroke-dasharray: 3 2; }
+.choco-svg .cq.erro { fill: none; stroke: var(--erro); stroke-width: 2.5; animation: cq-treme .4s; }
+.choco-svg .cq.apagado { opacity: .3; }
+.choco-svg .cq-num { font-family: var(--mono); font-size: 10px; fill: var(--fg); pointer-events: none; transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+.choco-svg .cq-num.inv { fill: var(--bg); font-weight: 600; }
+.choco-svg .cq-rot { font-family: var(--mono); font-size: 10px; fill: var(--muted); transition: transform .7s cubic-bezier(.3,.7,.2,1), fill .3s; }
+.choco-svg .cq-rot.corte { fill: var(--rede); font-weight: 600; }
+.choco-svg .cq-ped { fill: none; stroke: var(--rede); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: cq-desenha .9s ease forwards; }
+.choco-svg .cq-ped.ok { stroke: var(--ok); }
+.choco-svg .cq-ped.erro { stroke: var(--erro); stroke-width: 3; animation: cq-desenha .9s ease forwards, cq-pisca 1s .9s 2; }
+.choco-svg .cq-ped.fraco { stroke: var(--muted); stroke-width: 1.5; }
+.choco-svg .cq-marca { transition: transform .7s cubic-bezier(.3,.7,.2,1), opacity .3s; }
+.choco-svg .cq-marca path { fill: var(--host); }
+.choco-svg .cq-marca text { font-family: var(--mono); font-size: 12px; fill: var(--host); font-weight: 600; }
+@keyframes cq-desenha { to { stroke-dashoffset: 0; } }
+@keyframes cq-pisca { 50% { opacity: .25; } }
+@keyframes cq-treme { 25% { transform-origin: center; } 50% { opacity: .4; } }
+@media (max-width: 560px) {
+  .choco-svg .cq-num { font-size: 12px; letter-spacing: -.5px; }
+  .choco-svg .cq-rot { font-size: 13px; }
+  .choco-svg .cq-marca text { font-size: 15px; }
+}
+
+/* Ficha de sudoku (ficha.js) */
+table.ficha { border-collapse: collapse; font-size: .92rem; margin: .3rem 0; }
+table.ficha caption { text-align: left; font-style: italic; color: var(--muted); font-size: .9rem; }
+table.ficha th { font-weight: 400; font-style: italic; color: var(--muted); text-align: left; padding: .1rem .5rem; }
+table.ficha td { padding: .12rem .5rem; border-bottom: 1px solid var(--rule); }
+table.ficha td.v { font-family: var(--mono); white-space: nowrap; }
+table.ficha tr.travado td { color: var(--muted); }
+table.ficha tr.travado td.v { background: repeating-linear-gradient(135deg, var(--bg-2), var(--bg-2) 4px, transparent 4px, transparent 8px); }
+table.ficha .cadeado { font-style: normal; font-size: .68rem; margin-left: .4rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 .25rem; }
+table.ficha tr.aberto td.v span { border-bottom: 1px dashed var(--muted); }
+table.ficha tr.inicial td.v span { color: var(--muted); text-decoration: line-through; }
+table.ficha tr.ok td.v span { color: var(--ok); text-decoration: none; border-bottom-color: transparent; font-weight: 600; }
+table.ficha tr.erro td.v span { color: var(--erro); text-decoration: none; font-weight: 600; }
+table.ficha tr.pista td { color: var(--fg); }
+table.ficha tr.pista td.v { outline: 2px solid var(--rede); outline-offset: -2px; }
+table.ficha tr.foco td { background: var(--bg-2); }
+table.ficha .preenche { animation: fi-preenche 1.1s ease; }
+@keyframes fi-preenche { 0% { background: var(--rede-bg); } 100% { background: transparent; } }
+@media (max-width: 560px) { table.ficha { font-size: .78rem; } table.ficha td, table.ficha th { padding: .1rem .3rem; } }
+
+/* Balões da topologia (topo.js) */
+.topo-svg .balao text { font-family: var(--serif); font-style: italic; font-size: 15px; fill: var(--fg); }
+.topo-svg .balao { opacity: 0; transition: opacity .4s; }
+.topo-svg .balao.on { opacity: 1; animation: bal-entra .5s ease; }
+.topo-svg .balao.falha text { fill: var(--erro); }
+.topo-svg .balao.ok text { fill: var(--ok); }
+.topo-svg text.rotulo-enl.ok { fill: var(--ok); }
+.topo-svg text.rotulo-enl.erro { fill: var(--erro); }
+@keyframes bal-entra { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 560px) { .topo-svg .balao text { font-size: 21px; } }
+
+/* Pulso do pacote e varredura de tabela */
+.topo-svg .pacote { filter: drop-shadow(0 0 3px var(--bg)); }
+.tabela-rotas tr.varre td { animation: varre 1.8s ease; }
+.tabela-rotas tr.varre.d1 td { animation-delay: .6s; }
+.tabela-rotas tr.varre.d2 td { animation-delay: 1.2s; }
+@keyframes varre { 0%, 100% { background: transparent; } 20%, 40% { background: var(--rede-bg); } }
+
+/* Cena em duas colunas e analogias */
+.cena-dupla { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .6rem 1.4rem; align-items: start; }
+.cena-dupla > * { min-width: 0; }
+.cena-dupla.igual { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 680px) { .cena-dupla, .cena-dupla.igual { grid-template-columns: 1fr; } }
+table.analogia { border-collapse: collapse; font-size: .98rem; margin: .3rem 0; }
+table.analogia th { font-weight: 400; font-style: italic; color: var(--muted); text-align: left; padding: .1rem .6rem .1rem 0; }
+table.analogia td { padding: .2rem .6rem .2rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.analogia td:first-child { font-style: italic; }
+table.analogia tr.aparece { opacity: 0; transition: opacity .4s; }
+table.analogia tr.aparece.on { opacity: 1; }
+.movimentos { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; margin: .5rem 0; }
+.movimentos > div { border-top: 3px solid var(--rule); padding: .3rem .2rem; transition: border-color .4s, opacity .4s, transform .4s; }
+.movimentos > div.on { border-color: var(--fg); }
+.movimentos b { font-family: var(--mono); font-weight: 600; margin-right: .3rem; }
+.movimentos span { display: block; color: var(--muted); font-style: italic; font-size: .92rem; }
+.porques { list-style: none; padding: 0; margin: .3rem 0; counter-reset: pq; }
+.porques li { counter-increment: pq; display: grid; grid-template-columns: 2.2rem 1fr; gap: .4rem; padding: .25rem 0; border-bottom: 1px solid var(--rule); }
+.porques li::before { content: counter(pq) "º"; font-family: var(--mono); color: var(--muted); }
+.porques li b { font-weight: 600; }
+.porques li.raiz { border-bottom: 2px solid var(--fg); }
+.causa { border-left: 3px solid var(--fg); padding: .2rem .8rem; margin: .4rem 0; }
+.raciocinio { min-height: 2.8em; font-size: 1.02rem; margin: .4rem 0; border-left: 3px solid var(--rede); padding: .1rem .8rem; }
+.raciocinio .passo { font-family: var(--mono); color: var(--rede); font-size: .85rem; display: block; }
+.log-mini { font-family: var(--mono); font-size: .82rem; line-height: 1.5; margin: .3rem 0; }
+.log-mini .ok { color: var(--ok); } .log-mini .erro { color: var(--erro); }
+
+/* Laboratório (choco.js) */
+.laboratorio [hidden] { display: none !important; }
+.laboratorio { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .8rem 0 1rem; margin: 1rem 0; }
+.lab-controles { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; }
+.lab-controles input[type="text"] { width: 11rem; }
+.lab-faca { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.lab-corpo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; margin: .6rem 0; align-items: start; }
+@media (max-width: 680px) { .lab-corpo { grid-template-columns: 1fr; } }
+.lab-leitura p { margin: .2rem 0; }
+.grande-lab { font-size: 1.3rem; }
+.lab-msg { min-height: 1.6em; }
+.barra-instr { margin: 0 0 .4rem; }
+.barra-parada { max-width: 34rem; }

@@ -20,6 +20,8 @@
 
 **Relação com as regras do curso.** A regra de integridade do projeto (nunca dar a configuração final dos níveis oficiais, ajuda em escada até o passo 4) está alinhada ao cap. III. O modo defesa do curso treina sem calculadora, mais duro que o subject, que tolera `bc`.
 
+**Revisão da regra de integridade (2026-12-04).** O Rodrigo achou a regra estrita demais: ele quer ver o raciocínio resolvido, não entregar o que o tutor fez. O cap. III (p. 4 e 5) não proíbe explicação resolvida: pede que ele só use o que entende por completo e consegue defender. Decisão: resoluções comentadas passo a passo são permitidas, mas nas aulas publicadas usam redes inventadas que copiam o formato e as armadilhas de cada nível, por dois motivos: a licença do pacote proíbe duplicar o conteúdo dele em qualquer outro contexto, e o repositório é público; e os números dos níveis oficiais são sorteados por login, então o que transfere para a defesa é o método. Os arquivos de entrega e o README continuam sendo só dele.
+
 ## Mecânica da interface (lida em `js/sim.js` e `js/show.js` do pacote 1.9)
 
 Vocabulário da tela, em inglês: *interface*, *IP*, *Mask*, *Routes* (destino `=>` next hop), *Goal*, *Check again*, *Get my config*, *host*, *router*, *switch*, *Internet*, logs *Forward way* e *Reverse way*.

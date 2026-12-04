@@ -5,6 +5,8 @@
    - campos:  {campos:[{rotulo, resposta, tipo:'ip'|'numero'|'binario'|'cidr'|'texto'}]}
    - bits:    {n, inicial, alvo (string de bits) | alvoDecimal, mostrarDecimal, modo:'mascara'?}
    - netsim:  {rede} (precisa de netsim.js)
+   - barra:   {base, marca, linhas?, alvos:[{rotulo, v, cls}]} (precisa de choco.js):
+              clicar, na ordem, nos quadradinhos pedidos da barra do último octeto
    Campos comuns: pergunta (HTML), explicacao (HTML, mostrada no acerto),
    dica (HTML, mostrada no erro), cena (id da cena para rever). */
 (function (g) {
@@ -177,6 +179,34 @@
           registrar(s === alvo, s === alvo ? p.explicacao : p.dica);
         });
         desenhar();
+      } else if (p.tipo === "barra") {
+        var instr = el("p", { class: "barra-instr", "aria-live": "polite" });
+        var area2 = el("div", { class: "barra-parada" });
+        corpo.appendChild(instr);
+        corpo.appendChild(area2);
+        var k = 0, falhou = false;
+        var choco = g.NP.Choco.criar(area2, { base: p.base, linhas: p.linhas, rotulo: "Barra do último octeto: clique no quadradinho pedido", aoClicar: function (v) {
+          if (resolvido || falhou) return;
+          var alvo = p.alvos[k];
+          if (v === alvo.v) {
+            choco.cel(v, alvo.cls || "ok"); choco.num(v, v);
+            k++;
+            if (k >= p.alvos.length) registrar(true, p.explicacao);
+            else instr.innerHTML = "Agora clique: <strong>" + p.alvos[k].rotulo + "</strong>";
+          } else {
+            falhou = true;
+            choco.cel(v, "erro"); choco.num(v, v);
+            registrar(false, "Você clicou no ." + v + ". " + (p.dica || ""));
+          }
+        } });
+        var preparar = function () {
+          k = 0; falhou = false;
+          choco.limpar();
+          if (p.marca != null) { choco.marca(p.marca, String(p.marca)); choco.cel(p.marca, "marcado"); }
+          instr.innerHTML = "Clique: <strong>" + p.alvos[0].rotulo + "</strong>";
+        };
+        preparar();
+        limpar = preparar;
       } else if (p.tipo === "netsim") {
         var area = el("div");
         corpo.appendChild(area);

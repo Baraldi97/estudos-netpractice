@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 0004: A defesa passo a passo</title>
+<meta name="description" content="NetPractice, Aula 0004: bloco, fio, rota e volta em passos pequenos, com analogias, três resoluções comentadas no formato dos níveis 6 a 10 e dois exercícios no simulador.">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .grande { font-family: var(--mono); font-size: 1.15rem; margin: .25rem 0; }
+  .grande strong { font-weight: 600; }
+  .caixa { display: inline-block; border: 1px solid var(--fg); border-radius: 4px; padding: .2rem .7rem; }
+  .so { display: none; }
+  .so.on { display: block; }
+  .placa-grande { font-family: var(--mono); font-size: 1.2rem; border-collapse: collapse; margin: .4rem 0; }
+  .placa-grande th { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--muted); font-size: .95rem; text-align: left; padding: .2rem .8rem; }
+  .placa-grande td { padding: .4rem .8rem; border: 2px solid var(--rule); transition: border-color .4s, background .4s; }
+  .placa-grande td.on { border-color: var(--fg); background: var(--bg-2); }
+  .regra { font-size: 1.1rem; margin: .5rem 0; }
+  .confusoes { list-style: none; padding: 0; margin: .3rem 0; }
+  .confusoes li { margin: .3rem 0; }
+  .confusoes .x { color: var(--erro); font-family: var(--mono); margin-right: .3rem; }
+  .ritual { border: 1px solid var(--fg); border-radius: 4px; padding: .5rem 1rem; max-width: 34rem; }
+  .ritual ol { margin: .2rem 0; padding-left: 1.3rem; }
+  .titulo-vermelho { color: var(--erro); font-style: italic; font-size: 1.15rem; margin: .2rem 0; }
+  .pitch { font-size: 1.12rem; }
+  .pitch li { margin: .35rem 0; }
+  @media (max-width: 560px) { .placa-grande { font-size: .95rem; } .grande { font-size: 1rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="topo"><a href="../../../../index.html">NetPractice · início</a><span>Aula 0004 · cerca de 16 min + 16 paradas + laboratório</span></nav>
+  <h1>A defesa passo a passo: do bloco ao diagnóstico</h1>
+  <p class="sub">Quatro movimentos em passos pequenos, três resoluções comentadas no formato dos níveis 6 a 10 e duas redes para você resolver, tudo com redes inventadas.</p>
+  <p class="legenda-cores">Cores fixas do curso: <span class="rede">azul = rede (o CEP)</span>, <span class="host">laranja = host (as casas)</span>, escuro = broadcast (o megafone), <span class="ok">verde = passou</span>, <span class="erro">vermelho = falhou</span>.</p>
+
+  <section class="player" id="player" aria-label="Videoaula"></section>
+  <p class="nota">Atalhos: espaço toca ou pausa, setas trocam de cena, C liga e desliga a legenda. Passe o mouse nos marcadores da barra para ver o nome de cada cena.</p>
+
+  <h2>Seu resultado</h2>
+  <section class="painel" id="painel"></section>
+
+  <h2>Laboratório: a barra de chocolate</h2>
+  <p class="texto">Mexa na faca (a máscara) e veja a barra quebrar. Clique em qualquer quadradinho para mudar o IP. No <strong>modo desafio</strong>, a barra esconde os cortes, sorteia um IP e uma máscara, e você clica no CEP e no megafone contra o relógio. Meta antes da defesa: 10 seguidas sem errar, cada uma em menos de 10 segundos.</p>
+  <section class="laboratorio" id="laboratorio" aria-label="Laboratório interativo"></section>
+
+  <h2>Fechamento</h2>
+  <ol class="resumo">
+    <li><strong>Bloco e fio.</strong> Bloco = 256 menos o octeto da máscara que não é 255 nem 0. Os pedaços começam no zero e andam de bloco em bloco. As duas pontas de um fio (e tudo num switch) usam a mesma máscara e moram no mesmo pedaço, nunca no CEP nem no megafone.</li>
+    <li><strong>Placas.</strong> O destino de uma placa é uma rua inteira (CEP e barra) que cobre o alvo; o next hop é sempre um vizinho direto. O simulador usa a primeira placa que serve: <code>default</code> por último.</li>
+    <li><strong>Volta e Internet.</strong> Todo objetivo é testado na ida e na volta. A Internet descarta ramais (RFC 1918) e não aceita <code>default</code>: precisa de uma placa explícita que cubra os seus hosts públicos.</li>
+  </ol>
+
+  <div class="cartao">
+    <h3>Desafio</h3>
+    <p>1. Laboratório, modo desafio: 10 seguidas sem errar. 2. Os níveis 6 a 10 no simulador oficial, um por vez, 5 minutos cada, sem calculadora. Antes de cada <em>Check again</em>, faça o ritual da cena 13: fio por fio, placa por placa, ida e volta.</p>
+    <p class="nota">Se travar, me conte no chat qual objetivo falha, o que diz a primeira linha vermelha do log e o que você já tentou.</p>
+  </div>
+
+  <h3>Que cena cada nível da defesa usa</h3>
+  <ul>
+    <li>Nível 6: cenas 2 a 5 e 9 (bloco, fio e Internet). Resolução comentada no mesmo formato: cena 10.</li>
+    <li>Nível 7: cenas 6 a 8 (loteamento, placas e volta). Resolução: cena 11, sem a Internet.</li>
+    <li>Nível 8: cenas 6 a 9, com ramal saindo para a Internet. Resolução: cena 11.</li>
+    <li>Níveis 9 e 10: tudo, com ênfase em diagnóstico. Método: cena 12 e o ritual da cena 13.</li>
+  </ul>
+
+  <h3>Fontes primárias</h3>
+  <ul>
+    <li><em>NetPractice subject</em>, versão 6.3: cap. III (p. 4 e 5), uso de IA; cap. V (p. 7 a 12), interface, objetivos e logs; cap. VII (p. 15), defesa.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc950">RFC 950</a>: a máscara de sub-rede e a divisão de uma rede em sub-redes.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc1918#section-3">RFC 1918, seção 3</a>: os três blocos privados (os ramais).</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4632#section-5.1">RFC 4632, seção 5.1</a>: num roteador real vale a rota mais específica. O simulador usa a primeira que casa (ver <a href="../../NOTES.md">NOTES.md</a>).</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc5737#section-3">RFC 5737, seção 3</a>: 192.0.2.0/24, 198.51.100.0/24 e 203.0.113.0/24, reservados para exemplos, usados aqui como IPs públicos.</li>
+  </ul>
+
+  <h3>Links</h3>
+  <ul>
+    <li>Anterior: <a href="../0003-niveis-6-a-10/">Aula 0003, níveis 6 a 10: as regras e o método</a></li>
+    <li>Base: <a href="../0002-mascara-e-cidr/">Aula 0002, máscara e CIDR</a> · <a href="../0001-binario-e-ipv4/">Aula 0001, binário e IPv4</a></li>
+    <li>Referência: <a href="../../reference/mascaras.html">tabela de máscaras</a></li>
+    <li><a href="../../../../index.html">Todas as aulas</a></li>
+  </ul>
+  <p class="nota">Ficou alguma dúvida? Me pergunte no chat do projeto. Posso refazer uma cena mais devagar, montar mais redes no formato de um nível ou te arguir sobre o conteúdo.</p>
+
+  <h2>Transcrição</h2>
+  <section class="transcricao" id="transcricao"></section>
+</main>
+
+<script src="../../assets/netsim.js"></script>
+<script src="../../assets/bits.js"></script>
+<script src="../../assets/topo.js"></script>
+<script src="../../assets/choco.js"></script>
+<script src="../../assets/ficha.js"></script>
+<script src="../../assets/voice.js"></script>
+<script src="../../assets/quiz.js"></script>
+<script src="../../assets/player.js"></script>
+<script>
+(function () {
+  "use strict";
+  var T = NP.Topo, C = NP.Choco, F = NP.Ficha;
+  function $(id) { return document.getElementById(id); }
+  function liga(id, v) { var e = $(id); if (e) e.classList.toggle("on", !!v); }
+  function ligaLista(ids, n, desde) { ids.forEach(function (id, i) { liga(id, n >= desde + i); }); }
+  function div(cls, html, id) { var d = document.createElement("div"); if (cls) d.className = cls; if (id) d.id = id; if (html) d.innerHTML = html; return d; }
+  function linhas(prefixo, textos, cls) {
+    return textos.map(function (t, i) { return "<p class='aparece " + (cls || "") + "' id='" + prefixo + i + "' style='margin:.15rem 0'>" + t + "</p>"; }).join("");
+  }
+  function tabela(id, titulo, ls) {
+    return "<table class='tabela-rotas aparece' id='" + id + "'><caption>" + titulo + "</caption>" +
+      ls.map(function (l, i) { return "<tr id='" + id + "-" + i + "'><td>" + l[0] + "</td><td>=&gt;</td><td>" + l[1] + "</td></tr>"; }).join("") + "</table>";
+  }
+  function linhaCls(id, cls) { var e = $(id); if (e) e.className = cls || ""; }
+  function texto(id, html) { var e = $(id); if (e && e.innerHTML !== html) e.innerHTML = html; }
+  function faixa(a, b, cls) { return [[a, b], cls]; }
+
+  /* animação temporizada do pacote: passos [[no, cls], ...] a cada 650 ms */
+  var timers = [];
+  function pararAnim() { timers.forEach(clearTimeout); timers = []; }
+  function anima(t, seq, ms) {
+    pararAnim();
+    seq.forEach(function (s, i) { timers.push(setTimeout(function () { s(t); }, i * (ms || 650))); });
+  }
+  function mover(id, cls, extra) { return function (t) { t.pacote(id, cls); if (extra) extra(t); }; }
+
+  /* Rede da cena 1 e 10 (formato do nível 6) */
+  function redeW(el, altura) {
+    var box = div(""); el.appendChild(box);
+    return T.criar(box, {
+      largura: 600, altura: altura || 150, rotulo: "Host W, switch, roteador R e Internet",
+      nos: [
+        { id: "W", tipo: "host", nome: "W", x: 105, y: 40, sub: "198.51.100.200" },
+        { id: "S", tipo: "switch", nome: "switch", x: 240, y: 40 },
+        { id: "R", tipo: "router", nome: "R", x: 370, y: 40, sub: "?\n192.0.2.34" },
+        { id: "I", tipo: "internet", nome: "Internet", x: 530, y: 40, sub: "192.0.2.33" }
+      ],
+      enlaces: [["W", "S"], ["S", "R"], ["R", "I", ".32/28"]]
+    });
+  }
+  function fichaW(el) {
+    return F.criar(el, { titulo: "Ficha do sudoku", linhas: [
+      { id: "w-ip", maquina: "W", campo: "IP", valor: "198.51.100.200", travado: true },
+      { id: "w-m", maquina: "W", campo: "Mask", valor: "255.255.255.0" },
+      { id: "r-ip", maquina: "R (switch)", campo: "IP", valor: "" },
+      { id: "r-m", maquina: "R (switch)", campo: "Mask", valor: "255.255.255.192", travado: true },
+      { id: "r2", maquina: "R (Internet)", campo: "IP/Mask", valor: "192.0.2.34/28", travado: true },
+      { id: "i", maquina: "Internet", campo: "IP/Mask", valor: "192.0.2.33/28", travado: true },
+      { id: "w-rt", maquina: "W", campo: "Route", valor: "default => ?" },
+      { id: "r-rt", maquina: "R", campo: "Route", valor: "10.0.0.0/8 => 192.0.2.33" },
+      { id: "i-rt", maquina: "Internet", campo: "Route", valor: "198.51.100.0/31 => 192.0.2.34" }
+    ] });
+  }
+  /* Corrente das cenas 7 e 8 (loteamento da cena 6) */
+  function corrente(el) {
+    var box = div(""); el.appendChild(box);
+    return T.criar(box, {
+      largura: 600, altura: 150, rotulo: "A, R1, R2 e B em série",
+      nos: [
+        { id: "A", tipo: "host", nome: "A", x: 50, y: 50, sub: ".100" },
+        { id: "R1", tipo: "router", nome: "R1", x: 210, y: 50, sub: ".1 | .250" },
+        { id: "R2", tipo: "router", nome: "R2", x: 390, y: 50, sub: ".249 | .129" },
+        { id: "B", tipo: "host", nome: "B", x: 550, y: 50, sub: ".150" }
+      ],
+      enlaces: [["A", "R1", ".0/25"], ["R1", "R2", ".248/30"], ["R2", "B", ".128/26"]]
+    });
+  }
+
+  var visuais = {
+    /* 1. O NetPractice é um sudoku */
+    "cena-01": {
+      montar: function (el) {
+        var topo = div("aparece", "", "c1t"); el.appendChild(topo);
+        this.t = redeW(topo, 150);
+        var d = div("cena-dupla"); el.appendChild(d);
+        var esq = div("aparece", "", "c1f"); d.appendChild(esq);
+        this.f = fichaW(esq);
+        d.appendChild(div("", "<div class='movimentos'>" +
+          "<div class='aparece' id='c1m0'><b>1</b>Bloco<span>a barra de chocolate</span></div>" +
+          "<div class='aparece' id='c1m1'><b>2</b>Fio<span>as duas pontas na mesma rua</span></div>" +
+          "<div class='aparece' id='c1m2'><b>3</b>Rota<span>placas de estrada</span></div>" +
+          "<div class='aparece' id='c1m3'><b>4</b>Volta<span>a carta precisa voltar</span></div></div>" +
+          "<p class='aparece' id='c1x'><span class='caixa'>3 resoluções comentadas · 2 redes para você</span></p>"));
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c1t", n >= 1); liga("c1f", n >= 1);
+        var pistas = n >= 2 ? { "w-ip": [null, "pista"], "r-m": [null, "pista"], "r2": [null, "pista"], "i": [null, "pista"] } : {};
+        this.f.estado(pistas, n >= 3 ? ["w-m", "r-ip", "w-rt", "r-rt", "i-rt"] : []);
+        if (n >= 3) { t.selo("W", "?", ""); t.selo("R", "?", ""); t.balao("R", "deduza pelas pistas"); }
+        ligaLista(["c1m0", "c1m1", "c1m2", "c1m3"], n, 4);
+        liga("c1x", n >= 8);
+      }
+    },
+
+    /* 2. A barra de chocolate */
+    "cena-02": {
+      montar: function (el) {
+        var d = div("cena-dupla"); el.appendChild(d);
+        var esq = div("aparece", "", "c2b"); d.appendChild(esq);
+        this.c = C.criar(esq, { rotulo: "Barra de 256 quadradinhos do último octeto" });
+        d.appendChild(div("", linhas("c2l", [
+          "<span class='grande'>/26 = 255.255.255.<strong>192</strong></span><br><span class='nota'>a máscara é a faca</span>",
+          "<span class='grande'>256 − 192 = <strong>64</strong></span>",
+          "<span class='grande' id='c2t'></span>",
+          "<span class='nota'>outro caminho: 32 − 26 = 6 bits de host</span><div id='c2bits'></div><span class='grande'>2<sup>6</sup> = 64</span>",
+          "<span class='regra'>Quanto maior o /n, <strong>menor</strong> o pedaço.</span>"
+        ])));
+        $("c2bits").innerHTML = "<div class='bits'>" + NP.Bits.octeto("11000000", { classe: function (i) { return i < 2 ? "r" : "h"; }, pesos: true }) + "</div>";
+      },
+      passo: function (n) {
+        liga("c2b", n >= 1);
+        liga("c2l0", n >= 2); liga("c2l1", n >= 3); liga("c2l2", n >= 4); liga("c2l3", n >= 5); liga("c2l4", n >= 9);
+        var tam = n >= 8 ? 4 : n >= 7 ? 16 : n >= 6 ? 32 : n >= 4 ? 64 : 256;
+        var rot = { 64: "4 pedaços de 64", 32: "/27 (.224): 8 pedaços de 32", 16: "/28 (.240): 16 pedaços de 16", 4: "/30 (.252): 64 pedaços de 4" };
+        texto("c2t", rot[tam] || "");
+        var cels = [];
+        if (n >= 2 && n < 4) cels.push([[0, 255], "usado"]);
+        this.c.estado({ tam: tam, cortes: tam < 256, cels: cels });
+      }
+    },
+
+    /* 3. Os pedaços começam no zero */
+    "cena-03": {
+      montar: function (el) {
+        var d = div("cena-dupla"); el.appendChild(d);
+        var esq = div(""); d.appendChild(esq);
+        this.c = C.criar(esq, { rotulo: "Barra cortada de 32 em 32" });
+        d.appendChild(div("", linhas("c3l", [
+          "Cortes de 32:<br><span class='mono'><span id='c3zero'>0</span> · 32 · 64 · 96 · 128 · 160 · 192 · 224</span>",
+          "<span class='rede'>O zero é o começo do primeiro pedaço.</span>",
+          "<span class='grande'>32 cabe <strong>2</strong> vezes em 77</span>",
+          "<span class='grande'>2 × 32 = <strong>64</strong> → pedaço 64 a 95</span>",
+          "<span class='erro'>Pedaço começando no 70? Não existe: 70 não é múltiplo de 32.</span>"
+        ])));
+      },
+      passo: function (n) {
+        liga("c3l0", n >= 1); liga("c3l1", n >= 3); liga("c3l2", n >= 5); liga("c3l3", n >= 6); liga("c3l4", n >= 7);
+        $("c3zero").className = n >= 3 ? "rede" : "";
+        var e = { tam: n >= 1 ? 32 : 256, cortes: n >= 2, cels: [], nums: [], pedacos: [] };
+        if (n >= 2) for (var b = 0; b < 256; b += 32) e.nums.push([b]);
+        if (n >= 3) e.cels.push([0, "rede"]);
+        if (n >= 4) { e.marca = [77, "77"]; e.cels.push([77, "marcado"]); }
+        if (n >= 5) e.pedacos.push({ ini: 0, tam: 32, cls: "fraco" }, { ini: 32, tam: 32, cls: "fraco" });
+        if (n >= 6) { e.pedacos.push({ ini: 64, tam: 32, cls: "" }); e.cels = e.cels.concat([[[65, 94], "host"], [64, "rede"], [95, "bc"], [77, "host marcado"]]); e.nums.push([95]); }
+        if (n >= 7) e.cels.push([[70, 101], "erro"]);
+        this.c.estado(e);
+      }
+    },
+
+    /* 4. CEP, casa e megafone */
+    "cena-04": {
+      montar: function (el) {
+        var d = div("cena-dupla"); el.appendChild(d);
+        var esq = div(""); d.appendChild(esq);
+        this.c = C.criar(esq, { base: "172.19.30.", rotulo: "Barra de 172.19.30.0 a 172.19.30.255, cortada de 32 em 32" });
+        d.appendChild(div("", "<p class='grande aparece' id='c4ip' style='margin:0'>172.19.30.163/27</p>" +
+          "<table class='analogia'><tr><th>na rua</th><th>na rede</th></tr>" +
+          "<tr class='aparece' id='c4a0'><td>CEP</td><td>rede <span class='rede mono'>.160</span></td></tr>" +
+          "<tr class='aparece' id='c4a1'><td>megafone</td><td>broadcast <span class='mono'>.191</span></td></tr>" +
+          "<tr class='aparece' id='c4a2'><td>casas</td><td>interfaces <span class='host mono'>.161 a .190</span></td></tr>" +
+          "<tr class='aparece' id='c4a3'><td>CEP da rua seguinte</td><td>próxima rede <span class='mono'>.192</span></td></tr></table>" +
+          "<p class='aparece' id='c4c' style='margin:.4rem 0 0'><em>Três confusões:</em></p><ul class='confusoes'>" +
+          "<li class='aparece' id='c4c0'><span class='x'>✗</span>máscara .224 é a rede → <span class='ok'>é a faca</span></li>" +
+          "<li class='aparece' id='c4c1'><span class='x'>✗</span>IP .163 é a rede → <span class='ok'>é uma casa</span></li>" +
+          "<li class='aparece' id='c4c2'><span class='x'>✗</span>broadcast é .192 → <span class='ok'>é .191</span></li></ul>"));
+      },
+      passo: function (n) {
+        liga("c4ip", n >= 1);
+        liga("c4a0", n >= 3); liga("c4a1", n >= 4); liga("c4a2", n >= 5); liga("c4a3", n >= 6);
+        liga("c4c", n >= 7); ligaLista(["c4c0", "c4c1", "c4c2"], n, 8);
+        var e = { tam: n >= 1 ? 32 : 256, cortes: n >= 1, cels: [], nums: [], pedacos: [] };
+        if (n >= 2) { e.marca = [163, "163"]; e.cels.push([163, "marcado"]); e.pedacos.push({ ini: 160, tam: 32 }); }
+        if (n >= 5) e.cels.push([[161, 190], "host"], [163, "host marcado"]);
+        if (n >= 3) { e.cels.push([160, "rede"]); e.nums.push([160]); }
+        if (n >= 4) { e.cels.push([191, "bc"]); e.nums.push([191]); }
+        if (n >= 6) { e.cels.push([192, "prox"]); e.nums.push([192]); }
+        if (n >= 8) e.cels.push([[0, 255], ""], [160, "rede"], [[161, 190], "host"], [191, "bc"], [163, "host marcado"], [192, "prox"]);
+        this.c.estado(e);
+      }
+    },
+
+    /* 5. Mesmo fio, mesmo pedaço */
+    "cena-05": {
+      montar: function (el) {
+        var box = div(""); el.appendChild(box);
+        this.t = T.criar(box, {
+          largura: 600, altura: 130, rotulo: "Host W, switch e roteador R",
+          nos: [
+            { id: "W", tipo: "host", nome: "host", x: 70, y: 40, sub: "198.51.100.45" },
+            { id: "S", tipo: "switch", nome: "switch", x: 300, y: 40 },
+            { id: "R", tipo: "router", nome: "roteador", x: 530, y: 40, sub: "?" }
+          ],
+          enlaces: [["W", "S"], ["S", "R"]]
+        });
+        var d = div("cena-dupla igual"); el.appendChild(d);
+        var esq = div("aparece", "", "c5f"); d.appendChild(esq);
+        this.f = F.criar(esq, { titulo: "Ficha do fio", linhas: [
+          { id: "w-ip", maquina: "host", campo: "IP", valor: "198.51.100.45", travado: true },
+          { id: "w-m", maquina: "host", campo: "Mask", valor: "" },
+          { id: "r-ip", maquina: "roteador", campo: "IP", valor: "" },
+          { id: "r-m", maquina: "roteador", campo: "Mask", valor: "/26", travado: true }
+        ] });
+        var dir = div(""); d.appendChild(dir);
+        dir.appendChild(div("aparece raciocinio", "", "c5r"));
+        var cb = div("aparece", "", "c5b"); dir.appendChild(cb);
+        this.c = C.criar(cb, { base: "198.51.100.", linhas: [0, 4], rotulo: "Pedaço de 0 a 63" });
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        if (n >= 1) { t.enlace("W", "S", "ativo"); t.enlace("S", "R", "ativo"); }
+        if (n >= 2 && n < 4) t.balao("S", "corredor: todos na mesma rua");
+        liga("c5f", n >= 3); liga("c5r", n >= 3); liga("c5b", n >= 5);
+        var m = {};
+        if (n >= 3) { m["w-ip"] = [null, "pista"]; m["r-m"] = [null, "pista"]; }
+        if (n >= 4) { m["w-m"] = ["/26", "ok"]; t.sub("W", "198.51.100.45/26"); }
+        if (n >= 6) m["r-ip"] = [".1 a .62, menos .45", "ok"];
+        this.f.estado(m, n >= 7 ? ["w-m", "r-ip"] : []);
+        var r = ["", "", "", "Pistas: a máscara do roteador e o IP do host.", "1ª: mesma rua → mesma máscara, /26.", "2ª: 64 cabe 0 vezes em 45 → pedaço de 0 a 63.", "3ª: o roteador fica com uma casa livre desse pedaço.", "Duas pistas decidiram os campos abertos."];
+        texto("c5r", "<span class='passo'>dedução</span>" + r[Math.min(n, 7)]);
+        var e = { tam: 64, cels: [], nums: [], pedacos: [] };
+        if (n >= 5) { e.pedacos.push({ ini: 0, tam: 64 }); e.cels.push([[1, 62], "host"], [0, "rede"], [63, "bc"], [45, "host marcado"]); e.nums.push([0], [63], [45]); e.marca = [45, "45"]; }
+        if (n >= 6) { e.cels.push([1, "ok"], [62, "ok"]); e.nums.push([1], [62]); t.sub("R", ".1 a .62"); }
+        if (n >= 7) { t.selo("W", "✓", "ok"); t.selo("R", "✓", "ok"); }
+        this.c.estado(e);
+      }
+    },
+
+    /* 6. Loteamento */
+    "cena-06": {
+      montar: function (el) {
+        var box = div("aparece", "", "c6t"); el.appendChild(box);
+        this.t = T.criar(box, {
+          largura: 600, altura: 110, rotulo: "Host A, roteadores R1 e R2, host C",
+          nos: [
+            { id: "A", tipo: "host", nome: "A", x: 50, y: 35 },
+            { id: "R1", tipo: "router", nome: "R1", x: 220, y: 35, sub: ".1 | .250" },
+            { id: "R2", tipo: "router", nome: "R2", x: 390, y: 35 },
+            { id: "C", tipo: "host", nome: "C", x: 550, y: 35 }
+          ],
+          enlaces: [["A", "R1", "?"], ["R1", "R2", "?"], ["R2", "C", "?"]]
+        });
+        var d = div("cena-dupla"); el.appendChild(d);
+        var esq = div(""); d.appendChild(esq);
+        this.c = C.criar(esq, { base: "10.40.7.", rotulo: "Terreno 10.40.7.0/24" });
+        d.appendChild(div("", "<p class='grande' style='margin:0'>terreno 10.40.7.0/24</p>" + linhas("c6l", [
+          "Lote começa num múltiplo do próprio tamanho.",
+          "Nenhum lote invade outro.",
+          "<span class='erro'>Lotes sobrepostos: destino em duas interfaces.</span>",
+          "R1–R2: /30 com o .250 → <span class='mono'>.248 a .251</span>",
+          "A–R1: /25 com o .1 → <span class='mono'>.0 a .127</span>",
+          "R2–C: /26 no meio → <span class='mono'>.128 a .191</span>",
+          "<span class='erro'>.192/26 vai até .255 e engole o .248/30</span>"
+        ])));
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c6l0", n >= 2); liga("c6l1", n >= 3); liga("c6l2", n >= 4 && n < 5);
+        liga("c6l3", n >= 6); liga("c6l4", n >= 7); liga("c6l5", n >= 8); liga("c6l6", n >= 9);
+        liga("c6t", n >= 5);
+        var e = { cels: [], nums: [], pedacos: [] };
+        if (n >= 1 && n < 4) e.pedacos.push({ ini: 0, tam: 256, cls: "fraco" });
+        if (n >= 4 && n < 5) { e.pedacos.push({ ini: 0, tam: 64 }, { ini: 32, tam: 32, cls: "erro" }); e.cels.push([[0, 63], "usado"], [[32, 63], "erro"]); }
+        if (n >= 5) { t.no("R1", "pista"); e.cels.push([1, "marcado"], [250, "marcado"]); e.nums.push([1], [250]); }
+        if (n >= 6) { e.pedacos.push({ ini: 248, tam: 4, cls: "ok" }); e.cels.push([[248, 251], "usado"], [250, "usado marcado"]); t.rotuloEnlace("R1", "R2", ".248/30", "ok"); }
+        if (n >= 7) { e.pedacos.push({ ini: 0, tam: 128, cls: "ok" }); e.cels.push([[0, 127], "usado"], [1, "usado marcado"]); t.rotuloEnlace("A", "R1", ".0/25", "ok"); }
+        if (n >= 8) { e.pedacos.push({ ini: 128, tam: 64, cls: "ok" }); e.cels.push([[128, 191], "usado"]); e.nums.push([128], [191]); t.rotuloEnlace("R2", "C", ".128/26", "ok"); }
+        if (n >= 9) { e.pedacos.push({ ini: 192, tam: 64, cls: "erro" }); e.cels.push([[248, 251], "erro"]); t.rotuloEnlace("R2", "C", ".192/26 ✗", "erro"); }
+        this.c.estado(e);
+      }
+    },
+
+    /* 7. Placas de estrada */
+    "cena-07": {
+      montar: function (el) {
+        el.appendChild(div("so", "<table class='placa-grande'><tr><th>destino (uma rua: CEP/barra)</th><th></th><th>next hop (um vizinho)</th></tr>" +
+          "<tr><td id='c7d'>10.40.7.128/26</td><td style='border:0'>=&gt;</td><td id='c7h'>10.40.7.249</td></tr></table>" +
+          linhas("c7r", ["<span class='regra'><strong>Regra de ouro:</strong> o next hop é uma casa numa rua do próprio roteador.</span>",
+            "<span class='nota'>Carta: você entrega ao carteiro da esquina, não ao destinatário do outro lado da cidade.</span>"]), "c7p"));
+        var parte = div("so", "", "c7t"); el.appendChild(parte);
+        this.t = corrente(parte);
+        parte.appendChild(div("grade-rotas", tabela("c7ta", "Routes de A", [["default", "10.40.7.1"]]) +
+          tabela("c7t1", "Routes de R1", [["10.40.7.128/26", "10.40.7.249"]]) +
+          tabela("c7t2", "Routes de R2", [["10.40.7.0/25", "10.40.7.250"]])));
+        el.appendChild(div("so", "<p style='margin:.2rem 0'>Destino <span class='mono'>192.0.2.9</span>: o simulador lê de cima para baixo.</p><div class='grade-rotas'>" +
+          tabela("c7x", "Default no topo", [["default", "vizinho X"], ["192.0.2.0/24", "vizinho Y"]]) +
+          tabela("c7y", "Default por último", [["192.0.2.0/24", "vizinho Y"], ["default", "vizinho X"]]) + "</div>", "c7f"));
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c7p", n >= 1 && n < 6); liga("c7t", n >= 6 && n < 10); liga("c7f", n >= 10);
+        $("c7d").className = n === 2 ? "on" : ""; $("c7h").className = n >= 3 && n < 6 ? "on" : "";
+        liga("c7r0", n >= 4); liga("c7r1", n >= 5);
+        ["c7ta", "c7t1", "c7t2"].forEach(function (id) { liga(id, n >= 6); });
+        linhaCls("c7ta-0", n === 7 ? "ativo" : ""); linhaCls("c7t1-0", n === 8 ? "ativo" : "");
+        if (n === 6) t.no("A", "ativo");
+        if (n === 7) { anima(t, [mover("A"), mover("R1", "", function (t) { t.enlace("A", "R1", "ativo"); })]); }
+        if (n === 8) { t.enlace("A", "R1", "ativo"); anima(t, [mover("R1"), mover("R2", "", function (t) { t.enlace("R1", "R2", "ativo"); t.balao("R2", "sou o .249"); })]); }
+        if (n === 9) { t.enlace("A", "R1", "ativo"); t.enlace("R1", "R2", "ativo"); anima(t, [mover("R2"), mover("B", "", function (t) { t.enlace("R2", "B", "ativo"); t.no("B", "ok"); t.selo("B", "✓", "ok"); })]); }
+        liga("c7x", n >= 10); liga("c7y", n >= 12);
+        linhaCls("c7x-0", n === 10 ? "varre" : n >= 11 ? "ativo" : "");
+        linhaCls("c7x-1", n === 10 ? "varre d1" : n >= 11 ? "falha" : "");
+        linhaCls("c7y-0", n >= 12 ? "ok" : ""); linhaCls("c7y-1", "");
+      },
+      sair: pararAnim
+    },
+
+    /* 8. A carta de volta */
+    "cena-08": {
+      montar: function (el) {
+        el.appendChild(div("log-mini", "<p class='aparece' id='c8f' style='margin:0'>Forward way: A → B <span id='c8fs'></span></p>" +
+          "<p class='aparece' id='c8r' style='margin:0'>Reverse way: B → A <span id='c8rs'></span></p>"));
+        el.appendChild(div("aparece nota", "Carta só vale se a resposta voltar: a resposta refaz o caminho e lê as placas de novo.", "c8c"));
+        var box = div(""); el.appendChild(box);
+        this.t = corrente(box);
+        var d = div("cena-dupla"); el.appendChild(d);
+        d.appendChild(div("", tabela("c8t", "Routes de R2", [["10.40.7.0/26", "10.40.7.250"]]) +
+          "<p class='aparece' id='c8h' style='margin:.3rem 0'><span class='caixa'>Escreveu a placa de ida? Escreva já a de volta.</span></p>"));
+        var cb = div("aparece", "", "c8b"); d.appendChild(cb);
+        this.c = C.criar(cb, { base: "10.40.7.", linhas: [0, 8], rotulo: "A placa .0/26 cobre de 0 a 63; o 100 fica de fora" });
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c8f", n >= 1); liga("c8r", n >= 2); liga("c8c", n >= 3); liga("c8t", n >= 4); liga("c8b", n >= 8); liga("c8h", n >= 11);
+        linhaCls("c8t-0", n >= 9 ? "falha" : n >= 4 ? "ativo" : "");
+        texto("c8fs", n >= 5 ? "<span class='ok'>OK</span>" : ""); texto("c8rs", n >= 10 ? "<span class='erro'>KO</span>" : "");
+        var ida = function (t) { t.enlace("A", "R1", "ativo"); t.enlace("R1", "R2", "ativo"); t.enlace("R2", "B", "ativo"); t.no("B", "ok"); t.selo("B", "✓", "ok"); };
+        if (n === 5) anima(t, [mover("A"), mover("R1"), mover("R2"), mover("B", "", ida)]);
+        if (n >= 6) ida(t);
+        if (n === 6) t.pacote("B", "volta");
+        if (n >= 7) { t.pacote("R2", "volta"); t.enlace("R2", "B", "ativo"); t.no("R2", "ativo"); t.balao("R2", "procuro o .100"); }
+        if (n >= 8) t.balao("R2", ".100 está em .0/26? não");
+        if (n >= 9) { t.no("R2", "falha"); t.selo("R2", "✗", "falha"); t.balao("R2", "nenhuma rota para 10.40.7.100", "falha"); t.enlace("R1", "R2", "falha"); }
+        var e = { tam: 256, cels: [], nums: [], pedacos: [] };
+        if (n >= 8) { e.pedacos.push({ ini: 0, tam: 64 }); e.cels.push([[0, 63], "usado"], [100, n >= 9 ? "erro" : "marcado"]); e.nums.push([0], [63]); e.marca = [100, "100"]; }
+        this.c.estado(e);
+      },
+      sair: pararAnim
+    },
+
+    /* 9. Internet e ramal */
+    "cena-09": {
+      montar: function (el) {
+        var d = div("cena-dupla"); el.appendChild(d);
+        d.appendChild(div("", "<p class='aparece' id='c9m' style='margin:0'><em>Duas manias da Internet</em></p>" +
+          "<table class='analogia'><tr><th>telefone</th><th>rede</th></tr>" +
+          "<tr class='aparece' id='c9a0'><td>ramal 204</td><td>IP privado (RFC 1918)</td></tr>" +
+          "<tr class='aparece' id='c9a1'><td>número com DDD</td><td>IP público</td></tr>" +
+          "<tr class='aparece' id='c9a2'><td>lista telefônica</td><td>placa da Internet para a sua rede</td></tr></table>" +
+          "<ul class='privados' style='margin:.3rem 0'><li class='aparece' id='c9p0'>10.0.0.0/8</li><li class='aparece' id='c9p1'>172.16.0.0/12</li><li class='aparece' id='c9p2'>192.168.0.0/16</li></ul>" +
+          "<div class='aparece' id='c9rg'><p class='nota' style='margin:0'>segundo octeto do 172.x: só <span class='erro'>16 a 31</span> é ramal</p><div id='c9regua'></div></div>"));
+        var dir = div("aparece", "", "c9d"); d.appendChild(dir);
+        this.t = T.criar(dir, {
+          largura: 400, altura: 260, rotulo: "Host H, roteador R e Internet",
+          nos: [
+            { id: "H", tipo: "host", nome: "H", x: 60, y: 40, sub: "203.0.113.70" },
+            { id: "R", tipo: "router", nome: "R", x: 200, y: 40 },
+            { id: "I", tipo: "internet", nome: "Internet", x: 300, y: 150, balao: "abaixo" }
+          ],
+          enlaces: [["H", "R", ".64/27"], ["R", "I"]]
+        });
+        dir.appendChild(div("", tabela("c9t", "Routes da Internet", [["default", "R"], ["203.0.113.0/31", "R"], ["203.0.113.64/27", "R"]])));
+        dir.appendChild(div("aparece", "<span class='caixa'>sair: default no roteador · voltar: placa na Internet</span>", "c9f"));
+        T.regua($("c9regua"), { blocos: [{ ini: 16, fim: 31, cls: "choque" }], marcas: [{ v: 32, rotulo: "32: público" }], ticks: [0, 16, 32, 128, 255] });
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c9m", n >= 1); liga("c9a0", n >= 2); ligaLista(["c9p0", "c9p1", "c9p2"], n, 3); liga("c9rg", n >= 4);
+        liga("c9a1", n >= 5); liga("c9d", n >= 6); liga("c9t", n >= 6); liga("c9a2", n >= 7); liga("c9f", n >= 10);
+        linhaCls("c9t-0", n >= 6 ? "falha" : "");
+        $("c9t-1").style.visibility = n >= 8 ? "visible" : "hidden"; linhaCls("c9t-1", n >= 9 ? "falha" : n >= 8 ? "ativo" : "");
+        $("c9t-2").style.visibility = n >= 9 ? "visible" : "hidden"; linhaCls("c9t-2", n >= 9 ? "ok" : "");
+        if (n >= 6 && n < 8) t.balao("I", "default? recuso", "falha");
+        if (n === 8) { t.balao("I", ".70 não está no /31", "falha"); t.no("I", "falha"); }
+        if (n >= 9) { t.balao("I", "volto pelo .64/27", "ok"); t.no("I", "ok"); t.enlace("R", "I", "ativo"); t.enlace("H", "R", "ativo"); }
+        if (n === 9) anima(t, [mover("I", "volta"), mover("R", "volta"), mover("H", "volta", function (t) { t.selo("H", "✓", "ok"); })]);
+        if (n >= 10) t.selo("H", "✓", "ok");
+      },
+      sair: pararAnim
+    },
+
+    /* 10. Resolução comentada 1 */
+    "cena-10": {
+      montar: function (el) {
+        this.t = redeW(el, 150);
+        var d = div("cena-dupla igual"); el.appendChild(d);
+        var esq = div("aparece", "", "c10f"); d.appendChild(esq);
+        this.f = fichaW(esq);
+        var dir = div(""); d.appendChild(dir);
+        dir.appendChild(div("raciocinio aparece", "", "c10r"));
+        var cb = div("aparece", "", "c10b"); dir.appendChild(cb);
+        this.c = C.criar(cb, { base: "198.51.100.", linhas: [12, 16], rotulo: "Pedaço de 192 a 255" });
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c10f", n >= 2); liga("c10r", n >= 2); liga("c10b", n >= 4);
+        var m = {};
+        if (n >= 2) { m["w-ip"] = [null, "pista"]; m["r-m"] = [null, "pista"]; m["r2"] = [null, "pista"]; m["i"] = [null, "pista"]; }
+        if (n >= 3) m["w-m"] = ["255.255.255.192", "ok"];
+        if (n >= 5) m["r-ip"] = ["198.51.100.193", "ok"];
+        if (n >= 6) m["w-rt"] = ["default => 198.51.100.193", "ok"];
+        if (n >= 7) m["r-rt"] = ["default => 192.0.2.33", "ok"];
+        if (n >= 8) m["i-rt"] = ["198.51.100.192/26 => 192.0.2.34", "ok"];
+        var foco = { 3: ["w-m"], 4: ["w-ip"], 5: ["r-ip"], 6: ["w-rt", "r-rt"], 7: ["r-rt"], 8: ["i-rt"] }[n] || [];
+        this.f.estado(m, foco);
+        var r = ["", "", "Pistas: o IP de W, a máscara de R no switch e o fio R–Internet inteiro.",
+          "<span class='passo'>passo 1 · fio do switch</span>mesma rua, mesma máscara: W recebe /26.",
+          "<span class='passo'>passo 2 · o pedaço</span>64 cabe 3 vezes em 200: pedaço de 192 a 255.",
+          "<span class='passo'>passo 2 · o pedaço</span>R ganha uma casa livre: .193.",
+          "<span class='passo'>passo 3 · ida</span>W manda tudo para R. A placa 10.0.0.0/8 de R não cobre a Internet...",
+          "<span class='passo'>passo 3 · ida</span>...então vira default => 192.0.2.33.",
+          "<span class='passo'>passo 4 · volta</span>/31 não cobre o .200: a Internet ganha 198.51.100.192/26.",
+          "<span class='passo'>conferência</span>ida e volta passam.", "<span class='passo'>sua vez</span>mesmo formato, outros números."];
+        texto("c10r", r[Math.min(n, 10)]);
+        if (n >= 3) t.sub("W", "198.51.100.200/26");
+        if (n >= 5) t.sub("R", ".193/26\n192.0.2.34");
+        if (n >= 7) t.balao("R", "default → .33");
+        if (n >= 8) t.balao("I", "volta: .192/26", "ok");
+        var e = { tam: 64, cels: [], nums: [], pedacos: [] };
+        if (n >= 4) { e.pedacos.push({ ini: 192, tam: 64 }); e.cels.push([[193, 254], "host"], [192, "rede"], [255, "bc"], [200, "host marcado"]); e.nums.push([192], [255], [200]); e.marca = [200, "W"]; }
+        if (n >= 5) { e.cels.push([193, "ok"]); e.nums.push([193]); }
+        this.c.estado(e);
+        var tudo = function (t) { ["W", "R", "I"].forEach(function (x) { t.no(x, "ok"); }); t.enlace("W", "S", "ativo"); t.enlace("S", "R", "ativo"); t.enlace("R", "I", "ativo"); t.selo("W", "✓", "ok"); t.selo("I", "✓", "ok"); };
+        if (n === 9) anima(t, [mover("W"), mover("S"), mover("R"), mover("I"), mover("I", "volta"), mover("R", "volta"), mover("S", "volta"), mover("W", "volta", tudo)], 550);
+        if (n >= 10) tudo(t);
+      },
+      sair: pararAnim
+    },
+
+    /* 11. Resolução comentada 2 */
+    "cena-11": {
+      montar: function (el) {
+        var box = div(""); el.appendChild(box);
+        this.t = T.criar(box, {
+          largura: 600, altura: 175, rotulo: "Internet, R1, R2 e os hosts C e D",
+          nos: [
+            { id: "I", tipo: "internet", nome: "Internet", x: 65, y: 60 },
+            { id: "R1", tipo: "router", nome: "R1", x: 225, y: 60, sub: ".62" },
+            { id: "R2", tipo: "router", nome: "R2", x: 385, y: 60 },
+            { id: "C", tipo: "host", nome: "C", x: 545, y: 25, sub: "192.168.0.1", balao: "acima esquerda" },
+            { id: "D", tipo: "host", nome: "D", x: 545, y: 120, balao: "esquerda" }
+          ],
+          enlaces: [["I", "R1"], ["R1", "R2", "?"], ["R2", "C", "?"], ["R2", "D", "?"]]
+        });
+        var d = div("cena-dupla igual"); el.appendChild(d);
+        var esq = div(""); d.appendChild(esq);
+        this.f = F.criar(esq, { titulo: "Ficha do sudoku", linhas: [
+          { id: "i-rt", maquina: "Internet", campo: "Route", valor: "203.0.113.0/26 => R1", travado: true },
+          { id: "r1-ip", maquina: "R1 (lado R2)", campo: "IP", valor: "203.0.113.62", travado: true },
+          { id: "r1-m", maquina: "R1 (lado R2)", campo: "Mask", valor: "" },
+          { id: "r2-a", maquina: "R2 (lado R1)", campo: "IP/Mask", valor: "" },
+          { id: "r2-c", maquina: "R2 (lado C)", campo: "IP/Mask", valor: "" },
+          { id: "c", maquina: "C", campo: "IP/Mask", valor: "192.168.0.1/24" },
+          { id: "r2-d", maquina: "R2 (lado D)", campo: "IP/Mask", valor: "" },
+          { id: "d", maquina: "D", campo: "IP/Mask", valor: "" },
+          { id: "c-rt", maquina: "C", campo: "Route", valor: "default => ?" },
+          { id: "d-rt", maquina: "D", campo: "Route", valor: "default => ?" },
+          { id: "r2-rt", maquina: "R2", campo: "Route", valor: "default => ?" },
+          { id: "r1-rt", maquina: "R1 (1ª placa)", campo: "Route", valor: "? => ?" }
+        ] });
+        var dir = div(""); d.appendChild(dir);
+        dir.appendChild(div("raciocinio", "", "c11r"));
+        var cb = div("aparece", "", "c11b"); dir.appendChild(cb);
+        this.c = C.criar(cb, { base: "203.0.113.", linhas: [0, 4], rotulo: "Bloco 203.0.113.0/26, de 0 a 63" });
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c11b", n >= 3);
+        var m = {};
+        if (n >= 2) m["i-rt"] = [null, "pista"];
+        if (n >= 4) m["c"] = ["192.168.0.1/24 (ramal)", "erro"];
+        if (n >= 5) m["r1-ip"] = [null, "pista"];
+        if (n >= 6) { m["r1-m"] = ["/30", "ok"]; m["r2-a"] = ["203.0.113.61/30", "ok"]; }
+        if (n >= 7) { m["r2-c"] = ["203.0.113.1/28", "ok"]; m["c"] = ["203.0.113.2/28", "ok"]; }
+        if (n >= 8) { m["r2-d"] = ["203.0.113.17/28", "ok"]; m["d"] = ["203.0.113.18/28", "ok"]; }
+        if (n >= 9) { m["c-rt"] = ["default => 203.0.113.1", "ok"]; m["d-rt"] = ["default => 203.0.113.17", "ok"]; m["r2-rt"] = ["default => 203.0.113.62", "ok"]; }
+        if (n >= 10) m["r1-rt"] = ["203.0.113.0/27 => 203.0.113.61", "ok"];
+        this.f.estado(m, { 6: ["r1-m", "r2-a"], 7: ["r2-c", "c"], 8: ["r2-d", "d"], 9: ["c-rt", "d-rt", "r2-rt"], 10: ["r1-rt"], 11: ["r1-rt"] }[n] || []);
+        var r = ["", "Três objetivos: C ↔ D, C ↔ Internet, D ↔ Internet.", "<span class='passo'>pista mais forte</span>a Internet só volta para 203.0.113.0/26.",
+          "<span class='passo'>terreno</span>64 endereços: de 0 a 63. C e D moram aqui.", "<span class='passo'>ramal</span>C em 192.168: a volta da Internet morre.",
+          "<span class='passo'>outra pista</span>R1 tem o .62 no fio até R2.", "<span class='passo'>lote 1</span>/30 com o .62: .60 a .63, R2 = .61.",
+          "<span class='passo'>lote 2</span>fio de C: .0/28, R2 = .1, C = .2.", "<span class='passo'>lote 3</span>fio de D: .16/28, R2 = .17, D = .18.",
+          "<span class='passo'>placas</span>C e D → R2; R2 → R1 (.62).", "<span class='passo'>placa de volta</span>R1: .0/27 (cobre C e D) → .61.",
+          "<span class='passo'>ordem em R1</span>1) .0/27 → .61 &nbsp; 2) default → Internet.", "<span class='passo'>conferência</span>três objetivos, ida e volta."];
+        texto("c11r", r[Math.min(n, 12)]);
+        if (n >= 2) t.balao("I", "", "");
+        if (n >= 2 && n < 6) t.no("I", "pista");
+        if (n >= 4 && n < 7) { t.no("C", "falha"); t.sub("C", "192.168.0.1 (ramal)"); }
+        if (n >= 5) t.no("R1", "pista");
+        if (n >= 6) { t.rotuloEnlace("R1", "R2", ".60/30", "ok"); t.sub("R2", ".61"); }
+        if (n >= 7) { t.rotuloEnlace("R2", "C", ".0/28", "ok"); t.sub("C", ".2"); t.no("C", ""); }
+        if (n >= 8) { t.rotuloEnlace("R2", "D", ".16/28", "ok"); t.sub("D", ".18"); }
+        if (n >= 10) t.balao("R1", "1) .0/27 → .61  2) default");
+        var e = { tam: 64, cels: [], nums: [], pedacos: [] };
+        if (n >= 3) e.pedacos.push({ ini: 0, tam: 64, cls: "fraco" });
+        if (n >= 5) { e.cels.push([62, "marcado"]); e.nums.push([62]); }
+        if (n >= 6) { e.pedacos.push({ ini: 60, tam: 4, cls: "ok" }); e.cels.push([[60, 63], "usado"], [62, "usado marcado"]); e.nums.push([61]); }
+        if (n >= 7) { e.pedacos.push({ ini: 0, tam: 16, cls: "ok" }); e.cels.push([[0, 15], "usado"]); e.nums.push([1], [2]); }
+        if (n >= 8) { e.pedacos.push({ ini: 16, tam: 16, cls: "ok" }); e.cels.push([[16, 31], "usado"]); e.nums.push([17], [18]); }
+        if (n >= 10) e.pedacos.push({ ini: 0, tam: 32, cls: "" });
+        this.c.estado(e);
+        var ok = function (t) { ["C", "D", "I"].forEach(function (x) { t.no(x, "ok"); t.selo(x, "✓", "ok"); }); };
+        if (n === 12) anima(t, [mover("C"), mover("R2"), mover("R1"), mover("I"), mover("I", "volta"), mover("R1", "volta"), mover("R2", "volta"), mover("C", "volta", ok)], 500);
+      },
+      sair: pararAnim
+    },
+
+    /* 12. Os cinco porquês */
+    "cena-12": {
+      montar: function (el) {
+        var d = div("cena-dupla"); el.appendChild(d);
+        var esq = div("aparece", "", "c12t"); d.appendChild(esq);
+        this.t = T.criar(esq, {
+          largura: 480, altura: 270, rotulo: "H1 e H2 num switch com R1; R1 ligado a R2 e à Internet; H3 atrás de R2",
+          nos: [
+            { id: "H1", tipo: "host", nome: "H1", x: 40, y: 30 },
+            { id: "H2", tipo: "host", nome: "H2", x: 40, y: 150 },
+            { id: "S", tipo: "switch", nome: "switch", x: 140, y: 90 },
+            { id: "R1", tipo: "router", nome: "R1", x: 260, y: 90, balao: "acima" },
+            { id: "R2", tipo: "router", nome: "R2", x: 370, y: 90 },
+            { id: "H3", tipo: "host", nome: "H3", x: 440, y: 190, sub: "10.40.9.5", balao: "esquerda" },
+            { id: "I", tipo: "internet", nome: "Internet", x: 260, y: 215, balao: "esquerda" }
+          ],
+          enlaces: [["H1", "S"], ["H2", "S"], ["S", "R1", ".0/25"], ["R1", "R2", ".252/30"], ["R2", "H3"], ["R1", "I"]]
+        });
+        esq.appendChild(div("log-mini", "<p class='aparece' id='c12g' style='margin:0'>H3 ↔ Internet: Forward <span class='ok'>OK</span> · Reverse <span class='erro'>KO</span></p>" +
+          "<p class='aparece' id='c12g2' style='margin:0' class='erro'><span class='erro'>Internet: private subnets not routed</span></p>"));
+        var dir = div(""); d.appendChild(dir);
+        dir.appendChild(div("", "<ol class='porques aparece' id='c12p'>" +
+          "<li id='c12w0'><span><b>Por que falha?</b> <span class='aparece' id='c12a0'>A ida passou; a volta não.</span></span></li>" +
+          "<li id='c12w1'><span><b>Por que a volta não chegou?</b> <span class='aparece' id='c12a1'>A Internet descartou.</span></span></li>" +
+          "<li id='c12w2'><span><b>Por que descartou?</b> <span class='aparece' id='c12a2'>10.40.9.5 é ramal.</span></span></li>" +
+          "<li id='c12w3'><span><b>Por que H3 tem ramal?</b> <span class='aparece' id='c12a3'>O fio R2–H3 tem bloco privado.</span></span></li>" +
+          "<li id='c12w4'><span><b>Por que só esse quebrou?</b> <span class='aparece' id='c12a4'>É o único que passa pela Internet.</span></span></li></ol>" +
+          "<p class='causa aparece' id='c12c'><strong>Causa:</strong> o fio de H3 precisa de um lote público livre.</p>"));
+        var cb = div("aparece", "", "c12b"); dir.appendChild(cb);
+        this.c = C.criar(cb, { base: "198.51.100.", rotulo: "Lotes de 198.51.100.0/24: ocupados e o livre .128/26" });
+        dir.appendChild(div("aparece nota", "Defesa: log de cima para baixo, pare na primeira linha vermelha.", "c12d"));
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c12p", n >= 1); liga("c12t", n >= 2); liga("c12g", n >= 3); liga("c12g2", n >= 4);
+        ligaLista(["c12a0", "c12a1", "c12a2", "c12a3", "c12a4"], n, 3);
+        for (var i = 0; i < 5; i++) $("c12w" + i).style.opacity = n >= 3 + i ? "1" : ".35";
+        $("c12w4").className = n >= 8 ? "raiz" : "";
+        liga("c12c", n >= 8); liga("c12b", n >= 9); liga("c12d", n >= 11);
+        if (n >= 3 && n < 10) { t.no("H3", "ativo"); t.no("I", "ativo"); }
+        if (n >= 4 && n < 10) { t.pacote("I", "volta"); t.no("I", "falha"); t.selo("I", "✗", "falha"); t.balao("I", "descarto ramal", "falha"); }
+        if (n >= 5 && n < 10) { t.no("H3", "falha"); t.balao("H3", "sou ramal", "falha"); }
+        if (n >= 6 && n < 10) t.enlace("R2", "H3", "falha");
+        if (n >= 10) {
+          t.sub("H3", ".130/26"); t.rotuloEnlace("R2", "H3", ".128/26", "ok"); t.no("H3", "ok"); t.no("I", "ok");
+          t.balao("R1", ".128/26 → R2, antes da default", "ok"); t.selo("H3", "✓", "ok"); t.selo("I", "✓", "ok");
+        }
+        var e = { cels: [], nums: [], pedacos: [] };
+        if (n >= 9) {
+          e.pedacos.push({ ini: 0, tam: 128, cls: "fraco" }, { ini: 252, tam: 4, cls: "fraco" }, { ini: 128, tam: 64, cls: "ok" });
+          e.cels.push([[0, 127], "usado"], [[252, 255], "usado"]); e.nums.push([128], [191]);
+        }
+        if (n >= 10) e.cels.push([[129, 190], "host"], [128, "rede"], [191, "bc"]);
+        this.c.estado(e);
+      }
+    },
+
+    /* 13. Pré-mortem */
+    "cena-13": {
+      montar: function (el) {
+        el.appendChild(div("", "<p class='aparece' id='c13a' style='margin:0'><em>Pré-mortem:</em> imagine o fim antes de começar.</p>" +
+          "<p class='titulo-vermelho aparece' id='c13b'>Defesa: reprovado. Por quê?</p>" +
+          "<table class='analogia'><tr><th>motivo</th><th>antídoto</th></tr>" +
+          "<tr class='aparece' id='c13m0'><td>o tempo acabou em contas</td><td>256 − octeto; múltiplos desde o 0</td></tr>" +
+          "<tr class='aparece' id='c13m1'><td>a ida passou, a volta não</td><td>escreveu uma placa, escreva a de volta</td></tr>" +
+          "<tr class='aparece' id='c13m2'><td>ramal na Internet, ou Internet sem placa</td><td>IP público e placa explícita na Internet</td></tr>" +
+          "<tr class='aparece' id='c13m3'><td>pontas do fio em ruas diferentes, lotes se invadindo</td><td>mesma máscara, mesmo pedaço, lotes alinhados</td></tr>" +
+          "<tr class='aparece' id='c13m4'><td>default no topo da tabela</td><td>default por último</td></tr></table>" +
+          "<div class='ritual aparece' id='c13r'><strong>Ritual de 30 segundos antes do Check again</strong><ol>" +
+          "<li>Cada fio: mesma máscara, mesmo pedaço, nem CEP nem megafone.</li><li>Lotes não se invadem.</li>" +
+          "<li>Cada placa: destino cobre o alvo, next hop vizinho, default por último.</li><li>Cada objetivo: ida e volta.</li>" +
+          "<li>Internet: hosts públicos e placa que cubra todos eles.</li></ol></div>"));
+      },
+      passo: function (n) {
+        liga("c13a", n >= 1); liga("c13b", n >= 2);
+        ligaLista(["c13m0", "c13m1", "c13m2", "c13m3", "c13m4"], n, 3);
+        liga("c13r", n >= 8);
+      }
+    },
+
+    /* 14. A explicação de 30 segundos */
+    "cena-14": {
+      montar: function (el) {
+        el.appendChild(div("", "<p class='aparece' id='c14a' style='margin:0'><em>A explicação de 30 segundos</em></p><ol class='pitch'>" +
+          "<li class='aparece' id='c14b'>Cada fio é uma rua: mesma máscara, mesmo pedaço, que começa num múltiplo do bloco.</li>" +
+          "<li class='aparece' id='c14c'>Primeiro endereço: <span class='rede'>o CEP</span>. Último: o megafone. No meio: <span class='host'>as casas</span>.</li>" +
+          "<li class='aparece' id='c14d'>Quem não é vizinho: placas, cada uma apontando para um vizinho, default por último.</li>" +
+          "<li class='aparece' id='c14e'>Tudo precisa voltar; na Internet, só IP público e com placa para a sua rede.</li></ol>" +
+          "<p class='aparece' id='c14f'><span class='caixa'>Laboratório: 10 seguidas · depois níveis 6 a 10, 5 min cada</span></p>"));
+      },
+      passo: function (n) { ligaLista(["c14a", "c14b", "c14c", "c14d", "c14e", "c14f"], n, 1); }
+    }
+  };
+
+  NP.Player.iniciar({
+    raiz: $("player"), roteiro: "roteiro.json", cues: "cues.json", visuais: visuais,
+    transcricao: $("transcricao"), painel: $("painel")
+  }).then(function (api) { window.NPAula = api; });
+  NP.Choco.laboratorio($("laboratorio"));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1024 @@
+{
+ "id": "0004-defesa-passo-a-passo",
+ "numero": "0004",
+ "titulo": "A defesa passo a passo: do bloco ao diagnóstico",
+ "voz": "pt-BR-FranciscaNeural",
+ "rate": "+0%",
+ "fechamento": {
+  "seguir": "Você acertou todas as paradas de primeira. Próximo passo: dez rodadas do modo desafio no laboratório e, depois, os níveis 6 a 10 no simulador oficial, 5 minutos cada, sem calculadora.",
+  "reforcar": "Alguma parada exigiu segunda tentativa. Reveja a cena de cada parada que você errou (o botão Rever a cena leva até ela), faça o modo desafio do laboratório até acertar 5 seguidas, e só então vá para os níveis oficiais."
+ },
+ "cenas": [
+  {
+   "id": "cena-01",
+   "titulo": "O NetPractice é um sudoku",
+   "narracao": "Na defesa, você recebe três níveis sorteados entre o seis e o dez, e tem quinze minutos para os três. Parece pouco. Mas olhe para um nível com outros olhos: ele é um sudoku. Alguns campos vêm travados, em cinza. São as casas dadas do sudoku. Elas não estão ali por acaso: cada número travado obriga os vizinhos a terem certos valores. O seu trabalho não é chutar, é deduzir. Nesta aula, a gente monta essa dedução em quatro movimentos. Primeiro, o bloco: quantos endereços cabem em cada pedaço da rede. Segundo, o fio: as duas pontas de um fio moram no mesmo pedaço. Terceiro, a rota: placas de estrada que levam o pacote até quem não é vizinho. Quarto, a volta: todo pacote precisa conseguir voltar, inclusive da Internet. Depois, eu resolvo com você, passo a passo, três redes inventadas no formato dos níveis da defesa. E você resolve duas sozinho, no simulador, aqui mesmo na aula.",
+   "visual": {
+    "descricao": "Uma rede pequena com a ficha de campos: os travados aparecem hachurados como as casas dadas do sudoku. Depois, os quatro movimentos da aula.",
+    "passos": [
+     "ele é um sudoku",
+     "casas dadas do sudoku",
+     "cada número travado obriga",
+     "Primeiro, o bloco",
+     "Segundo, o fio",
+     "Terceiro, a rota",
+     "Quarto, a volta",
+     "eu resolvo com você"
+    ]
+   },
+   "paradas": []
+  },
+  {
+   "id": "cena-02",
+   "titulo": "A barra de chocolate: o tamanho do bloco",
+   "narracao": "Comece pelo último octeto. Ele vai de zero a duzentos e cinquenta e cinco: são duzentos e cinquenta e seis valores. Pense numa barra de chocolate com duzentos e cinquenta e seis quadradinhos, dezesseis por linha. A máscara é a faca: ela decide de quantos em quantos quadradinhos a barra vai ser quebrada. Veja a barra vinte e seis. Em decimal, ela é duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto cento e noventa e dois. Faça duzentos e cinquenta e seis menos cento e noventa e dois. Dá sessenta e quatro. A barra quebra em quatro pedaços de sessenta e quatro. Existe um segundo caminho até o mesmo número. A barra vinte e seis deixa seis bits para os hosts, porque trinta e dois menos vinte e seis dá seis. E dois elevado a seis é sessenta e quatro. Os dois caminhos sempre concordam. Agora troque a faca. Com barra vinte e sete, duzentos e cinquenta e seis menos duzentos e vinte e quatro: pedaços de trinta e dois. Com barra vinte e oito, pedaços de dezesseis, uma linha inteira da barra. Com barra trinta, pedaços de quatro, o menor fio que o simulador aceita. Quanto maior o número depois da barra, menor o pedaço.",
+   "visual": {
+    "descricao": "Barra de 16 por 16 quadradinhos. A conta 256 menos 192, os 6 bits de host em laranja, e a barra se quebrando em pedaços de 64, 32, 16 e 4.",
+    "passos": [
+     "barra de chocolate com",
+     "A máscara é a faca",
+     "Dá sessenta e quatro",
+     "quatro pedaços de sessenta e quatro",
+     "seis bits para os hosts",
+     "Com barra vinte e sete",
+     "Com barra vinte e oito",
+     "Com barra trinta",
+     "Quanto maior o número"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p01-revisao-29",
+     "resumo": "/29 em decimal (revisão da Aula 0002)",
+     "tipo": "campos",
+     "pergunta": "Quanto é <code>/29</code> em decimal?",
+     "campos": [
+      {
+       "rotulo": "/29 em decimal",
+       "resposta": "255.255.255.248",
+       "tipo": "ip"
+      }
+     ],
+     "explicacao": "29 = 3 × 8 + 5: três octetos 255 e o quinto degrau da escada (128, 192, 224, 240, <strong>248</strong>). Com a faca desta cena: 256 − 248 = 8, pedaços de 8.",
+     "dica": "Divida 29 por 8: o quociente diz quantos octetos são 255, o resto diz o degrau da escada 128, 192, 224, 240, 248, 252, 254, 255.",
+     "cena": "cena-02"
+    },
+    {
+     "id": "p02-blocos",
+     "resumo": "Tamanho do bloco de três máscaras",
+     "tipo": "campos",
+     "pergunta": "Qual o tamanho do pedaço (do bloco) de cada máscara?",
+     "campos": [
+      {
+       "rotulo": "/27",
+       "resposta": "32",
+       "tipo": "numero"
+      },
+      {
+       "rotulo": "/25",
+       "resposta": "128",
+       "tipo": "numero"
+      },
+      {
+       "rotulo": "255.255.255.252",
+       "resposta": "4",
+       "tipo": "numero"
+      }
+     ],
+     "explicacao": "/27: 256 − 224 = 32. /25: 256 − 128 = 128 (meia barra). 255.255.255.252: 256 − 252 = 4. Conferência pelo outro caminho: 2⁵ = 32, 2⁷ = 128, 2² = 4.",
+     "dica": "Ache o octeto da máscara que não é 255 nem 0 e faça 256 menos ele. Para /n, converta antes: /25 = 128, /27 = 224.",
+     "cena": "cena-02"
+    }
+   ]
+  },
+  {
+   "id": "cena-03",
+   "titulo": "Os pedaços começam no zero",
+   "narracao": "Agora uma regra que derruba muita gente: os pedaços sempre começam no zero. A faca não escolhe onde cortar. Ela corta no zero, no tamanho do bloco, no dobro, no triplo, como as marcas de uma régua. Com pedaços de trinta e dois, os cortes caem em zero, trinta e dois, sessenta e quatro, noventa e seis, cento e vinte e oito, cento e sessenta, cento e noventa e dois e duzentos e vinte e quatro. Repare que o zero está na lista. Ele é o começo do primeiro pedaço, e é fácil esquecer dele. Agora, em que pedaço está o setenta e sete? Pergunte quantas vezes o trinta e dois cabe inteiro no setenta e sete. Cabe duas vezes. Duas vezes trinta e dois, sessenta e quatro. Então o setenta e sete mora no pedaço que começa no sessenta e quatro e termina no noventa e cinco, um antes do próximo corte. E nunca existe um pedaço de trinta e dois começando no setenta. Se o começo não é múltiplo do tamanho, não é um pedaço: é chocolate quebrado torto.",
+   "visual": {
+    "descricao": "Barra cortada de 32 em 32, com os cortes marcados na régua, o ponteiro no 77 e o pedaço de 64 a 95 contornado. Por fim, um pedaço torto começando no 70, em vermelho.",
+    "passos": [
+     "sempre começam no zero",
+     "como as marcas de uma régua",
+     "Repare que o zero",
+     "em que pedaço está o setenta e sete",
+     "Cabe duas vezes",
+     "mora no pedaço que começa",
+     "nunca existe um pedaço"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p03-barra-200",
+     "resumo": "Clicar no começo do pedaço do .200 (bloco 16)",
+     "tipo": "barra",
+     "base": "10.40.7.",
+     "marca": 200,
+     "pergunta": "Máscara <code>/28</code>, então pedaços de 16. Na barra abaixo, sem os cortes, clique no <strong>primeiro quadradinho</strong> do pedaço onde mora o <code>.200</code>.",
+     "alvos": [
+      {
+       "rotulo": "o começo do pedaço do .200",
+       "v": 192,
+       "cls": "rede"
+      }
+     ],
+     "explicacao": "16 cabe 12 vezes inteiro em 200, e 12 × 16 = 192. O pedaço vai de .192 a .207. Repare que os rótulos da esquerda são múltiplos de 16: com bloco 16, cada linha da barra é um pedaço.",
+     "dica": "Quantas vezes o 16 cabe inteiro em 200? Multiplique de volta. Os rótulos à esquerda da barra contam de 16 em 16.",
+     "cena": "cena-03"
+    }
+   ]
+  },
+  {
+   "id": "cena-04",
+   "titulo": "CEP, casa e megafone",
+   "narracao": "Cada pedaço é uma rua, e cada rua tem três tipos de endereço. Pegue o IP cento e setenta e dois ponto dezenove ponto trinta ponto cento e sessenta e três, barra vinte e sete. Pedaços de trinta e dois. Trinta e dois cabe cinco vezes em cento e sessenta e três, e cinco vezes trinta e dois dá cento e sessenta. O primeiro quadradinho da rua, o cento e sessenta, é o endereço de rede. Pense nele como o CEP: ele identifica a rua inteira, e ninguém mora no CEP. O último quadradinho, o cento e noventa e um, é o broadcast. Ele é o megafone da rua: o que chega nele vai para todos. Também não é casa de ninguém. Entre os dois ficam as casas, do cento e sessenta e um ao cento e noventa. São os IPs que você pode pôr numa interface. E o cento e noventa e dois? É o CEP da rua seguinte. O broadcast é sempre o próximo começo menos um. Agora, as três confusões que mais custam pontos. A máscara, duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e vinte e quatro, não é a rede: ela é a faca, não um endereço. O IP da interface, o cento e sessenta e três, também não é a rede: ele é uma casa. E o broadcast não é o cento e noventa e dois: esse já pertence à rua vizinha.",
+   "visual": {
+    "descricao": "Barra cortada de 32 em 32 com a rua de 160 a 191: o CEP em azul, as casas em laranja, o megafone escuro e o CEP da rua seguinte tracejado. Ao lado, a analogia e as três confusões.",
+    "passos": [
+     "cada rua tem três tipos",
+     "Trinta e dois cabe cinco vezes",
+     "é o endereço de rede",
+     "é o broadcast",
+     "Entre os dois ficam as casas",
+     "E o cento e noventa e dois",
+     "as três confusões",
+     "ela é a faca",
+     "ele é uma casa",
+     "esse já pertence"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p04-barra-cep",
+     "resumo": "Clicar na rede e no broadcast de 172.19.30.100/27",
+     "tipo": "barra",
+     "base": "172.19.30.",
+     "marca": 100,
+     "pergunta": "IP <code>172.19.30.100/27</code>. Clique primeiro no <strong>CEP</strong> (endereço de rede) e depois no <strong>megafone</strong> (broadcast) da rua dele.",
+     "alvos": [
+      {
+       "rotulo": "o CEP (endereço de rede)",
+       "v": 96,
+       "cls": "rede"
+      },
+      {
+       "rotulo": "o megafone (broadcast)",
+       "v": 127,
+       "cls": "bc"
+      }
+     ],
+     "explicacao": "/27 dá pedaços de 32. O 32 cabe 3 vezes em 100: 3 × 32 = 96, o CEP. O próximo corte é 128, então o megafone é 127. Casas: .97 a .126.",
+     "dica": "Bloco de /27 = 256 − 224 = 32. Rede = maior múltiplo de 32 que não passa de 100. Broadcast = próximo múltiplo menos 1.",
+     "cena": "cena-04"
+    },
+    {
+     "id": "p05-casa",
+     "resumo": "Qual IP serve numa interface /27",
+     "tipo": "escolha",
+     "pergunta": "Máscara <code>/27</code>. Qual destes IPs pode ir numa interface?",
+     "opcoes": [
+      "<code>172.19.30.96</code>",
+      "<code>172.19.30.127</code>",
+      "<code>172.19.30.126</code>",
+      "<code>172.19.30.128</code>"
+     ],
+     "correta": 2,
+     "porque": [
+      "É o CEP da rua de .96 a .127: endereço de rede, a interface recusa.",
+      "É o megafone da rua de .96 a .127: broadcast, a interface recusa.",
+      "É uma casa: fica entre o CEP .96 e o megafone .127.",
+      "É o CEP da rua seguinte (.128 a .159): também é endereço de rede."
+     ],
+     "explicacao": "Rede e broadcast nunca vão numa interface. O simulador recusa os dois.",
+     "cena": "cena-04"
+    }
+   ]
+  },
+  {
+   "id": "cena-05",
+   "titulo": "Mesmo fio, mesmo pedaço",
+   "narracao": "Um fio liga duas interfaces, e as duas pontas moram na mesma rua. Isso dá três exigências: a mesma máscara, o mesmo pedaço e casas diferentes. Um switch não muda nada disso. Ele é só um corredor: tudo o que está pendurado nele, incluindo a interface do roteador, mora na mesma rua. Agora volta o sudoku. Imagine um roteador cuja máscara, do lado do switch, veio travada em barra vinte e seis. Do outro lado do switch, um host com o IP travado em cento e noventa e oito ponto cinquenta e um ponto cem ponto quarenta e cinco, e a máscara aberta. Primeira dedução: a máscara do host tem que ser barra vinte e seis, igual à do roteador. Segunda dedução: com pedaços de sessenta e quatro, o quarenta e cinco mora no pedaço de zero a sessenta e três. Terceira dedução: o IP do roteador tem que ser uma casa desse pedaço, do um ao sessenta e dois, menos o quarenta e cinco, que já tem dono. Repare: dois campos travados decidiram os campos abertos. É isso que você vai fazer em cada fio da defesa.",
+   "visual": {
+    "descricao": "Host, switch e roteador, com a ficha de campos. A máscara travada passa para o host, a barra mostra o pedaço de 0 a 63 com o 45 ocupado, e o IP do roteador é escolhido entre as casas livres.",
+    "passos": [
+     "as duas pontas moram na mesma rua",
+     "Um switch não muda",
+     "volta o sudoku",
+     "Primeira dedução",
+     "Segunda dedução",
+     "Terceira dedução",
+     "dois campos travados decidiram"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p06-fio",
+     "resumo": "IP do roteador com máscara /28 travada",
+     "tipo": "escolha",
+     "pergunta": "A máscara do roteador veio travada em <code>255.255.255.240</code>. Do outro lado do fio, o host tem o IP travado <code>198.51.100.45</code>. Qual IP serve no roteador?",
+     "opcoes": [
+      "<code>198.51.100.33</code>",
+      "<code>198.51.100.50</code>",
+      "<code>198.51.100.47</code>",
+      "<code>198.51.100.32</code>"
+     ],
+     "correta": 0,
+     "porque": [
+      "O .33 é uma casa livre da rua de .32 a .47, a mesma do .45.",
+      "O .50 mora na rua seguinte, de .48 a .63: outro pedaço, outro fio.",
+      "O .47 é o megafone (broadcast) da rua de .32 a .47.",
+      "O .32 é o CEP (endereço de rede) da rua de .32 a .47."
+     ],
+     "explicacao": "255.255.255.240 dá pedaços de 16. O 16 cabe 2 vezes em 45: a rua vai de .32 a .47. Casas livres: .33 a .46, menos o .45.",
+     "cena": "cena-05"
+    }
+   ]
+  },
+  {
+   "id": "cena-06",
+   "titulo": "Loteamento: dividir sem sobrepor",
+   "narracao": "Nos níveis com dois roteadores, um bloco grande precisa ser dividido entre vários fios. Pense num loteamento: o terreno é o bloco inteiro, e cada fio recebe um lote. Duas regras. Cada lote começa num múltiplo do próprio tamanho. E nenhum lote invade outro. Se dois lotes dividem o mesmo quadradinho, o roteador encontra o destino em duas interfaces e desiste. Exemplo: o terreno é dez ponto quarenta ponto sete ponto zero, barra vinte e quatro. Três fios: do host A até o roteador R1, de R1 até R2, e de R2 até o host C. As pistas travadas: R1 tem o ponto um do lado de A, e o ponto duzentos e cinquenta do lado de R2. O fio entre roteadores só precisa de duas casas, então ganha o menor lote possível, barra trinta. O duzentos e cinquenta cai no lote de duzentos e quarenta e oito a duzentos e cinquenta e um. O lado de A precisa conter o ponto um: um lote barra vinte e cinco, de zero a cento e vinte e sete, resolve. Sobra o meio para o lado de C. Cento e vinte e oito barra vinte e seis vai de cento e vinte e oito a cento e noventa e um, sem encostar em ninguém. Agora veja o erro clássico: cento e noventa e dois barra vinte e seis. Ele vai até o duzentos e cinquenta e cinco e engole o lote do fio entre roteadores.",
+   "visual": {
+    "descricao": "A barra inteira como terreno. Os lotes aparecem um a um: .248/30 no fim, .0/25 no começo, .128/26 no meio. O erro clássico .192/26 pisca em vermelho sobre o lote do fio entre roteadores.",
+    "passos": [
+     "Pense num loteamento",
+     "começa num múltiplo do próprio tamanho",
+     "nenhum lote invade outro",
+     "encontra o destino em duas interfaces",
+     "Três fios",
+     "ganha o menor lote possível",
+     "um lote barra vinte e cinco",
+     "Sobra o meio",
+     "o erro clássico"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p07-lote",
+     "resumo": "Escolher o lote do fio de C sem sobrepor",
+     "tipo": "escolha",
+     "pergunta": "No terreno <code>10.40.7.0/24</code>, os lotes <code>.0/25</code> e <code>.248/30</code> já têm dono. Qual lote serve para o fio de C?",
+     "opcoes": [
+      "<code>10.40.7.192/26</code>",
+      "<code>10.40.7.64/26</code>",
+      "<code>10.40.7.240/28</code>",
+      "<code>10.40.7.128/26</code>"
+     ],
+     "correta": 3,
+     "porque": [
+      ".192/26 vai de .192 a .255 e engole o lote .248/30.",
+      ".64/26 vai de .64 a .127, dentro do lote .0/25 (de .0 a .127).",
+      ".240/28 vai de .240 a .255 e também engole o .248/30.",
+      ".128/26 vai de .128 a .191: não encosta no .0/25 nem no .248/30."
+     ],
+     "explicacao": "Para checar sobreposição, escreva cada lote como faixa (começo a fim) e veja se as faixas se cruzam.",
+     "cena": "cena-06"
+    }
+   ]
+  },
+  {
+   "id": "cena-07",
+   "titulo": "Placas de estrada: destino e next hop",
+   "narracao": "Quando o destino não mora em nenhuma rua do roteador, ele consulta a tabela de rotas, que na tela se chama Routes. Cada linha é uma placa de estrada. À esquerda, o destino: uma rua inteira, escrita como CEP e barra. À direita, o next hop: para quem entregar o pacote. E aqui vem a regra de ouro. O next hop é sempre um vizinho direto, uma casa na mesma rua de uma das interfaces do roteador. Você não entrega uma carta para alguém do outro lado da cidade: entrega para o carteiro da esquina. Siga o pacote nesta rede, que é o loteamento da cena anterior. O host A, no ponto cem, quer falar com B, no ponto cento e cinquenta. A tem uma rota default apontando para R1, no ponto um. R1 lê as placas: dez ponto quarenta ponto sete ponto cento e vinte e oito barra vinte e seis, next hop ponto duzentos e quarenta e nove, que é R2, vizinho no fio do meio. R2 tem B na própria rua e entrega direto. Mais um detalhe do simulador: ele lê as placas de cima para baixo e obedece a primeira que serve. A default serve para tudo. Se ela estiver no topo, engole o resto. Por isso, a default vai sempre por último.",
+   "visual": {
+    "descricao": "Uma tabela de rotas vira placas de estrada. A corrente A, R1, R2 e B com os IPs da cena 6; o pacote anda placa a placa. Depois, a mesma tabela lida de cima para baixo, com a default no lugar errado e no lugar certo.",
+    "passos": [
+     "Cada linha é uma placa",
+     "À esquerda, o destino",
+     "À direita, o next hop",
+     "a regra de ouro",
+     "o carteiro da esquina",
+     "Siga o pacote",
+     "A tem uma rota default",
+     "R1 lê as placas",
+     "entrega direto",
+     "de cima para baixo",
+     "engole o resto",
+     "vai sempre por último"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p08-primeira",
+     "resumo": "Qual placa o simulador usa (primeira que casa)",
+     "tipo": "escolha",
+     "pergunta": "Tabela de um roteador, nesta ordem: <code>1) default =&gt; X</code> e <code>2) 192.0.2.0/24 =&gt; Y</code>. Destino <code>192.0.2.9</code>. Qual linha o simulador usa?",
+     "opcoes": [
+      "A linha 2",
+      "A linha 1",
+      "As duas linhas",
+      "Nenhuma das linhas"
+     ],
+     "correta": 1,
+     "porque": [
+      "Ela casa, mas o simulador para na primeira que serve, e a default (linha 1) já serve.",
+      "A default casa com qualquer destino e está no topo, então ganha. Um roteador real usaria a mais específica (RFC 4632), o simulador não.",
+      "O simulador usa uma só: a primeira que casa.",
+      "As duas casam com 192.0.2.9: a default casa com tudo."
+     ],
+     "explicacao": "No simulador vale a primeira placa que serve. Por isso a default vai por último.",
+     "cena": "cena-07"
+    },
+    {
+     "id": "p09-vizinho",
+     "resumo": "Next hop de R2 para a rede de A",
+     "tipo": "escolha",
+     "pergunta": "Mesma rede: A <code>.100/25</code>, R1 <code>.1/25</code> e <code>.250/30</code>, R2 <code>.249/30</code> e <code>.129/26</code>. R2 escreve a placa <code>10.40.7.0/25 =&gt; ?</code>. Qual next hop serve?",
+     "opcoes": [
+      "<code>10.40.7.250</code>",
+      "<code>10.40.7.1</code>",
+      "<code>10.40.7.249</code>",
+      "<code>10.40.7.100</code>"
+     ],
+     "correta": 0,
+     "porque": [
+      "O .250 é R1 no fio do meio, a mesma rua do .249 de R2: vizinho direto.",
+      "O .1 é de R1, mas na rua de A. R2 não mora nessa rua: não é vizinho de R2.",
+      "O .249 é o próprio R2. Mandar para si mesmo não leva a lugar nenhum.",
+      "O .100 é o destino final, não um vizinho de R2."
+     ],
+     "explicacao": "O next hop é sempre uma casa na mesma rua de uma interface do roteador que escreve a placa.",
+     "cena": "cena-07"
+    }
+   ]
+  },
+  {
+   "id": "cena-08",
+   "titulo": "A carta de volta",
+   "narracao": "O simulador testa cada objetivo duas vezes: a ida, que no log aparece como Forward way, e a volta, Reverse way. Pense numa carta: ela só vale se a resposta conseguir voltar. A resposta é outro pacote, que faz o caminho inteiro no sentido contrário e consulta as placas de cada roteador de novo. Veja a mesma rede, agora com um erro. A placa de R2 para o lado de A ficou dez ponto quarenta ponto sete ponto zero, barra vinte e seis. A ida de A até B passa, porque ela não depende dessa placa. Agora a volta. B entrega a resposta para R2. R2 procura o ponto cem. Não está em nenhuma rua dele. Ele lê a placa: zero barra vinte e seis cobre do zero ao sessenta e três. O cem fica de fora. Nenhuma placa serve, e o pacote morre em R2. No log, você vê a ida OK e a volta KO. O hábito que evita isso: toda vez que escrever uma placa de ida num roteador, escreva na hora a placa de volta no roteador do outro lado.",
+   "visual": {
+    "descricao": "A corrente da cena anterior. O pacote vai de A até B e volta até R2, onde para. A barra mostra a placa .0/26 cobrindo de 0 a 63 e o 100 do lado de fora.",
+    "passos": [
+     "a ida, que no log",
+     "a volta, Reverse way",
+     "Pense numa carta",
+     "agora com um erro",
+     "A ida de A até B passa",
+     "Agora a volta",
+     "R2 procura o ponto cem",
+     "O cem fica de fora",
+     "o pacote morre em R2",
+     "No log",
+     "O hábito"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p10-volta",
+     "resumo": "Placa de R2 que conserta a volta",
+     "tipo": "escolha",
+     "pergunta": "Qual placa, em R2, conserta a volta de B para A (<code>10.40.7.100</code>)?",
+     "opcoes": [
+      "<code>10.40.7.0/26 =&gt; 10.40.7.249</code>",
+      "<code>10.40.7.0/25 =&gt; 10.40.7.250</code>",
+      "<code>10.40.7.128/25 =&gt; 10.40.7.250</code>",
+      "<code>10.40.7.64/26 =&gt; 10.40.7.1</code>"
+     ],
+     "correta": 1,
+     "porque": [
+      "Continua sem cobrir o .100 (vai de .0 a .63), e o .249 é o próprio R2.",
+      "Cobre de .0 a .127, incluindo o .100, e aponta para R1 no fio do meio.",
+      "Vai de .128 a .255: não cobre o .100.",
+      "Cobre o .100 (de .64 a .127), mas o .1 não é vizinho de R2: nenhuma interface na rede do next hop."
+     ],
+     "explicacao": "Duas perguntas para cada placa: o destino cobre o alvo? O next hop é vizinho?",
+     "cena": "cena-08"
+    }
+   ]
+  },
+  {
+   "id": "cena-09",
+   "titulo": "A Internet não liga para ramal",
+   "narracao": "A Internet do simulador tem duas manias. A primeira: ela não entrega pacote para endereço privado. Pense no ramal de uma empresa. O ramal duzentos e quatro existe em milhares de empresas, então a operadora não tem como saber para qual delas ligar. Os endereços privados, definidos na RFC mil novecentos e dezoito, são os ramais da Internet. São três blocos: dez barra oito; cento e setenta e dois ponto dezesseis barra doze, que vai do cento e setenta e dois ponto dezesseis até o cento e setenta e dois ponto trinta e um; e cento e noventa e dois ponto cento e sessenta e oito barra dezesseis. Um host que precisa falar com a Internet tem que ter um número completo, um IP público. A segunda mania: a Internet não aceita rota default. Ela precisa de uma placa explícita que cubra a sua rede, como uma lista telefônica que tem o seu número. Uma armadilha comum é a Internet vir com uma placa barra trinta e um, que cobre só dois endereços. Troque pelo bloco que contém os seus hosts. Resumo: para sair, a default do roteador basta. Para voltar, a Internet precisa do seu CEP.",
+   "visual": {
+    "descricao": "A analogia do ramal em tabela, os três blocos privados e a régua do 172.16 ao 172.31. Depois, a rede host, roteador e Internet, com a placa default recusada, a placa /31 que não cobre o host e a placa certa.",
+    "passos": [
+     "duas manias",
+     "Pense no ramal",
+     "são os ramais da Internet",
+     "até o cento e setenta e dois ponto trinta e um",
+     "um IP público",
+     "não aceita rota default",
+     "uma lista telefônica",
+     "barra trinta e um, que cobre só dois",
+     "Troque pelo bloco",
+     "para voltar, a Internet precisa"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p11-ramal",
+     "resumo": "Qual host pode falar com a Internet",
+     "tipo": "escolha",
+     "pergunta": "Todas as placas estão certas. Qual destes hosts consegue falar com a Internet?",
+     "opcoes": [
+      "<code>172.20.5.9</code>",
+      "<code>192.168.0.9</code>",
+      "<code>172.32.5.9</code>",
+      "<code>10.1.1.9</code>"
+     ],
+     "correta": 2,
+     "porque": [
+      "172.20 está entre 172.16 e 172.31: é ramal (172.16.0.0/12).",
+      "192.168 é ramal (192.168.0.0/16).",
+      "172.32 já passou do 172.31: fica fora do 172.16.0.0/12, é público.",
+      "10 é ramal (10.0.0.0/8)."
+     ],
+     "explicacao": "O bloco 172.16.0.0/12 vai de 172.16.0.0 até 172.31.255.255. O 172.32 é a pegadinha: parece privado, mas é público.",
+     "cena": "cena-09"
+    },
+    {
+     "id": "p12-placa-internet",
+     "resumo": "Placa da Internet que cobre dois fios",
+     "tipo": "escolha",
+     "pergunta": "Hosts públicos em <code>203.0.113.64/27</code> e <code>203.0.113.96/27</code> precisam de volta. Qual placa única, na Internet, cobre os dois?",
+     "opcoes": [
+      "<code>203.0.113.64/27</code>",
+      "<code>203.0.113.0/31</code>",
+      "<code>203.0.113.128/25</code>",
+      "<code>203.0.113.64/26</code>"
+     ],
+     "correta": 3,
+     "porque": [
+      "Cobre só de .64 a .95: o segundo fio fica sem volta.",
+      "Cobre só .0 e .1: a armadilha clássica.",
+      "Cobre de .128 a .255: nenhum dos dois.",
+      "Pedaço de 64 começando no .64: vai de .64 a .127 e cobre os dois fios."
+     ],
+     "explicacao": "Dois pedaços vizinhos de 32 que formam um pedaço alinhado de 64 cabem numa placa /26. Isso só funciona porque o .64 é múltiplo de 64.",
+     "cena": "cena-09"
+    }
+   ]
+  },
+  {
+   "id": "cena-10",
+   "titulo": "Resolução comentada 1: host, switch, roteador e Internet",
+   "narracao": "Hora de juntar tudo. Esta rede tem o formato do nível seis: um host W, um switch, o roteador R e a Internet. O objetivo: W fala com a Internet. Primeiro, as pistas. O IP de W veio travado em cento e noventa e oito ponto cinquenta e um ponto cem ponto duzentos. A máscara do roteador, do lado do switch, veio travada em barra vinte e seis. E o fio entre R e a Internet está todo travado, na rede cento e noventa e dois ponto zero ponto dois ponto trinta e dois, barra vinte e oito. Passo um, o fio do switch. Mesma rua, mesma máscara: W recebe barra vinte e seis. Passo dois, o pedaço. Sessenta e quatro cabe três vezes em duzentos: o pedaço vai de cento e noventa e dois a duzentos e cinquenta e cinco. O roteador ganha uma casa livre desse pedaço, por exemplo, o cento e noventa e três. Passo três, as placas de ida. W manda tudo por default para o cento e noventa e três. O roteador veio com uma placa para dez barra oito, que não cobre a Internet. Ela vira default, apontando para a Internet, no ponto trinta e três. Passo quatro, a volta. A Internet veio com uma placa barra trinta e um, que não cobre o duzentos. Ela vira cento e noventa e oito ponto cinquenta e um ponto cem ponto cento e noventa e dois, barra vinte e seis. Ida e volta passam. Agora é a sua vez, com outra rede do mesmo formato.",
+   "visual": {
+    "descricao": "A rede W, switch, R e Internet com a ficha de campos. Cada passo preenche um campo, com o motivo ao lado; a barra mostra o pedaço de 192 a 255. No fim, o pacote vai e volta.",
+    "passos": [
+     "o formato do nível seis",
+     "Primeiro, as pistas",
+     "Passo um",
+     "Passo dois",
+     "O roteador ganha uma casa",
+     "Passo três",
+     "Ela vira default",
+     "Passo quatro",
+     "Ida e volta passam",
+     "Agora é a sua vez"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p13-sua-vez-1",
+     "resumo": "Simulador: host, switch, roteador e Internet",
+     "tipo": "netsim",
+     "pergunta": "Sua vez. Os três objetivos precisam passar. Os campos cinza são as pistas do sudoku. Faça as deduções antes de apertar <em>Check again</em>: o painel conta acerto de primeira.",
+     "explicacao": "Passou. A máscara travada de R (255.255.255.224) decidiu tudo do lado do switch: X e Y com /27, todos no pedaço de .64 a .95. A placa de R virou default para sair, e a da Internet virou 203.0.113.64/27 para voltar.",
+     "dica": "Leia o log de cima para baixo e pare na primeira linha que não é progresso. Ela diz em que máquina o pacote parou. Na máquina, três perguntas: o destino está numa rua minha? Qual a primeira placa que serve? O next hop é vizinho?",
+     "cena": "cena-10",
+     "rede": {
+      "nos": [
+       {
+        "id": "X",
+        "tipo": "host",
+        "nome": "X",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "id": "Y",
+        "tipo": "host",
+        "nome": "Y",
+        "x": 0,
+        "y": 90
+       },
+       {
+        "id": "S",
+        "tipo": "switch",
+        "nome": "S",
+        "x": 25,
+        "y": 45
+       },
+       {
+        "id": "R",
+        "tipo": "router",
+        "nome": "R",
+        "x": 58,
+        "y": 45
+       },
+       {
+        "id": "I",
+        "tipo": "internet",
+        "nome": "Internet",
+        "x": 100,
+        "y": 45
+       }
+      ],
+      "ifs": [
+       {
+        "id": "x1",
+        "no": "X",
+        "ip": "203.0.113.75",
+        "mascara": "255.255.255.0",
+        "editIp": false,
+        "editMascara": true
+       },
+       {
+        "id": "y1",
+        "no": "Y",
+        "ip": "",
+        "mascara": "",
+        "editIp": true,
+        "editMascara": true
+       },
+       {
+        "id": "s1",
+        "no": "S"
+       },
+       {
+        "id": "s2",
+        "no": "S"
+       },
+       {
+        "id": "s3",
+        "no": "S"
+       },
+       {
+        "id": "r1",
+        "no": "R",
+        "ip": "",
+        "mascara": "255.255.255.224",
+        "editIp": true,
+        "editMascara": false
+       },
+       {
+        "id": "r2",
+        "no": "R",
+        "ip": "192.0.2.66",
+        "mascara": "/30",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "i1",
+        "no": "I",
+        "ip": "192.0.2.65",
+        "mascara": "/30",
+        "editIp": false,
+        "editMascara": false
+       }
+      ],
+      "enlaces": [
+       [
+        "x1",
+        "s1"
+       ],
+       [
+        "y1",
+        "s2"
+       ],
+       [
+        "s3",
+        "r1"
+       ],
+       [
+        "r2",
+        "i1"
+       ]
+      ],
+      "rotas": [
+       {
+        "id": "rx",
+        "no": "X",
+        "destino": "default",
+        "gateway": "",
+        "editDestino": false,
+        "editGateway": true
+       },
+       {
+        "id": "ry",
+        "no": "Y",
+        "destino": "default",
+        "gateway": "",
+        "editDestino": false,
+        "editGateway": true
+       },
+       {
+        "id": "rr",
+        "no": "R",
+        "destino": "192.168.0.0/16",
+        "gateway": "192.0.2.65",
+        "editDestino": true,
+        "editGateway": false
+       },
+       {
+        "id": "ri",
+        "no": "I",
+        "destino": "203.0.113.0/31",
+        "gateway": "192.0.2.66",
+        "editDestino": true,
+        "editGateway": false
+       }
+      ],
+      "objetivos": [
+       {
+        "de": "X",
+        "para": "I"
+       },
+       {
+        "de": "Y",
+        "para": "I"
+       },
+       {
+        "de": "X",
+        "para": "Y"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cena-11",
+   "titulo": "Resolução comentada 2: dois roteadores e um bloco público",
+   "narracao": "A segunda rede tem o formato dos níveis sete e oito: a Internet, os roteadores R1 e R2, e dois hosts, C e D, pendurados em R2. Três objetivos: C fala com D, e os dois falam com a Internet. A pista mais forte está na Internet: a placa dela veio travada em duzentos e três ponto zero ponto cento e treze ponto zero, barra vinte e seis. Traduzindo: a Internet só sabe voltar para os sessenta e quatro endereços de zero a sessenta e três. Então C e D precisam morar ali dentro. C veio com cento e noventa e dois ponto cento e sessenta e oito ponto zero ponto um, um ramal. Esse número tem que sair. Outra pista: R1 tem o ponto sessenta e dois travado no fio até R2. Agora é loteamento dentro de um bloco de sessenta e quatro. O fio entre roteadores leva um lote barra trinta com o sessenta e dois: de sessenta a sessenta e três, e R2 fica com o sessenta e um. O fio de C ganha zero barra vinte e oito, com R2 no ponto um e C no ponto dois. O fio de D ganha dezesseis barra vinte e oito, com R2 no dezessete e D no dezoito. Agora as placas. C e D mandam default para R2. R2 manda default para R1, no sessenta e dois. E R1 precisa da placa de volta: zero barra vinte e sete, que cobre C e D, apontando para R2 no sessenta e um. Repare que ela fica acima da default de R1. Ida e volta passam nos três objetivos.",
+   "visual": {
+    "descricao": "A rede Internet, R1, R2, C e D com a ficha de campos. A barra mostra só o bloco de 0 a 63 e os três lotes entram um a um. Depois, as placas são preenchidas e os três objetivos passam.",
+    "passos": [
+     "o formato dos níveis sete e oito",
+     "A pista mais forte",
+     "só sabe voltar para os sessenta e quatro",
+     "um ramal",
+     "Outra pista",
+     "O fio entre roteadores leva",
+     "O fio de C ganha",
+     "O fio de D ganha",
+     "Agora as placas",
+     "E R1 precisa da placa de volta",
+     "acima da default",
+     "Ida e volta passam nos três"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p14-ramal-c",
+     "resumo": "Qual objetivo falha com C em ramal",
+     "tipo": "escolha",
+     "pergunta": "Mesma rede resolvida, mas imagine que o fio de C ficasse em <code>192.168.0.0/24</code> (R2 no .1, C no .2). Qual objetivo falharia?",
+     "opcoes": [
+      "Apenas C com Internet",
+      "Nenhum dos três objetivos",
+      "Apenas D com Internet",
+      "Apenas C com D"
+     ],
+     "correta": 0,
+     "porque": [
+      "A ida chega na Internet, mas a volta vai para 192.168.0.2, um ramal: a Internet descarta.",
+      "Um deles quebra: a resposta da Internet para um ramal é descartada.",
+      "D continua público, dentro do .0/26 que a Internet conhece.",
+      "C e D estão em ruas de R2: R2 entrega direto nos dois sentidos, ramal ou não."
+     ],
+     "explicacao": "Ramal funciona dentro de casa. Só o objetivo que passa pela Internet quebra, e quebra na volta.",
+     "cena": "cena-11"
+    }
+   ]
+  },
+  {
+   "id": "cena-12",
+   "titulo": "Os cinco porquês: achar a causa",
+   "narracao": "Nos níveis nove e dez, quase tudo vem pronto e o desafio é diagnosticar. A ferramenta aqui são os cinco porquês: pergunte por que até chegar num campo que você pode mudar. Nesta rede, os hosts H1 e H2 estão num switch com R1. R1 liga em R2 e na Internet, e o host H3 está atrás de R2. O objetivo H3 com a Internet falha. Por quê? O log mostra que a ida passou e a volta não. Por que a volta não chegou? Porque a Internet descartou o pacote. Por que descartou? Porque o destino, dez ponto quarenta ponto nove ponto cinco, é privado. Por que H3 tem um ramal? Porque o fio entre R2 e H3 recebeu um bloco privado. E por que só esse objetivo quebrou? Porque é o único que passa pela Internet; os outros ficam dentro de casa. Achamos a causa: o fio de H3 precisa de um lote público, sem invadir os outros. O lote cento e noventa e oito ponto cinquenta e um ponto cem ponto cento e vinte e oito, barra vinte e seis, está livre. H3 e R2 mudam de rua, R1 ganha a placa para esse lote, acima da default, e a placa da Internet, barra vinte e quatro, já cobre tudo. Na defesa, leia o log de cima para baixo e pare na primeira linha vermelha. Ela aponta a máquina onde começar os porquês.",
+   "visual": {
+    "descricao": "A rede H1, H2, switch, R1, R2, H3 e Internet. A cadeia dos cinco porquês se preenche linha a linha até a causa. A barra mostra os lotes ocupados e o lote livre .128/26; H3 muda de rua e o objetivo passa.",
+    "passos": [
+     "são os cinco porquês",
+     "Nesta rede",
+     "O log mostra",
+     "Por que a volta não chegou",
+     "Por que descartou",
+     "Por que H3 tem um ramal",
+     "E por que só esse objetivo",
+     "Achamos a causa",
+     "está livre",
+     "H3 e R2 mudam de rua",
+     "leia o log de cima para baixo"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p15-sua-vez-2",
+     "resumo": "Simulador: diagnóstico com cinco objetivos",
+     "tipo": "netsim",
+     "pergunta": "Sua vez, no formato dos níveis nove e dez. Cinco objetivos, quase tudo travado, algumas armadilhas nos campos abertos. Use os cinco porquês em cada objetivo que falhar.",
+     "explicacao": "Passou. As armadilhas eram: a máscara de H1 diferente da de R1 no mesmo switch; H2 e H3 em ramal; a máscara /24 em R1 no fio de R2, que invadia o .0/25; a placa de R1 para 10.0.0.0/8, que não cobria o lote novo de H3; e a placa /31 da Internet.",
+     "dica": "Comece pelo log do primeiro objetivo que falhou e pergunte por que até chegar num campo aberto. Mensagem de destino em mais de uma interface significa lotes que se invadem. Lembre: a Internet descarta ramais.",
+     "cena": "cena-12",
+     "rede": {
+      "nos": [
+       {
+        "id": "H1",
+        "tipo": "host",
+        "nome": "H1",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "id": "H2",
+        "tipo": "host",
+        "nome": "H2",
+        "x": 0,
+        "y": 90
+       },
+       {
+        "id": "S",
+        "tipo": "switch",
+        "nome": "S",
+        "x": 18,
+        "y": 45
+       },
+       {
+        "id": "R1",
+        "tipo": "router",
+        "nome": "R1",
+        "x": 45,
+        "y": 45
+       },
+       {
+        "id": "R2",
+        "tipo": "router",
+        "nome": "R2",
+        "x": 75,
+        "y": 45
+       },
+       {
+        "id": "H3",
+        "tipo": "host",
+        "nome": "H3",
+        "x": 100,
+        "y": 45
+       },
+       {
+        "id": "I",
+        "tipo": "internet",
+        "nome": "Internet",
+        "x": 45,
+        "y": 100
+       }
+      ],
+      "ifs": [
+       {
+        "id": "h1",
+        "no": "H1",
+        "ip": "203.0.113.10",
+        "mascara": "255.255.255.0",
+        "editIp": false,
+        "editMascara": true
+       },
+       {
+        "id": "h2",
+        "no": "H2",
+        "ip": "192.168.1.20",
+        "mascara": "255.255.255.0",
+        "editIp": true,
+        "editMascara": true
+       },
+       {
+        "id": "s1",
+        "no": "S"
+       },
+       {
+        "id": "s2",
+        "no": "S"
+       },
+       {
+        "id": "s3",
+        "no": "S"
+       },
+       {
+        "id": "r1a",
+        "no": "R1",
+        "ip": "203.0.113.1",
+        "mascara": "255.255.255.128",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r1b",
+        "no": "R1",
+        "ip": "203.0.113.254",
+        "mascara": "255.255.255.0",
+        "editIp": false,
+        "editMascara": true
+       },
+       {
+        "id": "r1c",
+        "no": "R1",
+        "ip": "192.0.2.18",
+        "mascara": "/30",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r2a",
+        "no": "R2",
+        "ip": "203.0.113.253",
+        "mascara": "255.255.255.252",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r2b",
+        "no": "R2",
+        "ip": "10.0.0.254",
+        "mascara": "255.255.255.0",
+        "editIp": true,
+        "editMascara": true
+       },
+       {
+        "id": "h3",
+        "no": "H3",
+        "ip": "10.0.0.1",
+        "mascara": "255.255.255.0",
+        "editIp": true,
+        "editMascara": true
+       },
+       {
+        "id": "i1",
+        "no": "I",
+        "ip": "192.0.2.17",
+        "mascara": "/30",
+        "editIp": false,
+        "editMascara": false
+       }
+      ],
+      "enlaces": [
+       [
+        "h1",
+        "s1"
+       ],
+       [
+        "h2",
+        "s2"
+       ],
+       [
+        "s3",
+        "r1a"
+       ],
+       [
+        "r1b",
+        "r2a"
+       ],
+       [
+        "r2b",
+        "h3"
+       ],
+       [
+        "r1c",
+        "i1"
+       ]
+      ],
+      "rotas": [
+       {
+        "id": "rh1",
+        "no": "H1",
+        "destino": "default",
+        "gateway": "203.0.113.1",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rh2",
+        "no": "H2",
+        "destino": "default",
+        "gateway": "203.0.113.1",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rh3",
+        "no": "H3",
+        "destino": "default",
+        "gateway": "10.0.0.254",
+        "editDestino": false,
+        "editGateway": true
+       },
+       {
+        "id": "rr1a",
+        "no": "R1",
+        "destino": "10.0.0.0/8",
+        "gateway": "203.0.113.253",
+        "editDestino": true,
+        "editGateway": false
+       },
+       {
+        "id": "rr1b",
+        "no": "R1",
+        "destino": "default",
+        "gateway": "192.0.2.17",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rr2",
+        "no": "R2",
+        "destino": "default",
+        "gateway": "203.0.113.254",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "ri",
+        "no": "I",
+        "destino": "203.0.113.0/31",
+        "gateway": "192.0.2.18",
+        "editDestino": true,
+        "editGateway": false
+       }
+      ],
+      "objetivos": [
+       {
+        "de": "H1",
+        "para": "H2"
+       },
+       {
+        "de": "H1",
+        "para": "H3"
+       },
+       {
+        "de": "H2",
+        "para": "I"
+       },
+       {
+        "de": "H3",
+        "para": "I"
+       },
+       {
+        "de": "H1",
+        "para": "I"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cena-13",
+   "titulo": "Pré-mortem da defesa",
+   "narracao": "Uma última técnica: o pré-mortem. Imagine que a defesa já aconteceu, e deu errado. Por quê? Pense nos motivos mais prováveis e no antídoto de cada um. Motivo um: o tempo acabou em contas. Antídoto: duzentos e cinquenta e seis menos o octeto da máscara, de cabeça, e os múltiplos começando no zero. Motivo dois: a ida passou e a volta não. Antídoto: escreveu uma placa, escreva a de volta. Motivo três: um ramal tentando falar com a Internet, ou a Internet sem placa para a sua rede. Antídoto: IP público, e uma placa explícita na Internet. Motivo quatro: duas pontas do mesmo fio em ruas diferentes, ou dois lotes se invadindo. Antídoto: mesma máscara, mesmo pedaço, lotes alinhados. Motivo cinco: a default no topo da tabela. Antídoto: default por último. Transforme isso num ritual de trinta segundos antes de cada Check again. Fio por fio, placa por placa, ida e volta.",
+   "visual": {
+    "descricao": "Uma tabela de motivos e antídotos que se preenche linha a linha. No fim, o ritual de 30 segundos antes do Check again.",
+    "passos": [
+     "o pré-mortem",
+     "deu errado",
+     "Motivo um",
+     "Motivo dois",
+     "Motivo três",
+     "Motivo quatro",
+     "Motivo cinco",
+     "ritual de trinta segundos"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p16-log",
+     "resumo": "Ler uma linha de log e achar o motivo",
+     "tipo": "escolha",
+     "pergunta": "O log diz: <code>R2: nenhuma interface na rede do next hop 10.40.7.1</code>. Qual antídoto do pré-mortem resolve?",
+     "opcoes": [
+      "Lotes alinhados sem se invadir",
+      "Escrever a placa de volta",
+      "Next hop numa rua vizinha",
+      "IP público para a Internet"
+     ],
+     "correta": 2,
+     "porque": [
+      "Lotes sobrepostos dariam destino em mais de uma interface.",
+      "A placa existe: o problema é para quem ela aponta.",
+      "R2 não mora na rua do .1. O next hop precisa ser uma casa numa rua de R2.",
+      "Não há Internet nesse trecho do caminho."
+     ],
+     "explicacao": "Cada mensagem do log aponta uma regra. Esta aponta o next hop: ele precisa ser vizinho direto.",
+     "cena": "cena-13"
+    }
+   ]
+  },
+  {
+   "id": "cena-14",
+   "titulo": "A explicação de trinta segundos",
+   "narracao": "Para fechar, a explicação de trinta segundos, do jeito que você daria na defesa. Cada fio é uma rua: as duas pontas usam a mesma máscara e moram no mesmo pedaço, que começa num múltiplo do bloco. O primeiro endereço é o CEP, o último é o megafone, e as casas ficam no meio. Quem não é vizinho é alcançado por placas, e cada placa aponta para um vizinho, com a default por último. E tudo precisa voltar: na Internet, só com IP público e com uma placa que cubra a sua rede. Seu desafio agora: abra o laboratório logo abaixo do vídeo e faça dez rodadas do modo desafio. Depois, abra os níveis seis a dez no simulador oficial, com cinco minutos para cada um. Se travar em algum, me conte no chat qual objetivo falha e o que você já tentou.",
+   "visual": {
+    "descricao": "As quatro frases da explicação de 30 segundos e o desafio final.",
+    "passos": [
+     "a explicação de trinta segundos",
+     "Cada fio é uma rua",
+     "O primeiro endereço é o CEP",
+     "Quem não é vizinho",
+     "E tudo precisa voltar",
+     "Seu desafio agora"
+    ]
+   },
+   "paradas": []
+  }
+ ]
+}

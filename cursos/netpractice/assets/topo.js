@@ -10,6 +10,9 @@
      api.sub(id, texto)        texto abaixo do nome (um IP, por exemplo; \n quebra a linha)
      api.selo(id, texto, cls)  selo acima da máquina ('ok' ou 'falha'); texto vazio apaga
      api.pacote(id, cls)       move o pacote até a máquina; null esconde
+     api.balao(id, texto, cls) balão de fala ao lado da máquina ('ok' ou 'falha'); texto vazio apaga.
+                               Posição pelo campo balao do nó: 'acima', 'abaixo', 'esquerda', 'direita' (combináveis)
+     api.rotuloEnlace(a, b, texto, cls)  troca o texto sobre o fio
      api.limpar()              volta ao estado inicial
    Pensada para passo(n) do player: cada chamada define o estado inteiro.
 
@@ -41,7 +44,8 @@
     var W = def.largura || 520, H = def.altura || 200;
     var svg = s("svg", { viewBox: "0 0 " + W + " " + H, class: "topo-svg", role: "img", "aria-label": def.rotulo || "Topologia da rede" });
     var gEnl = s("g", {}, svg), gNos = s("g", {}, svg), gPac = s("g", {}, svg);
-    var nos = {}, enlaces = {};
+    var nos = {}, enlaces = {}, rotEnl = {};
+    var gBal = null;
 
     function chave(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
     def.nos.forEach(function (n) { nos[n.id] = { def: n }; });
@@ -51,6 +55,7 @@
       if (e[2]) {
         var t = s("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 9, "text-anchor": "middle", class: "rotulo-enl" }, gEnl);
         t.textContent = e[2];
+        rotEnl[chave(e[0], e[1])] = { el: t, orig: e[2] };
       }
     });
     def.nos.forEach(function (n) {
@@ -68,6 +73,19 @@
       nos[n.id].g = gr; nos[n.id].sub = sub; nos[n.id].selo = selo;
     });
     var pac = s("circle", { cx: 0, cy: 0, r: 7, class: "pacote" }, gPac);
+    gBal = s("g", {}, svg);
+    def.nos.forEach(function (n) {
+      var gb = s("g", { class: "balao" }, gBal);
+      var op = String(n.balao || "");
+      var acima = op.indexOf("abaixo") < 0 && (n.y > 60 || op.indexOf("acima") >= 0);
+      var lado = op.indexOf("esquerda") >= 0 ? "end" : op.indexOf("direita") >= 0 ? "start" : "middle";
+      var dx = lado === "end" ? -24 : lado === "start" ? 24 : 0;
+      var nl = n.sub ? String(n.sub).split("\n").length : 0;
+      var dentro = n.tipo === "internet" || n.tipo === "switch";
+      var baixo = dentro ? n.y + 44 + nl * 17 + 4 : n.y + 62 + nl * 17;
+      var t = s("text", { x: n.x + dx, y: acima ? n.y - 44 : baixo, "text-anchor": lado }, gb);
+      nos[n.id].bal = { g: gb, t: t };
+    });
     pac.style.opacity = "0";
     container.appendChild(svg);
 
@@ -95,8 +113,20 @@
         pac.style.transform = "translate(" + n.x + "px," + (n.y + dy) + "px)";
         pac.style.opacity = "1";
       },
+      balao: function (id, texto, cls) {
+        var b = nos[id].bal;
+        b.t.textContent = texto || "";
+        b.g.setAttribute("class", "balao" + (texto ? " on" : "") + (cls ? " " + cls : ""));
+      },
+      rotuloEnlace: function (a, b, texto, cls) {
+        var r = rotEnl[chave(a, b)];
+        if (!r) return;
+        r.el.textContent = texto == null ? r.orig : texto;
+        r.el.setAttribute("class", "rotulo-enl" + (cls ? " " + cls : ""));
+      },
       limpar: function () {
-        Object.keys(nos).forEach(function (id) { api.no(id); api.selo(id, ""); api.sub(id, nos[id].def.sub); });
+        Object.keys(nos).forEach(function (id) { api.no(id); api.selo(id, ""); api.sub(id, nos[id].def.sub); api.balao(id, ""); });
+        Object.keys(rotEnl).forEach(function (k) { rotEnl[k].el.textContent = rotEnl[k].orig; rotEnl[k].el.setAttribute("class", "rotulo-enl"); });
         Object.keys(enlaces).forEach(function (k) { enlaces[k].setAttribute("class", "tenl"); });
         api.pacote(null);
       }
