@@ -1,0 +1,722 @@
+{
+ "id": "0005-conceitos-da-defesa",
+ "numero": "0005",
+ "titulo": "Os conceitos da defesa, explicados com a sua casa",
+ "voz": "pt-BR-FranciscaNeural",
+ "rate": "+0%",
+ "fechamento": {
+  "seguir": "Você acertou todas as paradas de primeira. Próximo passo: três rodadas da arguição abaixo, falando em voz alta, até conferir as três partes em todos os conceitos sorteados. Depois, volte aos níveis 6 a 10 explicando cada campo enquanto preenche.",
+  "reforcar": "Alguma parada exigiu segunda tentativa. Reveja a cena dela (o botão Rever a cena leva até lá) e faça a arguição só com aquele conceito até conseguir explicar as três partes em 30 segundos."
+ },
+ "cenas": [
+  {
+   "id": "cena-01",
+   "titulo": "Saber fazer e saber explicar",
+   "narracao": "Na defesa, você resolve três níveis na frente de outra pessoa. Ela vê você digitar uma máscara e pode perguntar: por que essa? E o README que você entrega precisa citar, em inglês, os conceitos que você estudou. O subject, na página treze, dá a lista: endereçamento TCP/IP, máscara de sub-rede, gateway padrão, roteadores e switches, e as camadas do modelo OSI. Esta aula pega cada um deles e te dá uma explicação de trinta segundos. Toda explicação segue a mesma receita, em três partes. Primeiro, o que é, numa frase. Segundo, onde você vê isso na sua casa. Terceiro, onde aparece na tela do NetPractice. Com a receita, você não decora texto: você monta a resposta na hora, como quem descreve a própria casa. No fim da página tem uma arguição com cronômetro, para você treinar em voz alta, e uma folha de uma página para imprimir.",
+   "visual": {
+    "descricao": "Os cinco conceitos do README aparecem como cartões. Depois, a receita de três partes: o que é, na sua casa, no NetPractice.",
+    "passos": [
+     "três níveis na frente",
+     "precisa citar, em inglês",
+     "endereçamento TCP/IP",
+     "camadas do modelo OSI",
+     "Toda explicação segue",
+     "Primeiro, o que é",
+     "Segundo, onde você vê",
+     "Terceiro, onde aparece",
+     "No fim da página"
+    ]
+   },
+   "paradas": [],
+   "termos": [
+    {
+     "termo": "README",
+     "def": "o arquivo de apresentação do repositório; no NetPractice, em inglês, com Description, Instructions e Resources"
+    },
+    {
+     "termo": "defesa",
+     "def": "a avaliação: 3 níveis sorteados, com tempo, na frente de um avaliador"
+    },
+    {
+     "termo": "modelo OSI",
+     "def": "divisão da comunicação em 7 camadas, da física à aplicação"
+    }
+   ]
+  },
+  {
+   "id": "cena-02",
+   "titulo": "Endereçamento TCP/IP: o endereço de cada aparelho",
+   "narracao": "TCP/IP é o nome da família de regras que a Internet usa para conversar. Protocolo é isso: um combinado sobre como dois aparelhos conversam. O IP, de Internet Protocol, protocolo de Internet, é a regra dos endereços, definida na RFC setecentos e noventa e um. Pelo IP, cada interface ganha um endereço de trinta e dois bits, escrito em quatro octetos, como cento e noventa e dois ponto cento e sessenta e oito ponto zero ponto vinte e três. Esse endereço tem duas partes. A parte de rede diz em que rua o aparelho está. A parte de host diz qual casa é, dentro da rua. Na sua casa, o celular, a TV e a impressora têm a mesma parte de rede, cento e noventa e dois ponto cento e sessenta e oito ponto zero, e cada um tem o seu último número. Agora um teste do dia a dia. Leve o celular para o Wi-Fi da faculdade e olhe o IP de novo. Ele mudou. O aparelho é o mesmo, mas a rua é outra, então o endereço é outro. O IP não é o RG do aparelho: é o endereço de onde ele está agora. Por isso, num nível do NetPractice, você troca IPs à vontade: o que importa é cada interface morar na rua certa. A frase de trinta segundos: o IP é o endereço de uma interface, com uma parte de rede e uma parte de host, como rua e número. Em casa, todos os aparelhos têm o mesmo começo. No NetPractice, é o campo IP de cada interface.",
+   "visual": {
+    "descricao": "O IP 192.168.0.23 com os 32 bits divididos em rede (azul) e host (laranja); os aparelhos da casa com o mesmo começo; depois o mesmo celular em casa e na faculdade, com IPs diferentes; por fim o cartão de 30 segundos.",
+    "passos": [
+     "TCP/IP é o nome",
+     "Protocolo é isso",
+     "O IP, de Internet Protocol",
+     "trinta e dois bits",
+     "A parte de rede",
+     "A parte de host",
+     "Na sua casa, o celular",
+     "Wi-Fi da faculdade",
+     "Ele mudou",
+     "não é o RG",
+     "Por isso, num nível",
+     "A frase de trinta segundos"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p01-faculdade",
+     "resumo": "IP do celular ao trocar de Wi-Fi",
+     "tipo": "escolha",
+     "pergunta": "Você leva o celular do Wi-Fi de casa para o Wi-Fi da faculdade. O que acontece com o IP dele?",
+     "opcoes": [
+      "Muda, porque o celular reiniciou",
+      "Fica igual, porque é fixo",
+      "Muda, porque a rede mudou",
+      "Fica igual, salvo pela operadora"
+     ],
+     "correta": 2,
+     "porque": [
+      "Reiniciar não é o motivo: mesmo sem reiniciar, outra rede dá outro endereço.",
+      "O IP não é do aparelho, é da rede onde ele está agora.",
+      "A faculdade é outra rua: o roteador de lá entrega um IP daquela rede.",
+      "A operadora não guarda o IP do seu celular dentro de casa: quem dá é o roteador da rede local."
+     ],
+     "explicacao": "O IP mostra onde o aparelho está, não quem ele é. É por isso que no NetPractice você pode trocar o IP de um host: o que importa é ele estar na rua certa.",
+     "cena": "cena-02"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "TCP/IP",
+     "def": "a família de protocolos da Internet; o nome vem de dois deles, TCP e IP"
+    },
+    {
+     "termo": "protocolo",
+     "def": "um combinado sobre como dois aparelhos conversam"
+    },
+    {
+     "termo": "IP",
+     "def": "Internet Protocol (RFC 791): dá a cada interface um endereço de 32 bits"
+    },
+    {
+     "termo": "octeto",
+     "def": "cada um dos 4 números do IP: 8 bits, de 0 a 255"
+    },
+    {
+     "termo": "parte de rede",
+     "def": "o começo do IP, igual para todos da mesma rede (a rua)"
+    },
+    {
+     "termo": "parte de host",
+     "def": "o fim do IP, diferente para cada aparelho (a casa)"
+    }
+   ]
+  },
+  {
+   "id": "cena-03",
+   "titulo": "Máscara de sub-rede: quem é vizinho",
+   "narracao": "A máscara de sub-rede responde uma pergunta: onde termina a rua? Ela marca quantos dos trinta e dois bits são de rede. Barra vinte e quatro, ou duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto zero, quer dizer: os vinte e quatro primeiros bits são a rua, e os oito últimos são as casas. Essa ideia de cortar uma rede em sub-redes está na RFC novecentos e cinquenta. E para que o aparelho usa a máscara? Para decidir, antes de cada envio, se o destino é vizinho. O celular quer mandar uma foto para a impressora, no ponto quarenta. Ele aplica a própria máscara aos dois endereços: os vinte e quatro primeiros bits são iguais. Mesma rua: ele entrega direto, sem passar pelo roteador. Agora ele quer abrir um site, num endereço que começa com cento e noventa e oito. Os bits de rede são diferentes. Não é vizinho: o pacote vai para a porta de saída. É por isso que, quando a Internet cai, a impressora continua imprimindo: a máscara disse que ela é vizinha. A frase de trinta segundos: a máscara diz quantos bits do IP são a rede, e com ela o aparelho decide se o destino é vizinho ou se vai para o gateway. Em casa, é o duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto duzentos e cinquenta e cinco ponto zero dos ajustes do Wi-Fi. No NetPractice, é o campo Mask, e as duas pontas de um fio precisam concordar.",
+   "visual": {
+    "descricao": "A máscara /24 corta o IP: três octetos de rede, um de host. O celular compara o próprio IP com o da impressora (rede igual, entrega direto) e com o de um site (rede diferente, vai para o gateway).",
+    "passos": [
+     "onde termina a rua",
+     "quantos dos trinta e dois bits",
+     "os vinte e quatro primeiros bits são a rua",
+     "RFC novecentos e cinquenta",
+     "se o destino é vizinho",
+     "mandar uma foto para a impressora",
+     "Mesma rua",
+     "abrir um site",
+     "Não é vizinho",
+     "quando a Internet cai",
+     "A frase de trinta segundos"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p02-vizinho",
+     "resumo": "Destino vizinho de 192.168.0.23/24",
+     "tipo": "escolha",
+     "pergunta": "O celular é <code>192.168.0.23/24</code>. Para qual destino ele entrega direto, sem passar pelo roteador?",
+     "opcoes": [
+      "<code>198.51.100.23</code>",
+      "<code>192.168.1.23</code>",
+      "<code>10.0.0.23</code>",
+      "<code>192.168.0.200</code>"
+     ],
+     "correta": 3,
+     "porque": [
+      "Outra rede: é o caso do site, vai para o gateway.",
+      "O terceiro octeto muda (1 em vez de 0): com /24, isso já é outra rua.",
+      "O primeiro octeto já é diferente: outra rede, vai para o gateway.",
+      "Os 24 bits de rede (192.168.0) são iguais: mesma rua, entrega direta."
+     ],
+     "explicacao": "Com /24, vizinho é quem tem os três primeiros octetos iguais. O último número não importa para essa decisão.",
+     "cena": "cena-03"
+    },
+    {
+     "id": "p03-revisao-28",
+     "resumo": "Rede e broadcast de 192.168.0.23/28 (revisão)",
+     "tipo": "campos",
+     "pergunta": "E se a máscara do celular fosse <code>/28</code> (255.255.255.240)? Qual seria o endereço de rede e o broadcast da rua do <code>192.168.0.23</code>?",
+     "campos": [
+      {
+       "rotulo": "endereço de rede",
+       "resposta": "192.168.0.16",
+       "tipo": "ip"
+      },
+      {
+       "rotulo": "broadcast",
+       "resposta": "192.168.0.31",
+       "tipo": "ip"
+      }
+     ],
+     "explicacao": "256 − 240 = 16. O 16 cabe 1 vez em 23: a rua vai de .16 a .31. Repare: a TV da casa, no .31, nem poderia morar nessa rua, porque .31 é o megafone. E a impressora, no .40, deixaria de ser vizinha.",
+     "dica": "Bloco = 256 menos o octeto da máscara. Ache o múltiplo do bloco logo abaixo de 23 (começando no zero). O broadcast é o próximo começo menos um.",
+     "cena": "cena-03"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "máscara de sub-rede",
+     "def": "diz quantos bits do IP são de rede; em inglês, subnet mask"
+    },
+    {
+     "termo": "/24",
+     "def": "notação CIDR: 24 bits de rede, o mesmo que 255.255.255.0"
+    },
+    {
+     "termo": "sub-rede",
+     "def": "um pedaço de uma rede maior, com sua própria faixa de endereços"
+    },
+    {
+     "termo": "vizinho",
+     "def": "destino na mesma rede: o pacote vai direto, sem roteador"
+    }
+   ]
+  },
+  {
+   "id": "cena-04",
+   "titulo": "Gateway padrão: a porta de saída",
+   "narracao": "Quando a máscara diz que o destino não é vizinho, para onde vai o pacote? Para o gateway padrão, em inglês default gateway. Ele é o IP do roteador na sua própria rua: a porta de saída da casa. A regra que os hosts seguem está na RFC mil cento e vinte e dois: o que não é da rede local vai para um gateway que esteja na rede local. Repare na palavra local. O gateway precisa ser vizinho, senão o celular nem consegue entregar o pacote a ele. Você já viu isso acontecer. O Wi-Fi conecta, mas aparece o aviso: sem Internet. A rua funciona: você espelha a tela na TV e imprime. O que falhou foi a porta de saída, ou o caminho depois dela. Agora imagine que alguém configurou o celular na mão e digitou o gateway errado, cento e noventa e dois ponto cento e sessenta e oito ponto um ponto um. A impressora continua funcionando, e a Internet não. Esse é um dos defeitos mais comuns nos níveis do NetPractice. No simulador, o gateway não tem um campo com esse nome: ele é a rota default do host, com o next hop apontando para o roteador. A frase de trinta segundos: o gateway padrão é o roteador da minha rua, para onde mando tudo o que não é vizinho. Em casa, é o campo Roteador nos ajustes do Wi-Fi. No NetPractice, é o next hop da rota default, e ele tem que estar na mesma rede do host.",
+   "visual": {
+    "descricao": "A casa com o celular, a TV e o roteador. O pacote para um site sai pela porta de saída. Depois, o aviso 'sem Internet' com a rua funcionando, e o gateway errado em vermelho. Por fim, o campo Routes com default => 192.168.0.1.",
+    "passos": [
+     "não é vizinho, para onde vai",
+     "default gateway",
+     "a porta de saída da casa",
+     "RFC mil cento e vinte e dois",
+     "Repare na palavra local",
+     "sem Internet",
+     "A rua funciona",
+     "O que falhou foi",
+     "digitou o gateway errado",
+     "A impressora continua funcionando",
+     "No simulador, o gateway",
+     "A frase de trinta segundos"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p04-gateway",
+     "resumo": "Gateway válido para 192.168.0.23/24",
+     "tipo": "escolha",
+     "pergunta": "O celular <code>192.168.0.23/24</code> foi configurado na mão. Qual next hop serve na rota <code>default</code> dele?",
+     "opcoes": [
+      "<code>192.168.1.1</code>",
+      "<code>192.168.0.1</code>",
+      "<code>192.168.0.255</code>",
+      "<code>192.168.0.0</code>"
+     ],
+     "correta": 1,
+     "porque": [
+      "Está em outra rua (terceiro octeto 1): o celular não consegue entregar a ele.",
+      "É uma casa da mesma rua (192.168.0.x com /24): o celular alcança direto.",
+      "É o broadcast da rua, o megafone: não é o endereço de nenhum aparelho.",
+      "É o endereço de rede, o CEP: ninguém mora nele."
+     ],
+     "explicacao": "O gateway tem que ser um vizinho com endereço de casa: mesma rede do host, e nem rede nem broadcast.",
+     "cena": "cena-04"
+    },
+    {
+     "id": "p05-casa-defeito",
+     "resumo": "Simulador: consertar a máscara e o gateway do celular",
+     "tipo": "netsim",
+     "pergunta": "A casa com defeito. A TV fala com o servidor, mas o celular não fala com ninguém. Só os campos do celular estão abertos: a máscara e o next hop da rota default. Conserte os dois e aperte <em>Check again</em>.",
+     "explicacao": "Passou. Com /28, a rua do celular ia de .16 a .31: a TV (.40) e o roteador (.1) ficavam fora, então nada era vizinho. Com /24, todos voltam para a mesma rua. E o next hop 192.168.1.1 estava em outra rua: o gateway certo é o roteador, 192.168.0.1.",
+     "dica": "Duas perguntas. A máscara do celular põe a TV e o roteador na mesma rua que ele? Compare com a máscara da TV. E o next hop da default é o IP do roteador nesta rua?",
+     "cena": "cena-04",
+     "rede": {
+      "nos": [
+       {
+        "id": "CEL",
+        "tipo": "host",
+        "nome": "celular",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "id": "TV",
+        "tipo": "host",
+        "nome": "TV",
+        "x": 0,
+        "y": 90
+       },
+       {
+        "id": "S",
+        "tipo": "switch",
+        "nome": "switch",
+        "x": 25,
+        "y": 45
+       },
+       {
+        "id": "R",
+        "tipo": "router",
+        "nome": "roteador",
+        "x": 60,
+        "y": 45
+       },
+       {
+        "id": "SRV",
+        "tipo": "host",
+        "nome": "servidor",
+        "x": 100,
+        "y": 45
+       }
+      ],
+      "ifs": [
+       {
+        "id": "cel",
+        "no": "CEL",
+        "ip": "192.168.0.23",
+        "mascara": "255.255.255.240",
+        "editIp": false,
+        "editMascara": true
+       },
+       {
+        "id": "tv",
+        "no": "TV",
+        "ip": "192.168.0.40",
+        "mascara": "255.255.255.0",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "s1",
+        "no": "S"
+       },
+       {
+        "id": "s2",
+        "no": "S"
+       },
+       {
+        "id": "s3",
+        "no": "S"
+       },
+       {
+        "id": "r1",
+        "no": "R",
+        "ip": "192.168.0.1",
+        "mascara": "255.255.255.0",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "r2",
+        "no": "R",
+        "ip": "10.8.0.1",
+        "mascara": "255.255.255.0",
+        "editIp": false,
+        "editMascara": false
+       },
+       {
+        "id": "srv",
+        "no": "SRV",
+        "ip": "10.8.0.50",
+        "mascara": "255.255.255.0",
+        "editIp": false,
+        "editMascara": false
+       }
+      ],
+      "enlaces": [
+       [
+        "cel",
+        "s1"
+       ],
+       [
+        "tv",
+        "s2"
+       ],
+       [
+        "s3",
+        "r1"
+       ],
+       [
+        "r2",
+        "srv"
+       ]
+      ],
+      "rotas": [
+       {
+        "id": "rc",
+        "no": "CEL",
+        "destino": "default",
+        "gateway": "192.168.1.1",
+        "editDestino": false,
+        "editGateway": true
+       },
+       {
+        "id": "rt",
+        "no": "TV",
+        "destino": "default",
+        "gateway": "192.168.0.1",
+        "editDestino": false,
+        "editGateway": false
+       },
+       {
+        "id": "rs",
+        "no": "SRV",
+        "destino": "default",
+        "gateway": "10.8.0.1",
+        "editDestino": false,
+        "editGateway": false
+       }
+      ],
+      "objetivos": [
+       {
+        "de": "CEL",
+        "para": "TV"
+       },
+       {
+        "de": "CEL",
+        "para": "SRV"
+       },
+       {
+        "de": "TV",
+        "para": "SRV"
+       }
+      ]
+     }
+    }
+   ],
+   "termos": [
+    {
+     "termo": "gateway padrão",
+     "def": "o roteador da rua do host, para onde vai tudo o que não é vizinho; em inglês, default gateway"
+    },
+    {
+     "termo": "rota default",
+     "def": "a placa que vale para qualquer destino sem placa própria; no NetPractice, destino default"
+    },
+    {
+     "termo": "next hop",
+     "def": "o próximo aparelho a receber o pacote; no host, é o gateway"
+    },
+    {
+     "termo": "RFC 1122",
+     "def": "o documento com as regras que todo host da Internet deve seguir"
+    }
+   ]
+  },
+  {
+   "id": "cena-05",
+   "titulo": "Switch e roteador",
+   "narracao": "Dois aparelhos fazem a rede funcionar. O switch junta aparelhos numa mesma rede. Pense num filtro de linha: ele multiplica as tomadas, mas é tudo o mesmo circuito. Se a TV, o videogame e o TV box estão ligados por cabo num switch atrás da estante, os três estão na mesma rua. O switch não olha o IP. Ele entrega pelo endereço MAC, o número da placa de rede, que só vale dentro da rua. Por isso, no NetPractice, o switch não tem campo de IP: ele só repassa. Já o roteador liga redes diferentes. Ele tem uma interface em cada rede, cada uma com o seu IP e a sua máscara. Ao receber um pacote, ele olha o IP de destino e consulta a tabela de rotas para escolher a saída. É o único que sabe atravessar de uma rua para outra. A caixinha do Wi-Fi faz os dois papéis: as portas de trás e o próprio Wi-Fi funcionam como o switch da casa, e a parte que fala com a operadora é o roteador. A frase de trinta segundos: o switch junta aparelhos da mesma rede e não precisa de IP; o roteador liga redes diferentes, tem uma interface e um IP em cada uma, e escolhe o caminho pela tabela de rotas. Em casa, a caixinha do Wi-Fi é os dois. No NetPractice, o switch aparece sem nenhum campo de IP, e o roteador aparece com várias interfaces e uma tabela Routes.",
+   "visual": {
+    "descricao": "À esquerda, o switch como filtro de linha: TV, videogame e TV box na mesma rua, entregues pelo MAC. À direita, o roteador com uma interface em cada rede e a tabela de rotas. No fim, a caixinha do Wi-Fi dividida nos dois papéis.",
+    "passos": [
+     "O switch junta aparelhos",
+     "filtro de linha",
+     "atrás da estante",
+     "não olha o IP",
+     "endereço MAC",
+     "não tem campo de IP",
+     "Já o roteador liga redes",
+     "uma interface em cada rede",
+     "consulta a tabela de rotas",
+     "A caixinha do Wi-Fi faz os dois",
+     "A frase de trinta segundos"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p06-quantas-redes",
+     "resumo": "Quantas redes um switch extra cria",
+     "tipo": "escolha",
+     "pergunta": "Você liga TV, videogame e TV box num switch atrás da estante, e esse switch num cabo da caixinha do Wi-Fi. Quantas redes (ruas) existem dentro de casa?",
+     "opcoes": [
+      "Uma única rede",
+      "Duas redes diferentes",
+      "Três redes diferentes",
+      "Quatro redes diferentes"
+     ],
+     "correta": 0,
+     "porque": [
+      "Switch só junta: TV, videogame, TV box e celular continuam na mesma rede.",
+      "O switch não cria rua nova: ele só multiplica as portas da mesma rede.",
+      "Cada aparelho não é uma rede: é uma casa na mesma rua.",
+      "Nem os aparelhos nem os switches criam redes. Só a separação feita por um roteador cria."
+     ],
+     "explicacao": "Switch é filtro de linha: mais portas, mesma rede. Uma rede nova só aparece do outro lado de um roteador.",
+     "cena": "cena-05"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "switch",
+     "def": "junta aparelhos da mesma rede e entrega pelo MAC; não precisa de IP"
+    },
+    {
+     "termo": "endereço MAC",
+     "def": "o número da placa de rede; usado para entregar dentro da mesma rede"
+    },
+    {
+     "termo": "roteador",
+     "def": "liga redes diferentes; tem uma interface com IP em cada uma; em inglês, router"
+    },
+    {
+     "termo": "tabela de rotas",
+     "def": "a lista destino => next hop que o roteador consulta; no NetPractice, Routes"
+    }
+   ]
+  },
+  {
+   "id": "cena-06",
+   "titulo": "O modelo OSI: sete camadas",
+   "narracao": "O modelo OSI, de Open Systems Interconnection, publicado pela ISO, a organização internacional de normas, divide uma conversa entre aparelhos em sete camadas. Cada camada resolve um problema e usa o serviço da camada de baixo. Pense no que acontece quando você dá play num vídeo na smart TV. Camada sete, aplicação: o app de vídeo pede o arquivo. Camada seis, apresentação: o formato dos dados, a compressão e a criptografia. Camada cinco, sessão: abre e mantém a conversa com o servidor enquanto você assiste. Camada quatro, transporte: o TCP corta o vídeo em pedaços, numera e pede de novo o que se perdeu; as portas dizem para qual app vai cada pedaço. Camada três, rede: o IP põe o endereço de origem e de destino, e os roteadores escolhem o caminho. Camada dois, enlace: o Wi-Fi ou o cabo entrega ao próximo aparelho, pelo endereço MAC. É o mundo do switch. Camada um, física: os bits viram ondas de rádio, sinal elétrico no cabo ou luz na fibra. Para lembrar a ordem de baixo para cima, física, enlace, rede, transporte, sessão, apresentação e aplicação, uma frase inventada: Fiz Em Rede Teste Sem Ajuda Alguma. O NetPractice inteiro mora na camada três: IP, máscara e rotas. O switch é camada dois, e os fios desenhados na tela são a camada um. A frase de trinta segundos: o OSI divide a comunicação em sete camadas, da física à aplicação, e cada uma tem um trabalho. Em casa, dar play na TV passa pelas sete. No NetPractice, eu trabalho na camada três, a de rede, com o switch na dois.",
+   "visual": {
+    "descricao": "Uma torre de sete andares que se acende de cima para baixo enquanto o vídeo desce da aplicação até a onda do Wi-Fi, cada andar com o exemplo da smart TV. Depois, a frase para lembrar e o NetPractice destacado na camada 3.",
+    "passos": [
+     "O modelo OSI",
+     "divide uma conversa",
+     "dá play num vídeo",
+     "Camada sete",
+     "Camada seis",
+     "Camada cinco",
+     "Camada quatro",
+     "Camada três",
+     "Camada dois",
+     "Camada um",
+     "Para lembrar a ordem",
+     "O NetPractice inteiro mora",
+     "A frase de trinta segundos"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p07-camadas",
+     "resumo": "Camada OSI de switch, roteador, Wi-Fi e TCP",
+     "tipo": "campos",
+     "pergunta": "Em que camada do OSI (o número, de 1 a 7) trabalha cada um?",
+     "campos": [
+      {
+       "rotulo": "switch",
+       "resposta": "2",
+       "tipo": "numero"
+      },
+      {
+       "rotulo": "roteador",
+       "resposta": "3",
+       "tipo": "numero"
+      },
+      {
+       "rotulo": "onda de rádio do Wi-Fi",
+       "resposta": "1",
+       "tipo": "numero"
+      },
+      {
+       "rotulo": "TCP",
+       "resposta": "4",
+       "tipo": "numero"
+      }
+     ],
+     "explicacao": "Switch: 2, enlace, entrega pelo MAC. Roteador: 3, rede, decide pelo IP. A onda de rádio: 1, física, o sinal em si. TCP: 4, transporte, corta em pedaços e confere a entrega.",
+     "dica": "De baixo para cima: Fiz (física) Em (enlace) Rede (rede) Teste (transporte) Sem Ajuda Alguma. Quem decide pelo IP? Quem entrega pelo MAC?",
+     "cena": "cena-06"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "OSI",
+     "def": "Open Systems Interconnection: modelo de referência da ISO com 7 camadas (ISO/IEC 7498-1)"
+    },
+    {
+     "termo": "camada",
+     "def": "um andar do modelo: resolve um problema e usa o serviço do andar de baixo"
+    },
+    {
+     "termo": "TCP",
+     "def": "protocolo de transporte (camada 4): corta em pedaços, numera e reenvia o que se perdeu"
+    },
+    {
+     "termo": "porta",
+     "def": "número que diz para qual aplicativo vai cada pedaço (camada 4)"
+    },
+    {
+     "termo": "enlace",
+     "def": "camada 2: entrega ao próximo aparelho da mesma rede, pelo MAC"
+    }
+   ]
+  },
+  {
+   "id": "cena-07",
+   "titulo": "OSI e TCP/IP: sete andares ou quatro",
+   "narracao": "O OSI é um modelo de referência, ótimo para explicar. A Internet de verdade foi construída sobre outro, o modelo TCP/IP, descrito na RFC mil cento e vinte e dois com quatro camadas. Enlace, que junta a física e o enlace do OSI. Internet, que é a camada de rede, onde mora o IP. Transporte, onde mora o TCP. E aplicação, que junta sessão, apresentação e aplicação. Se perguntarem qual dos dois o NetPractice usa, a resposta honesta é: os dois descrevem a mesma coisa, e o NetPractice trabalha na camada de rede do OSI, que é a camada Internet do TCP/IP. Um detalhe que impressiona: em cada camada, o dado ganha um envelope novo, com um cabeçalho próprio. Isso se chama encapsulamento. O roteador abre só até o envelope do IP, lê o destino e fecha de novo com um envelope de enlace novo para o próximo trecho.",
+   "visual": {
+    "descricao": "A torre OSI de sete andares ao lado da torre TCP/IP de quatro, com chaves mostrando quais andares se juntam. Depois, os envelopes um dentro do outro, e o roteador abrindo só até o do IP.",
+    "passos": [
+     "modelo de referência",
+     "o modelo TCP/IP",
+     "Enlace, que junta",
+     "Internet, que é a camada de rede",
+     "Transporte, onde mora",
+     "E aplicação, que junta",
+     "qual dos dois o NetPractice",
+     "um envelope novo",
+     "encapsulamento",
+     "O roteador abre só"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p08-tcpip",
+     "resumo": "Camada TCP/IP do NetPractice",
+     "tipo": "escolha",
+     "pergunta": "No modelo TCP/IP de quatro camadas, como se chama a camada em que o NetPractice trabalha?",
+     "opcoes": [
+      "Transporte",
+      "Enlace",
+      "Internet",
+      "Aplicação"
+     ],
+     "correta": 2,
+     "porque": [
+      "Transporte é a do TCP e das portas: o NetPractice não mexe nelas.",
+      "Enlace é a do switch e do MAC, abaixo do IP.",
+      "Internet é a camada do IP, das máscaras e das rotas: a camada de rede do OSI.",
+      "Aplicação é a dos apps: vídeo, navegador, mensagens."
+     ],
+     "explicacao": "Camada 3 do OSI = camada Internet do TCP/IP. Nome diferente, mesmo trabalho: endereço IP e rota.",
+     "cena": "cena-07"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "modelo TCP/IP",
+     "def": "4 camadas (enlace, Internet, transporte, aplicação), descritas na RFC 1122"
+    },
+    {
+     "termo": "cabeçalho",
+     "def": "as informações de controle que cada camada põe na frente do dado (o envelope)"
+    },
+    {
+     "termo": "encapsulamento",
+     "def": "cada camada embrulha o dado da camada de cima num envelope próprio"
+    }
+   ]
+  },
+  {
+   "id": "cena-08",
+   "titulo": "Tudo junto: o celular abre um site",
+   "narracao": "Agora junte tudo numa história só, que você pode contar na defesa. O celular entra no Wi-Fi e ganha IP, máscara e gateway. Você abre um site. O celular aplica a máscara: o destino não é vizinho. Então manda para o gateway, o roteador da casa. Para chegar até ele, usa a camada dois: a parte switch da caixinha entrega pelo endereço MAC. O roteador lê o IP de destino, consulta a tabela de rotas e manda adiante, de roteador em roteador, até o servidor. E a resposta faz o caminho de volta, porque toda conversa tem ida e volta, igual a todo objetivo do NetPractice. Cada frase dessa história é um conceito do README: endereço, máscara, gateway, switch, roteador e camadas.",
+   "visual": {
+    "descricao": "A casa ligada à Internet e a um servidor. O pacote anda do celular ao servidor e volta, e a cada passo acende o conceito usado: IP, máscara, gateway, switch e MAC, roteador e rotas, ida e volta.",
+    "passos": [
+     "ganha IP, máscara e gateway",
+     "Você abre um site",
+     "o destino não é vizinho",
+     "manda para o gateway",
+     "usa a camada dois",
+     "O roteador lê o IP",
+     "a resposta faz o caminho de volta",
+     "Cada frase dessa história"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p09-quem-decide",
+     "resumo": "Quem decide que o site não é vizinho",
+     "tipo": "escolha",
+     "pergunta": "Na história, quem decide que o site não é vizinho e que o pacote vai para o gateway?",
+     "opcoes": [
+      "O switch da caixinha",
+      "A máscara do celular",
+      "A rota da Internet",
+      "O MAC do roteador"
+     ],
+     "correta": 1,
+     "porque": [
+      "O switch só entrega dentro da rua: ele nem olha o IP.",
+      "O celular compara os bits de rede com a própria máscara: diferente, então gateway.",
+      "A Internet só entra depois que o pacote sai de casa.",
+      "O MAC é usado depois da decisão, para entregar ao roteador."
+     ],
+     "explicacao": "A decisão vizinho ou gateway é sempre do aparelho que envia, usando a máscara dele. No NetPractice, é por isso que uma máscara errada num host quebra objetivos.",
+     "cena": "cena-08"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "servidor",
+     "def": "o computador do outro lado que guarda o site ou o vídeo"
+    },
+    {
+     "termo": "ida e volta",
+     "def": "a resposta também precisa de caminho; no NetPractice, forward e reverse way"
+    }
+   ]
+  },
+  {
+   "id": "cena-09",
+   "titulo": "Como responder na defesa",
+   "narracao": "Para fechar, o treino. Escolha um conceito e fale em voz alta, com a receita: o que é, onde está na sua casa, onde está no NetPractice. Trinta segundos, nem mais. Se o avaliador perguntar algo que você não sabe, diga o que sabe e mostre na tela: apontar para o campo Mask e explicar o que ele faz vale mais que uma definição decorada. Abaixo do vídeo tem a arguição: um conceito sorteado, um cronômetro de trinta segundos e, depois, a resposta modelo para você conferir as três partes. E tem a folha de uma página, para imprimir e reler antes da defesa. O README você escreve em inglês, com as suas palavras. A folha traz o nome de cada conceito em inglês, para você não errar o termo.",
+   "visual": {
+    "descricao": "A receita de três partes vira um cartão com cronômetro de 30 segundos. Depois, a folha para imprimir e o lembrete do README em inglês.",
+    "passos": [
+     "Para fechar, o treino",
+     "com a receita",
+     "Trinta segundos, nem mais",
+     "Se o avaliador perguntar",
+     "Abaixo do vídeo tem a arguição",
+     "a folha de uma página",
+     "O README você escreve"
+    ]
+   },
+   "paradas": [
+    {
+     "id": "p10-receita",
+     "resumo": "Qual parte da receita falta",
+     "tipo": "escolha",
+     "pergunta": "Uma explicação: <em>“O gateway é o roteador para onde o host manda o que não é da rede dele. Em casa, é o campo Roteador nos ajustes do Wi-Fi.”</em> Qual parte da receita falta?",
+     "opcoes": [
+      "O que ele é",
+      "Onde está na casa",
+      "Nenhuma parte está faltando",
+      "Onde aparece no NetPractice"
+     ],
+     "correta": 3,
+     "porque": [
+      "A primeira frase já diz o que é.",
+      "O campo Roteador do Wi-Fi é a parte da casa.",
+      "Falta ligar ao simulador.",
+      "Falta dizer que, no NetPractice, ele é o next hop da rota default do host, na mesma rede."
+     ],
+     "explicacao": "A terceira parte é a que mostra que você sabe usar o conceito no simulador. Na defesa, aponte para a tela enquanto fala.",
+     "cena": "cena-09"
+    }
+   ],
+   "termos": [
+    {
+     "termo": "arguição",
+     "def": "pergunta oral do avaliador sobre o que você fez"
+    },
+    {
+     "termo": "receita",
+     "def": "o que é + onde está na sua casa + onde aparece no NetPractice"
+    }
+   ]
+  }
+ ]
+}

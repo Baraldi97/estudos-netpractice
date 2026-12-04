@@ -516,3 +516,5 @@ html.np-tela-cheia, html.np-tela-cheia body { overflow: hidden; }
   .player.tela-cheia .palco { padding-left: 12px; padding-right: 12px; }
   .player.tela-cheia .topo-svg { max-height: 40vh; }
 }
+.envelope.descartado { border-style: dashed; }
+.envelope.descartado > .rot { text-decoration: line-through; }

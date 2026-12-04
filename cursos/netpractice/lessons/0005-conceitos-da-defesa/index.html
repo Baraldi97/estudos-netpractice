@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 0005: Os conceitos da defesa, explicados com a sua casa</title>
+<meta name="description" content="NetPractice, Aula 0005: endereçamento TCP/IP, máscara, gateway padrão, switch e roteador, modelos OSI e TCP/IP, explicados com o celular, a TV e o Wi-Fi da sua casa, com arguição oral cronometrada.">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .so { display: none; }
+  .so.on { display: block; }
+  .grande { font-family: var(--mono); font-size: 1.15rem; margin: .25rem 0; }
+  .caixa { display: inline-block; border: 1px solid var(--fg); border-radius: 4px; padding: .1rem .6rem; margin-right: .3rem; }
+  .compara { border-collapse: collapse; font-size: 1.02rem; margin: .4rem 0; }
+  .compara td, .compara th { padding: .25rem .7rem; border-bottom: 1px solid var(--rule); text-align: left; }
+  .compara th { font-weight: 400; font-style: italic; color: var(--muted); }
+  .compara td.m { font-family: var(--mono); }
+  .compara tr { transition: opacity .4s; }
+  .telas { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .aviso-wifi { border: 1px solid var(--fg); border-radius: 14px; padding: .5rem .9rem; max-width: 17rem; }
+  .aviso-wifi b { display: block; }
+  .mnemonico { font-size: 1.25rem; margin: .4rem 0; }
+  .mnemonico b { color: var(--rede); }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+  .chips span { border: 1px solid var(--rule); border-radius: 999px; padding: .1rem .7rem; font-size: .92rem; opacity: .25; transition: opacity .4s, border-color .4s; }
+  .chips span.on { opacity: 1; border-color: var(--rede); }
+  .chips span.foco { background: var(--bg-2); border-width: 2px; }
+  .relogio-demo { height: 8px; background: var(--bg-2); border-radius: 4px; overflow: hidden; max-width: 24rem; margin: .4rem 0; }
+  .relogio-demo span { display: block; height: 100%; width: 100%; background: var(--rede); }
+  .relogio-demo.on span { animation: esvazia 8s linear forwards; }
+  @keyframes esvazia { to { width: 0; } }
+  @media (prefers-reduced-motion: reduce) { .relogio-demo.on span { animation: none; width: 40%; } }
+  @media (max-width: 560px) { .compara { font-size: .9rem; } .compara td, .compara th { padding: .2rem .35rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="topo"><a href="../../../../index.html">NetPractice · início</a><span>Aula 0005 · cerca de 10 min + 10 paradas + arguição</span></nav>
+  <h1>Os conceitos da defesa, explicados com a sua casa</h1>
+  <p class="sub">Endereçamento TCP/IP, máscara, gateway padrão, switch e roteador, OSI e TCP/IP: cada um em 30 segundos, com o celular, a TV e o Wi-Fi como exemplo, e onde ele aparece na tela do NetPractice.</p>
+  <p class="legenda-cores">Cores fixas do curso: <span class="rede">azul = rede</span>, <span class="host">laranja = host</span>, <span class="ok">verde = passou</span>, <span class="erro">vermelho = falhou</span>.</p>
+
+  <section class="player" id="player" aria-label="Videoaula"></section>
+  <p class="nota">Atalhos: espaço toca ou pausa, setas trocam de cena, C liga e desliga a legenda, F abre e fecha a tela cheia (botão ⛶ no celular).</p>
+
+  <h2>Seu resultado</h2>
+  <section class="painel" id="painel"></section>
+
+  <h2 id="arguicao-titulo">Arguição: explique em 30 segundos</h2>
+  <p class="texto">Um conceito sorteado, 30 segundos e a sua voz. Fale de verdade, em voz alta, como se o avaliador estivesse ao lado. Depois confira as três partes da receita na resposta modelo. O sorteio prioriza os conceitos que você ainda não fez ou em que foi pior. Se preferir, me peça no chat “me argui” e eu faço as perguntas e as de insistência.</p>
+  <section id="arguicao" aria-labelledby="arguicao-titulo"></section>
+
+  <h2>Fechamento</h2>
+  <ol class="resumo">
+    <li><strong>A receita.</strong> O que é, numa frase; onde está na sua casa; onde aparece na tela do NetPractice. Trinta segundos, apontando para o campo.</li>
+    <li><strong>Endereço, máscara e gateway.</strong> O IP diz onde a interface está (rua e casa). A máscara diz onde termina a rua, e com ela o aparelho decide: vizinho vai direto, o resto vai para o gateway, que precisa ser vizinho.</li>
+    <li><strong>Aparelhos e camadas.</strong> Switch junta a mesma rede pelo MAC (camada 2). Roteador liga redes pelo IP e pela tabela de rotas (camada 3). O NetPractice é a camada 3 do OSI, a camada Internet do TCP/IP.</li>
+  </ol>
+
+  <div class="cartao">
+    <h3>Desafio</h3>
+    <p>1. Na arguição acima, chegue a 3 de 3 nos dez conceitos. 2. Abra qualquer nível de 6 a 10 e, antes de preencher cada campo, diga em voz alta qual conceito ele usa. 3. Imprima a <a href="../../reference/explicar-30s.html">folha de 30 segundos</a> e releia na véspera.</p>
+    <p class="nota">O README é seu: escreva em inglês, com as suas palavras. A folha traz o nome de cada conceito em inglês para você não errar o termo, e eu posso comentar o seu texto à luz do subject (comando “revisa meu README”) sem reescrevê-lo.</p>
+  </div>
+
+  <h3>Que cena cada conceito usa</h3>
+  <ul>
+    <li>Endereçamento TCP/IP: cena 2. Máscara: cena 3 (e a <a href="../0002-mascara-e-cidr/">Aula 0002</a>). Gateway padrão: cena 4.</li>
+    <li>Switch e roteador: cena 5. OSI: cena 6. OSI e TCP/IP, encapsulamento: cena 7. A história completa: cena 8.</li>
+    <li>Rede, broadcast, rotas e IP privado: <a href="../0004-defesa-passo-a-passo/">Aula 0004</a>, cenas 2 a 10.</li>
+  </ul>
+
+  <h3>Fontes primárias</h3>
+  <ul>
+    <li><em>NetPractice subject</em>, versão 6.3: cap. VI (p. 13), o que o README precisa citar; cap. VII (p. 15), a defesa.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc791">RFC 791</a>: o Internet Protocol e o endereço de 32 bits.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc950">RFC 950</a>: a máscara de sub-rede.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc1122#section-1.1.3">RFC 1122, seção 1.1.3</a>: as quatro camadas do TCP/IP; <a href="https://www.rfc-editor.org/rfc/rfc1122#section-3.3.1.1">seção 3.3.1.1</a>: a decisão local ou remota e o gateway na rede local.</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc1918#section-3">RFC 1918, seção 3</a>: os blocos privados.</li>
+    <li>ISO/IEC 7498-1:1994, <em>Basic Reference Model</em>: as sete camadas do OSI. Livro-texto: Kurose e Ross, <em>Redes de computadores e a Internet</em>, cap. 1.5 (camadas e encapsulamento).</li>
+  </ul>
+
+  <h3>Links</h3>
+  <ul>
+    <li><a href="../../reference/explicar-30s.html">Folha para imprimir: como explicar em 30 segundos</a></li>
+    <li>Anterior: <a href="../0004-defesa-passo-a-passo/">Aula 0004, a defesa passo a passo</a></li>
+    <li><a href="../../../../index.html">Todas as aulas</a></li>
+  </ul>
+  <p class="nota">Ficou alguma dúvida? Me pergunte no chat do projeto. Posso refazer uma cena, trocar uma analogia por outra do seu dia a dia ou te arguir sobre qualquer conceito.</p>
+
+  <h2>Glossário da aula</h2>
+  <p class="nota">Todos os termos definidos nas cenas, em ordem alfabética. Clique no nome da cena para rever onde ele aparece.</p>
+  <section id="glossario"></section>
+
+  <h2>Transcrição</h2>
+  <section class="transcricao" id="transcricao"></section>
+</main>
+
+<script src="../../assets/netsim.js"></script>
+<script src="../../assets/bits.js"></script>
+<script src="../../assets/topo.js"></script>
+<script src="../../assets/osi.js"></script>
+<script src="../../assets/conceitos.js"></script>
+<script src="../../assets/arguicao.js"></script>
+<script src="../../assets/voice.js"></script>
+<script src="../../assets/quiz.js"></script>
+<script src="../../assets/player.js"></script>
+<script>
+(function () {
+  "use strict";
+  var T = NP.Topo;
+  function $(id) { return document.getElementById(id); }
+  function liga(id, v) { var e = $(id); if (e) e.classList.toggle("on", !!v); }
+  function ligaLista(ids, n, desde) { ids.forEach(function (id, i) { liga(id, n >= desde + i); }); }
+  function div(cls, html, id) { var d = document.createElement("div"); if (cls) d.className = cls; if (id) d.id = id; if (html) d.innerHTML = html; return d; }
+  function linhaCls(id, cls) { var e = $(id); if (e) e.className = cls || ""; }
+  function texto(id, html) { var e = $(id); if (e && e.innerHTML !== html) e.innerHTML = html; }
+  function conceito(id) { return NP.Conceitos.filter(function (c) { return c.id === id; })[0]; }
+  /* cartão de 30 segundos, com o texto da folha (assets/conceitos.js) */
+  function frase(id, idEl) {
+    var c = conceito(id);
+    return "<div class='frase30 aparece' id='" + idEl + "'><p class='t'>30 s · " + c.nome + " · <i lang='en'>" + c.en + "</i></p>" +
+      "<p><span class='parte'>o que é</span>" + c.oque + "</p><p><span class='parte'>na sua casa</span>" + c.casa + "</p>" +
+      "<p><span class='parte'>no NetPractice</span>" + c.np + "</p></div>";
+  }
+  var timers = [];
+  function pararAnim() { timers.forEach(clearTimeout); timers = []; }
+  function anima(t, seq, ms) { pararAnim(); seq.forEach(function (s, i) { timers.push(setTimeout(function () { s(t); }, i * (ms || 650))); }); }
+  function mover(id, cls, extra) { return function (t) { t.pacote(id, cls); if (extra) extra(t); }; }
+
+  /* a casa: celular, TV/impressora, switch, roteador e Internet */
+  function casa(el, op) {
+    op = op || {};
+    var box = div(""); el.appendChild(box);
+    var nos = [
+      { id: "cel", tipo: "host", nome: "celular", x: 60, y: 30, sub: ".23" },
+      { id: "imp", tipo: "host", nome: op.nome2 || "impressora", x: 60, y: 125, sub: op.sub2 || ".40" },
+      { id: "S", tipo: "switch", nome: "switch", x: 210, y: 78 },
+      { id: "R", tipo: "router", nome: "roteador", x: 350, y: 78, sub: ".1" },
+      { id: "I", tipo: "internet", nome: "Internet", x: 500, y: 78 }
+    ];
+    var enl = [["cel", "S"], ["imp", "S"], ["S", "R"], ["R", "I"]];
+    if (op.servidor) { nos[3].x = 330; nos[4].x = 435; nos.push({ id: "SRV", tipo: "host", nome: "servidor", x: 548, y: 78, sub: "198.51.100.7" }); enl.push(["I", "SRV"]); }
+    return T.criar(box, { largura: 600, altura: 185, rotulo: op.rotulo || "A casa: celular e impressora no switch, roteador e Internet", nos: nos, enlaces: enl });
+  }
+
+  var visuais = {
+    /* 1. Saber fazer e saber explicar */
+    "cena-01": {
+      montar: function (el) {
+        el.appendChild(div("", "<p class='aparece' id='c1d'><span class='caixa'>defesa</span>3 níveis, com tempo, e alguém ao lado que pode perguntar: <em>por que essa máscara?</em></p>" +
+          "<p class='aparece' id='c1r'><span class='caixa'>README</span>em inglês, na seção Resources: os conceitos estudados (subject, p. 13)</p>" +
+          "<div class='cartoes'>" +
+          "<div class='aparece' id='c1k0'>Endereçamento TCP/IP<i lang='en'>TCP/IP addressing</i></div>" +
+          "<div class='aparece' id='c1k1'>Máscara de sub-rede<i lang='en'>subnet mask</i></div>" +
+          "<div class='aparece' id='c1k2'>Gateway padrão<i lang='en'>default gateway</i></div>" +
+          "<div class='aparece' id='c1k3'>Roteadores e switches<i lang='en'>routers and switches</i></div>" +
+          "<div class='aparece' id='c1k4'>Camadas OSI<i lang='en'>OSI layers</i></div></div>" +
+          "<p class='aparece' id='c1rt' style='margin:1rem 0 .3rem'><em>A receita de 30 segundos</em></p>" +
+          "<div class='receita aparece' id='c1rc'><div id='c1p0'><b>1. O que é</b>numa frase</div><div id='c1p1'><b>2. Na sua casa</b>celular, TV, Wi-Fi</div><div id='c1p2'><b>3. No NetPractice</b>o campo na tela</div></div>" +
+          "<p class='aparece nota' id='c1f'>Abaixo do vídeo: a arguição com cronômetro e a folha para imprimir.</p>"));
+      },
+      passo: function (n) {
+        liga("c1d", n >= 1); liga("c1r", n >= 2);
+        ["c1k0", "c1k1", "c1k2", "c1k3"].forEach(function (id) { liga(id, n >= 3); }); liga("c1k4", n >= 4);
+        liga("c1rt", n >= 5); liga("c1rc", n >= 5);
+        liga("c1p0", n >= 6); liga("c1p1", n >= 7); liga("c1p2", n >= 8); liga("c1f", n >= 9);
+      }
+    },
+
+    /* 2. Endereçamento TCP/IP */
+    "cena-02": {
+      montar: function (el) {
+        var a = div("so", "", "c2A"); el.appendChild(a);
+        a.appendChild(div("", "<p class='aparece' id='c2t' style='margin:.1rem 0'><b>TCP/IP</b> = a família de regras da Internet</p>" +
+          "<p class='aparece' id='c2p' style='margin:.1rem 0'><b>protocolo</b> = um combinado sobre como dois aparelhos conversam</p>" +
+          "<p class='aparece' id='c2i' style='margin:.1rem 0 .6rem'><b>IP</b>, Internet Protocol (RFC 791) = a regra dos endereços</p>" +
+          "<div class='aparece' id='c2b'><div id='c2bits'></div>" +
+          "<p style='margin:.3rem 0'><span class='aparece rede' id='c2r'>rede: 192.168.0 (a rua)</span> &nbsp; <span class='aparece host' id='c2h'>host: 23 (a casa)</span></p></div>" +
+          "<table class='compara aparece' id='c2casa'><tr><th>na sua casa</th><th>IP</th></tr>" +
+          "<tr><td>celular</td><td class='m'><span class='rede'>192.168.0.</span><span class='host'>23</span></td></tr>" +
+          "<tr><td>smart TV</td><td class='m'><span class='rede'>192.168.0.</span><span class='host'>31</span></td></tr>" +
+          "<tr><td>impressora</td><td class='m'><span class='rede'>192.168.0.</span><span class='host'>40</span></td></tr></table>"));
+        var b = div("so", "", "c2B"); el.appendChild(b);
+        b.appendChild(div("", "<div class='telas'>" +
+          "<div class='tela-celular'><p style='margin:0 0 .3rem'><em>Wi-Fi de casa</em></p><div class='lin on'><span>Endereço IP</span><span>192.168.0.23</span></div><div class='lin'><span>Roteador</span><span>192.168.0.1</span></div></div>" +
+          "<div class='tela-celular aparece' id='c2fac'><p style='margin:0 0 .3rem'><em>Wi-Fi da faculdade</em></p><div class='lin' id='c2facip'><span>Endereço IP</span><span>10.20.35.118</span></div><div class='lin'><span>Roteador</span><span>10.20.32.1</span></div></div></div>" +
+          "<p class='aparece' id='c2rg' style='font-size:1.1rem'>O IP não é o RG do aparelho: é o <strong>endereço de onde ele está agora</strong>.</p>" +
+          "<p class='cartao-casa aparece' id='c2np'><b>no NetPractice</b>troque IPs à vontade: o que importa é cada interface morar na rua certa.</p>"));
+        var c = div("so", frase("ip", "c2f"), "c2C"); el.appendChild(c);
+      },
+      passo: function (n) {
+        liga("c2A", n < 8); liga("c2B", n >= 8 && n < 12); liga("c2C", n >= 12);
+        liga("c2t", n >= 1); liga("c2p", n >= 2); liga("c2i", n >= 3); liga("c2b", n >= 4); liga("c2r", n >= 5); liga("c2h", n >= 6); liga("c2casa", n >= 7);
+        var cores = n >= 5 ? "c" : "s";
+        if (this.cores !== cores) { this.cores = cores; $("c2bits").innerHTML = NP.Bits.colunas("192.168.0.23", 24, { cores: n >= 5, decIp: true, mascara: false }); }
+        liga("c2fac", n >= 8); liga("c2facip", n >= 9); liga("c2rg", n >= 10); liga("c2np", n >= 11); liga("c2f", n >= 12);
+      }
+    },
+
+    /* 3. Máscara: quem é vizinho */
+    "cena-03": {
+      montar: function (el) {
+        var a = div("so", "", "c3A"); el.appendChild(a);
+        a.appendChild(div("", "<p class='aparece' id='c3q' style='font-size:1.2rem;margin:.1rem 0 .5rem'><em>Onde termina a rua?</em></p>" +
+          "<div class='aparece' id='c3b'>" + NP.Bits.colunas("192.168.0.23", 24, { cores: true, decIp: true, decMascara: true, rotulos: true }) + "</div>" +
+          "<p class='aparece grande' id='c3m'>/24 = 255.255.255.0: <span class='rede'>24 bits de rua</span>, <span class='host'>8 de casa</span></p>" +
+          "<p class='aparece nota' id='c3rfc'>Cortar uma rede em sub-redes: RFC 950.</p>"));
+        var b = div("so", "", "c3B"); el.appendChild(b);
+        this.t = casa(b, { rotulo: "Celular e impressora na mesma rua; o site fica do outro lado do roteador" });
+        b.appendChild(div("", "<table class='compara'><tr><th></th><th>rede (/24)</th><th>host</th><th></th></tr>" +
+          "<tr class='aparece' id='c3l0'><td>celular</td><td class='m rede'>192.168.0</td><td class='m host'>.23</td><td></td></tr>" +
+          "<tr class='aparece' id='c3l1'><td>impressora</td><td class='m rede'>192.168.0</td><td class='m host'>.40</td><td id='c3v1'></td></tr>" +
+          "<tr class='aparece' id='c3l2'><td>site</td><td class='m'>198.51.100</td><td class='m'>.7</td><td id='c3v2'></td></tr></table>" +
+          "<p class='cartao-casa aparece' id='c3caiu'><b>na sua casa</b>a Internet cai e a impressora continua imprimindo: a máscara disse que ela é vizinha.</p>"));
+        el.appendChild(div("so", frase("mascara", "c3f"), "c3C"));
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c3A", n < 5); liga("c3B", n >= 5 && n < 11); liga("c3C", n >= 11);
+        liga("c3q", n >= 1); liga("c3b", n >= 2); liga("c3m", n >= 3); liga("c3rfc", n >= 4);
+        liga("c3l0", n >= 5); liga("c3l1", n >= 6); liga("c3l2", n >= 8); liga("c3caiu", n >= 10); liga("c3f", n >= 11);
+        texto("c3v1", n >= 7 ? "<span class='ok'>mesma rua: direto</span>" : "");
+        texto("c3v2", n >= 9 ? "<span class='erro'>outra rua: gateway</span>" : "");
+        if (n === 5) t.balao("cel", "aplico a máscara", "");
+        if (n >= 6 && n < 8) { t.no("imp", "ativo"); }
+        if (n === 7) anima(t, [mover("cel"), mover("S", "", function (t) { t.enlace("cel", "S", "ativo"); }), mover("imp", "", function (t) { t.enlace("S", "imp", "ativo"); t.no("imp", "ok"); t.selo("imp", "✓", "ok"); })]);
+        if (n === 9) anima(t, [mover("cel"), mover("S", "", function (t) { t.enlace("cel", "S", "ativo"); }), mover("R", "", function (t) { t.enlace("S", "R", "ativo"); t.balao("R", "porta de saída"); }), mover("I", "", function (t) { t.enlace("R", "I", "ativo"); })]);
+        if (n === 10) { t.enlace("R", "I", "falha"); t.no("I", "falha"); t.enlace("cel", "S", "ativo"); t.enlace("S", "imp", "ativo"); t.no("imp", "ok"); t.selo("imp", "✓", "ok"); }
+      },
+      sair: pararAnim
+    },
+
+    /* 4. Gateway padrão */
+    "cena-04": {
+      montar: function (el) {
+        this.t = casa(el, { rotulo: "A casa: o roteador é o gateway do celular" });
+        el.appendChild(div("", "<p class='aparece' id='c4g' style='margin:.2rem 0'><b>gateway padrão</b> <i lang='en'>default gateway</i> = o IP do roteador na sua rua: a porta de saída</p>" +
+          "<p class='aparece nota' id='c4rfc' style='margin:.1rem 0'>RFC 1122: o que não é da rede local vai para um gateway <strong>na rede local</strong>.</p>"));
+        var b = div("so", "", "c4B"); el.appendChild(b);
+        b.appendChild(div("", "<div class='telas'><div class='aviso-wifi aparece' id='c4aw'><b>Wi-Fi da casa</b>conectado, <span class='erro'>sem Internet</span></div>" +
+          "<div class='tela-celular aparece' id='c4tc'><p style='margin:0 0 .3rem'><em>configurado na mão</em></p><div class='lin on'><span>Endereço IP</span><span>192.168.0.23</span></div><div class='lin on'><span>Máscara</span><span>255.255.255.0</span></div><div class='lin'><span>Roteador</span><span class='erro'>192.168.1.1</span></div></div></div>" +
+          "<p class='aparece' id='c4ok' style='margin:.4rem 0'>impressora <span class='ok'>funciona</span> · Internet <span class='erro'>não</span></p>"));
+        var c = div("so", "", "c4C"); el.appendChild(c);
+        c.appendChild(div("", "<table class='tabela-rotas'><caption>Routes do celular, no NetPractice</caption><tr class='ativo'><td>default</td><td>=&gt;</td><td>192.168.0.1</td></tr></table>" + frase("gateway", "c4f")));
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        liga("c4g", n >= 2 && n < 6); liga("c4rfc", n >= 4 && n < 6);
+        liga("c4B", n >= 6 && n < 11); liga("c4C", n >= 11);
+        liga("c4aw", n >= 6); liga("c4tc", n >= 9); liga("c4ok", n >= 10); liga("c4f", n >= 12);
+        if (n === 1) { t.no("cel", "ativo"); t.balao("cel", "não é vizinho: e agora?"); }
+        if (n >= 2 && n < 6) { t.no("R", "ativo"); t.balao("R", "gateway: 192.168.0.1"); }
+        if (n === 3) anima(t, [mover("cel"), mover("S", "", function (t) { t.enlace("cel", "S", "ativo"); }), mover("R", "", function (t) { t.enlace("S", "R", "ativo"); })]);
+        if (n === 5) { t.enlace("cel", "S", "ativo"); t.enlace("S", "R", "ativo"); t.balao("cel", "192.168.0.0/24"); t.balao("R", "192.168.0.1: vizinho"); }
+        if (n >= 6 && n < 9) { t.enlace("cel", "S", "ativo"); t.enlace("S", "imp", "ativo"); t.no("imp", "ok"); t.selo("imp", "✓", "ok"); }
+        if (n >= 8 && n < 9) { t.enlace("R", "I", "falha"); t.balao("R", "a saída falhou", "falha"); }
+        if (n >= 9 && n < 11) { t.enlace("cel", "S", "ativo"); t.enlace("S", "imp", "ativo"); t.no("imp", "ok"); t.selo("imp", "✓", "ok"); t.balao("R", "192.168.1.1? não sou eu", "falha"); t.enlace("S", "R", "falha"); }
+        if (n >= 11) { t.no("R", "ativo"); t.balao("R", "next hop da default"); t.enlace("cel", "S", "ativo"); t.enlace("S", "R", "ativo"); }
+      },
+      sair: pararAnim
+    },
+
+    /* 5. Switch e roteador */
+    "cena-05": {
+      montar: function (el) {
+        var d = div("cena-dupla igual so", "", "c5AB"); el.appendChild(d);
+        var esq = div(""); d.appendChild(esq);
+        esq.appendChild(div("", "<p style='margin:0'><b>switch</b> <i lang='en'>switch</i></p>"));
+        var bx = div(""); esq.appendChild(bx);
+        this.s = T.criar(bx, { largura: 300, altura: 262, rotulo: "TV, videogame e TV box num switch atrás da estante",
+          nos: [{ id: "tv", tipo: "host", nome: "TV", x: 62, y: 20, sub: ".31" }, { id: "vg", tipo: "host", nome: "videogame", x: 62, y: 105, sub: ".33" },
+                { id: "tb", tipo: "host", nome: "TV box", x: 62, y: 190, sub: ".34" }, { id: "S", tipo: "switch", nome: "switch", x: 220, y: 105, balao: "abaixo" }],
+          enlaces: [["tv", "S"], ["vg", "S"], ["tb", "S"]] });
+        esq.appendChild(div("", "<p class='cartao-casa aparece' id='c5fl'><b>na sua casa</b>um filtro de linha: mais tomadas, o mesmo circuito</p>" +
+          "<p class='aparece' id='c5np' style='margin:.2rem 0'><span class='caixa'>NetPractice</span>sem nenhum campo de IP</p>"));
+        var dir = div("aparece", "", "c5dir"); d.appendChild(dir);
+        dir.appendChild(div("", "<p style='margin:0'><b>roteador</b> <i lang='en'>router</i></p>"));
+        var bx2 = div(""); dir.appendChild(bx2);
+        this.r = T.criar(bx2, { largura: 340, altura: 175, rotulo: "Um roteador entre duas redes",
+          nos: [{ id: "A", tipo: "host", nome: "rede A", x: 78, y: 95, sub: "192.168.0.0/24" }, { id: "R", tipo: "router", nome: "roteador", x: 185, y: 95, sub: "", balao: "acima" },
+                { id: "B", tipo: "host", nome: "rede B", x: 282, y: 95, sub: "10.8.0.0/24" }],
+          enlaces: [["A", "R"], ["R", "B"]] });
+        dir.appendChild(div("", "<table class='tabela-rotas aparece' id='c5rt'><caption>Routes</caption><tr><td>10.8.0.0/24</td><td>=&gt;</td><td>saída B</td></tr><tr><td>default</td><td>=&gt;</td><td>operadora</td></tr></table>"));
+        el.appendChild(div("aparece", "<p class='cartao-casa' style='margin:.4rem 0 0'><b>a caixinha do Wi-Fi</b>portas e Wi-Fi = switch; a parte que fala com a operadora = roteador</p>", "c5cx"));
+        el.appendChild(div("so", "<div class='cena-dupla igual'>" + frase("switch", "c5f1") + frase("roteador", "c5f2") + "</div>", "c5C"));
+      },
+      passo: function (n) {
+        var s = this.s, r = this.r; s.limpar(); r.limpar();
+        liga("c5AB", n < 11); liga("c5C", n >= 11); liga("c5f1", n >= 11); liga("c5f2", n >= 11);
+        liga("c5fl", n >= 2); liga("c5np", n >= 6); liga("c5dir", n >= 7); liga("c5rt", n >= 9); liga("c5cx", n >= 10 && n < 11);
+        if (n >= 1) ["tv", "vg", "tb"].forEach(function (h) { s.enlace(h, "S", n >= 3 ? "ativo" : ""); });
+        if (n === 3) s.balao("S", "uma rua só: 192.168.0.0/24");
+        if (n === 4) s.balao("S", "não olho o IP");
+        if (n === 5) { s.balao("S", "entrego pelo MAC"); s.pacote("vg"); }
+        if (n >= 8) r.balao("R", "uma interface (e um IP) em cada rede");
+        if (n >= 9) { r.no("R", "ativo"); r.balao("R", "leio o destino, consulto Routes"); r.enlace("A", "R", "ativo"); r.enlace("R", "B", "ativo"); }
+      }
+    },
+
+    /* 6. OSI */
+    "cena-06": {
+      montar: function (el) {
+        var d = div("cena-dupla"); el.appendChild(d);
+        var esq = div(""); d.appendChild(esq);
+        this.o = NP.Osi.criar(esq, { exemplos: false });
+        d.appendChild(div("", "<p class='aparece' id='c6t' style='margin:0'><b>OSI</b>: Open Systems Interconnection, da ISO (ISO/IEC 7498-1)</p>" +
+          "<p class='aparece' id='c6c' style='margin:.3rem 0'>7 camadas; cada uma usa o serviço da de baixo</p>" +
+          "<p class='aparece' id='c6p' style='font-size:1.15rem;margin:.6rem 0'>▶ play num vídeo na smart TV</p>" +
+          "<div class='aparece' id='c6m'><p class='nota' style='margin:.3rem 0 0'>de baixo para cima, uma frase inventada:</p><p class='mnemonico'><b>F</b>iz <b>E</b>m <b>R</b>ede <b>T</b>este <b>S</b>em <b>A</b>juda <b>A</b>lguma</p>" +
+          "<p class='nota' style='margin:0'>física, enlace, rede, transporte, sessão, apresentação, aplicação</p></div>" +
+          "<p class='cartao-casa aparece' id='c6np'><b>no NetPractice</b>camada 3: IP, máscara e rotas</p>"));
+        el.appendChild(div("so", frase("osi", "c6f"), "c6C"));
+      },
+      passo: function (n) {
+        var e = { ver: [], exemplos: n >= 3, marca: {} };
+        if (n >= 1 && n < 3) e.ver = n >= 2 ? "todas" : [];
+        if (n >= 3 && n < 11) { var topo = 7 - Math.max(0, n - 4); e.ver = []; for (var k = 7; k >= Math.max(1, topo); k--) e.ver.push(k); if (n >= 4) e.foco = Math.max(1, topo); if (n === 3) e.ver = []; }
+        if (n >= 11) { e.ver = "todas"; e.exemplos = n < 12; }
+        if (n >= 12) { e.focos = [3]; e.marca = { 3: "NetPractice", 2: "switch", 1: "fios" }; }
+        this.o.estado(e);
+        liga("c6t", n >= 1); liga("c6c", n >= 2); liga("c6p", n >= 3); liga("c6m", n >= 11); liga("c6np", n >= 12);
+        liga("c6C", n >= 13); liga("c6f", n >= 13);
+      }
+    },
+
+    /* 7. OSI e TCP/IP */
+    "cena-07": {
+      montar: function (el) {
+        var a = div("so", "", "c7A"); el.appendChild(a);
+        var d = div("cena-dupla"); a.appendChild(d);
+        var esq = div(""); d.appendChild(esq);
+        this.o = NP.Osi.criar(esq, { exemplos: false, tcpip: true });
+        d.appendChild(div("", "<p class='aparece' id='c7r' style='margin:0'><b>OSI</b>: modelo de referência, 7 camadas</p>" +
+          "<p class='aparece' id='c7t' style='margin:.3rem 0'><b>TCP/IP</b>: o modelo da Internet, 4 camadas (RFC 1122)</p>" +
+          "<p class='cartao-casa aparece' id='c7np'><b>a resposta honesta</b>os dois descrevem a mesma coisa; o NetPractice é a camada 3 do OSI = camada Internet do TCP/IP</p>"));
+        var b = div("so", "", "c7B"); el.appendChild(b);
+        b.appendChild(div("", "<p style='margin:0 0 .4rem'><em>Encapsulamento: um envelope por camada</em></p><div class='envelopes'>" +
+          "<div class='envelope' id='c7e2'><span class='rot'>enlace (2): MAC do celular → MAC do roteador</span>" +
+          "<div class='envelope' id='c7e3'><span class='rot'>rede (3), IP: 192.168.0.23 → 198.51.100.7</span>" +
+          "<div class='envelope' id='c7e4'><span class='rot'>transporte (4), TCP: porta 443, pedaço 17</span>" +
+          "<div class='envelope' id='c7e7'><span class='rot'>aplicação (7)</span>um pedaço do vídeo</div></div></div></div></div>" +
+          "<p class='aparece' id='c7ab' style='margin:.5rem 0'>O roteador abre só até o envelope do <strong>IP</strong>, lê o destino e põe um envelope de enlace novo para o próximo trecho.</p>"));
+      },
+      passo: function (n) {
+        liga("c7A", n < 8); liga("c7B", n >= 8);
+        var ordem = ["enlace", "internet", "transporte", "aplicacao"], camadas = { enlace: [1, 2], internet: [3], transporte: [4], aplicacao: [5, 6, 7] };
+        var e = { ver: "todas", tcpip: n >= 2, tcpipVer: [], marca: {} };
+        if (n >= 3 && n <= 6) { e.tcpipVer = ordem.slice(0, n - 2); e.tcpipFoco = ordem[n - 3]; e.focos = camadas[ordem[n - 3]]; }
+        if (n >= 7) { e.tcpipVer = ordem; e.tcpipFoco = "internet"; e.focos = [3]; e.marca = { 3: "NetPractice" }; }
+        this.o.estado(e);
+        liga("c7r", n >= 1); liga("c7t", n >= 2); liga("c7np", n >= 7);
+        ["c7e7", "c7e4", "c7e3", "c7e2"].forEach(function (id, i) { liga(id, n >= 8); });
+        $("c7e2").classList.toggle("descartado", n >= 10); $("c7e3").classList.toggle("aberto", n >= 10);
+        liga("c7ab", n >= 10);
+      }
+    },
+
+    /* 8. Tudo junto */
+    "cena-08": {
+      montar: function (el) {
+        this.t = casa(el, { servidor: true, rotulo: "O celular abre um site: casa, Internet e servidor" });
+        el.appendChild(div("chips", "<span id='c8k0'>IP, máscara e gateway</span><span id='c8k1'>máscara: não é vizinho</span><span id='c8k2'>gateway</span>" +
+          "<span id='c8k3'>switch e MAC (camada 2)</span><span id='c8k4'>roteador e rotas (camada 3)</span><span id='c8k5'>ida e volta</span>"));
+      },
+      passo: function (n) {
+        var t = this.t; t.limpar();
+        var ks = ["c8k0", "c8k1", "c8k2", "c8k3", "c8k4", "c8k5"];
+        var ate = [0, 0, 0, 1, 2, 3, 4, 5, 5][n] ; // último chip aceso em cada passo
+        ks.forEach(function (k, i) { liga(k, n >= 1 && (i <= ate || n >= 8)); $(k).classList.toggle("foco", n < 8 && i === ate && n >= 1); });
+        if (n === 1) { t.no("cel", "ativo"); t.balao("cel", "192.168.0.23/24, gateway .1"); }
+        if (n === 2) t.balao("cel", "abrir 198.51.100.7");
+        if (n === 3) { t.no("cel", "ativo"); t.balao("cel", "198.51.100.7 não é vizinho"); }
+        if (n === 4) anima(t, [mover("cel"), mover("S", "", function (t) { t.enlace("cel", "S", "ativo"); }), mover("R", "", function (t) { t.enlace("S", "R", "ativo"); t.balao("R", "gateway"); })]);
+        if (n === 5) { t.enlace("cel", "S", "ativo"); t.pacote("S"); t.balao("S", "entrego pelo MAC"); }
+        if (n === 6) { t.enlace("cel", "S", "ativo"); t.enlace("S", "R", "ativo"); anima(t, [mover("R", "", function (t) { t.balao("R", "consulto Routes"); }), mover("I", "", function (t) { t.enlace("R", "I", "ativo"); }), mover("SRV", "", function (t) { t.enlace("I", "SRV", "ativo"); t.no("SRV", "ok"); })]); }
+        if (n === 7) { t.enlace("cel", "S", "ativo"); t.enlace("S", "R", "ativo"); t.enlace("R", "I", "ativo"); t.enlace("I", "SRV", "ativo");
+          anima(t, [mover("SRV", "volta"), mover("I", "volta"), mover("R", "volta"), mover("S", "volta"), mover("cel", "volta", function (t) { t.selo("cel", "✓", "ok"); t.no("cel", "ok"); })]); }
+        if (n >= 8) { ["cel", "SRV"].forEach(function (x) { t.no(x, "ok"); }); t.selo("cel", "✓", "ok"); t.enlace("cel", "S", "ativo"); t.enlace("S", "R", "ativo"); t.enlace("R", "I", "ativo"); t.enlace("I", "SRV", "ativo"); }
+      },
+      sair: pararAnim
+    },
+
+    /* 9. Como responder na defesa */
+    "cena-09": {
+      montar: function (el) {
+        el.appendChild(div("", "<p class='aparece' id='c9t' style='font-size:1.15rem;margin:0 0 .5rem'><em>Treino: um conceito, em voz alta</em></p>" +
+          "<div class='receita aparece' id='c9r'><div id='c9p0'><b>1. O que é</b>uma frase</div><div id='c9p1'><b>2. Na sua casa</b>o exemplo</div><div id='c9p2'><b>3. No NetPractice</b>aponte o campo</div></div>" +
+          "<div class='aparece' id='c9rel'><div class='relogio-demo' id='c9rd'><span></span></div><p class='nota' style='margin:0'>30 segundos, nem mais</p></div>" +
+          "<p class='cartao-casa aparece' id='c9n'><b>não sabe?</b>diga o que sabe e mostre na tela: o campo Mask, a linha default</p>" +
+          "<p class='aparece' id='c9a' style='margin:.4rem 0'>↓ arguição abaixo do vídeo · folha <a href='../../reference/explicar-30s.html'>para imprimir</a></p>" +
+          "<p class='aparece' id='c9en' style='margin:.4rem 0'><span class='caixa'>README</span>em inglês, com as suas palavras: <i lang='en'>TCP/IP addressing, subnet mask, default gateway, routers and switches, OSI layers</i></p>"));
+      },
+      passo: function (n) {
+        liga("c9t", n >= 1); liga("c9r", n >= 2); liga("c9p0", n >= 2); liga("c9p1", n >= 2); liga("c9p2", n >= 2);
+        liga("c9rel", n >= 3); liga("c9rd", n === 3); liga("c9n", n >= 4); liga("c9a", n >= 5); liga("c9en", n >= 7);
+      }
+    }
+  };
+
+  NP.Player.iniciar({
+    raiz: $("player"), roteiro: "roteiro.json", cues: "cues.json", visuais: visuais,
+    transcricao: $("transcricao"), painel: $("painel"), glossario: $("glossario")
+  }).then(function (api) { window.NPAula = api; });
+  NP.Arguicao.criar($("arguicao"), {
+    conceitos: NP.Conceitos,
+    aoRever: function (c) { if (window.NPAula && c.cena != null) { window.NPAula.irPara(c.cena, 0, false); $("player").scrollIntoView({ behavior: "smooth" }); } }
+  });
+})();
+</script>
+</body>
+</html>

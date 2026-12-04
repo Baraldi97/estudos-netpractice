@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como explicar em 30 segundos: os conceitos da defesa</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .folha { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.6rem; }
+  .folha article { break-inside: avoid; border-top: 2px solid var(--fg); padding-top: .3rem; }
+  .folha h3 { margin: .1rem 0 .2rem; font-size: 1.05rem; }
+  .folha h3 i { font-weight: 400; color: var(--muted); font-size: .85rem; margin-left: .3rem; }
+  .folha p { margin: .15rem 0; font-size: .95rem; max-width: none; }
+  .folha .parte { font-style: italic; color: var(--muted); margin-right: .3rem; }
+  .folha .mais { font-size: .88rem; color: var(--muted); }
+  .osi-ref { border-collapse: collapse; font-size: .92rem; }
+  .osi-ref td, .osi-ref th { border-bottom: 1px solid var(--rule); padding: .15rem .55rem; text-align: left; vertical-align: top; }
+  .osi-ref th { font-weight: 400; font-style: italic; color: var(--muted); }
+  .osi-ref td.tcp { border-left: 1px dashed var(--muted); text-align: center; vertical-align: middle; }
+  .osi-ref tr.np td { background: var(--bg-2); font-weight: 600; }
+  .vocab { columns: 2; font-size: .92rem; padding-left: 1.1rem; }
+  @media (max-width: 760px) { .folha { grid-template-columns: 1fr; } .vocab { columns: 1; } }
+  @media print {
+    @page { margin: 9mm; }
+    h2.so-tela { display: none; } h2 { font-size: 10.5pt !important; margin: .3rem 0 .1rem !important; }
+    main { padding: 0; max-width: none; }
+    nav.topo, .nao-imprime { display: none !important; }
+    h1 { font-size: 15pt; margin: 0; } h2 { font-size: 12pt; margin: .5rem 0 .2rem; }
+    .sub { font-size: 9pt; margin: 0 0 .3rem; }
+    .folha { grid-template-columns: 1fr 1fr 1fr; gap: .25rem .8rem; } .folha p, .osi-ref, .vocab, .nota, .sub { font-size: 7pt; line-height: 1.22; } .folha h3 { font-size: 8.6pt; }
+    .folha article { padding-top: .15rem; } .folha p { margin: .08rem 0; } .vocab { columns: 3; margin: .2rem 0; }
+    .osi-ref td, .osi-ref th { padding: .05rem .4rem; }
+    .folha .mais { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="topo"><a href="../../../index.html">NetPractice · início</a><span>Referência · Aula 0005</span></nav>
+  <h1>Como explicar em 30 segundos</h1>
+  <p class="sub">Os conceitos que o README precisa citar (subject v6.3, cap. VI, p. 13) e que você pode ter de explicar na defesa. Receita para cada um: <b>o que é</b> · <b>na sua casa</b> · <b>no NetPractice</b>. Aponte para o campo na tela enquanto fala.</p>
+
+  <div class="nao-imprime">
+    <h2>Arguição</h2>
+    <p class="texto">Fale em voz alta, sem olhar a folha. O cronômetro dá 30 segundos; depois, confira as três partes. O resultado fica salvo neste navegador e é o mesmo da <a href="../lessons/0005-conceitos-da-defesa/">Aula 0005</a>. Para imprimir só a folha, use o menu do navegador: a arguição some da impressão.</p>
+    <section id="arguicao"></section>
+  </div>
+
+  <h2 class="so-tela">A folha</h2>
+  <section class="folha" id="folha"></section>
+
+  <h2>OSI e TCP/IP</h2>
+  <table class="osi-ref">
+    <tr><th>OSI</th><th>em inglês</th><th>o que faz (play na smart TV)</th><th>TCP/IP</th></tr>
+    <tr><td>7 Aplicação</td><td lang="en">Application</td><td>o app de vídeo pede o arquivo</td><td class="tcp" rowspan="3">Aplicação</td></tr>
+    <tr><td>6 Apresentação</td><td lang="en">Presentation</td><td>formato, compressão e criptografia</td></tr>
+    <tr><td>5 Sessão</td><td lang="en">Session</td><td>abre e mantém a conversa</td></tr>
+    <tr><td>4 Transporte</td><td lang="en">Transport</td><td>TCP: pedaços numerados, reenvio; portas</td><td class="tcp">Transporte</td></tr>
+    <tr class="np"><td>3 Rede</td><td lang="en">Network</td><td>IP: origem, destino, rota. <b>O NetPractice mora aqui</b>, com os roteadores</td><td class="tcp">Internet</td></tr>
+    <tr><td>2 Enlace</td><td lang="en">Data link</td><td>Wi-Fi ou cabo, entrega pelo MAC; o switch</td><td class="tcp" rowspan="2">Enlace</td></tr>
+    <tr><td>1 Física</td><td lang="en">Physical</td><td>onda de rádio, sinal elétrico, luz na fibra</td></tr>
+  </table>
+  <p class="nota">Ordem de baixo para cima: <b>F</b>iz <b>E</b>m <b>R</b>ede <b>T</b>este <b>S</b>em <b>A</b>juda <b>A</b>lguma. Encapsulamento: cada camada põe um envelope (cabeçalho) no dado da camada de cima; o roteador abre só até o do IP.</p>
+
+  <h2>Nomes em inglês, para o seu README</h2>
+  <p class="nota">Só os termos. O texto do README é seu, nas suas palavras (subject, cap. VI).</p>
+  <ul class="vocab" id="vocab"></ul>
+
+  <p class="nota">Fontes: RFC 791 (IP), RFC 950 (máscara), RFC 1122 (seção 1.1.3, camadas do TCP/IP; seção 3.3.1.1, gateway na rede local), RFC 1918 (privados), ISO/IEC 7498-1 (OSI). Explicação completa: <a href="../lessons/0005-conceitos-da-defesa/">Aula 0005</a>; rede, broadcast e rotas: <a href="../lessons/0004-defesa-passo-a-passo/">Aula 0004</a>.</p>
+</main>
+<script src="../assets/conceitos.js"></script>
+<script src="../assets/arguicao.js"></script>
+<script>
+(function () {
+  "use strict";
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var folha = document.getElementById("folha"), vocab = document.getElementById("vocab");
+  NP.Conceitos.forEach(function (c) {
+    var a = document.createElement("article");
+    a.innerHTML = "<h3>" + esc(c.nome) + "<i lang='en'>" + esc(c.en) + "</i></h3>" +
+      "<p><span class='parte'>o que é</span>" + esc(c.oque) + "</p>" +
+      "<p><span class='parte'>na sua casa</span>" + esc(c.casa) + "</p>" +
+      "<p><span class='parte'>no NetPractice</span>" + esc(c.np) + "</p>" +
+      "<p class='mais'>Se insistirem: " + esc(c.mais.p) + " " + esc(c.mais.r) + "</p>";
+    folha.appendChild(a);
+    var li = document.createElement("li");
+    li.innerHTML = "<span lang='en'>" + esc(c.en) + "</span>: " + esc(c.nome);
+    vocab.appendChild(li);
+  });
+  NP.Arguicao.criar(document.getElementById("arguicao"), { conceitos: NP.Conceitos, linkCena: function () { return "../lessons/0005-conceitos-da-defesa/"; } });
+})();
+</script>
+</body>
+</html>

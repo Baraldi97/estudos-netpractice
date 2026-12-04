@@ -23,6 +23,13 @@
 - [Livro: Computer Networking: A Top-Down Approach, Kurose e Ross](https://gaia.cs.umass.edu/kurose_ross/index.php)
   Capítulo da camada de rede: endereçamento IPv4, sub-redes, encaminhamento. Usar para: visão de conjunto e a diferença entre encaminhamento e roteamento.
 
+- [RFC 791: Internet Protocol](https://www.rfc-editor.org/rfc/rfc791)
+  A definição do IP e do endereço de 32 bits. Usar para: a frase "o IP é o endereço de uma interface" (Aula 0005, cena 2).
+- [RFC 1122, seções 1.1.3 e 3.3.1.1](https://www.rfc-editor.org/rfc/rfc1122#section-1.1.3)
+  As quatro camadas do TCP/IP (enlace, Internet, transporte, aplicação) e a decisão local ou remota do host, com o gateway na rede local. Usar para: OSI versus TCP/IP e o gateway padrão (Aula 0005, cenas 4 e 7).
+- ISO/IEC 7498-1:1994, Open Systems Interconnection, Basic Reference Model
+  A norma das sete camadas do OSI. Usar para: nome e papel de cada camada (Aula 0005, cena 6). Texto pago na ISO; o Kurose e Ross (cap. 1.5) resume as camadas e o encapsulamento.
+
 ## Sabedoria (Comunidades)
 - Colegas da 42 SP (cluster, Slack do campus, avaliações em par)
   O subject (cap. III) pede revisão por colegas. Usar para: explicar uma solução em voz alta e comparar raciocínios antes da defesa.
