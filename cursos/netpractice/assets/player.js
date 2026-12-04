@@ -85,10 +85,11 @@
     [0.75, 1, 1.25, 1.5, 1.75, 2].forEach(function (v) { var o = el("option", { value: v, text: v + "x" }); if (v === 1) o.selected = true; selVel.appendChild(o); });
     var bCC = el("button", { type: "button", title: "Legenda (C)", text: "CC" });
     var bTema = el("button", { type: "button", title: "Tema claro ou escuro", "aria-label": "Alternar tema claro ou escuro", text: "tema" });
+    var bTela = el("button", { type: "button", class: "bt-tela", title: "Tela cheia (F)", "aria-label": "Tela cheia (F)", "aria-pressed": "false", text: "⛶" });
     var barra = el("div", { class: "barra", role: "slider", "aria-label": "Posição na aula", tabindex: "0" });
     var trilho = el("div", { class: "trilho" }), feito = el("div", { class: "feito" }), cabeca = el("div", { class: "cabeca" });
     barra.appendChild(trilho); barra.appendChild(feito); barra.appendChild(cabeca);
-    var controles = el("div", { class: "controles" }, [bPrev, bPlay, bNext, tempo, el("span", { class: "espaco" }), selVel, bCC, bTema, barra]);
+    var controles = el("div", { class: "controles" }, [bPrev, bPlay, bNext, tempo, el("span", { class: "espaco" }), selVel, bCC, bTema, bTela, barra]);
     var aviso = el("p", { class: "aviso-voz", hidden: "" });
     raiz.appendChild(palco); raiz.appendChild(controles); raiz.appendChild(aviso);
 
@@ -101,6 +102,48 @@
       var novo = escuro ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", novo);
       ls("set", "np-tema", novo);
+    });
+
+    // ---------- Tela cheia ----------
+    // Usa a Fullscreen API quando existe (desktop, Android, iPad). No iPhone,
+    // que só põe vídeo em tela cheia, cai no modo "tela cheia da página":
+    // o player cobre a janela inteira com position: fixed.
+    var doc = document;
+    function elTelaCheia() { return doc.fullscreenElement || doc.webkitFullscreenElement || null; }
+    function emTelaCheia() { return raiz.classList.contains("tela-cheia"); }
+    function marcarTela(on) {
+      raiz.classList.toggle("tela-cheia", on);
+      doc.documentElement.classList.toggle("np-tela-cheia", on);
+      bTela.setAttribute("aria-pressed", on ? "true" : "false");
+      bTela.textContent = on ? "✕" : "⛶";
+      bTela.title = on ? "Sair da tela cheia (F ou Esc)" : "Tela cheia (F)";
+      bTela.setAttribute("aria-label", bTela.title);
+      if (on) palco.scrollTop = 0;
+    }
+    function entrarTela() {
+      var f = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
+      marcarTela(true);
+      if (f) {
+        try {
+          var r = f.call(raiz, { navigationUI: "hide" });
+          if (r && r.catch) r.catch(function () { /* recusado: fica no modo da página */ });
+        } catch (e) { /* idem */ }
+      }
+    }
+    function sairTela() {
+      marcarTela(false);
+      if (elTelaCheia()) {
+        var x = doc.exitFullscreen || doc.webkitExitFullscreen;
+        try { var r = x && x.call(doc); if (r && r.catch) r.catch(function () {}); } catch (e) { /* nada */ }
+      }
+    }
+    function alternarTela() { if (emTelaCheia()) sairTela(); else entrarTela(); }
+    bTela.addEventListener("click", alternarTela);
+    ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+      doc.addEventListener(ev, function () {
+        // saiu pelo Esc ou pelo gesto do sistema: desliga o modo também
+        if (!elTelaCheia() && emTelaCheia()) marcarTela(false);
+      });
     });
 
     function montarCenas() {
@@ -393,6 +436,8 @@
       } else if (e.key === "ArrowRight" && !emParada) { e.preventDefault(); irPara(idx + 1, 0, tocando); }
       else if (e.key === "ArrowLeft" && !emParada) { e.preventDefault(); irPara(idx - 1, 0, tocando); }
       else if (e.key === "c" || e.key === "C") { legendaOn = !legendaOn; ls("set", "np-legenda", legendaOn); atualizarCC(); }
+      else if (e.key === "f" || e.key === "F") { e.preventDefault(); alternarTela(); }
+      else if (e.key === "Escape" && emTelaCheia() && !elTelaCheia()) sairTela();
     });
 
     // ---------- Transcrição e painel ----------

@@ -413,3 +413,106 @@ table.analogia tr.aparece.on { opacity: 1; }
 .tela-celular .lin span:last-child { font-family: var(--mono); }
 .tela-celular .lin.on { background: var(--bg-2); }
 .tela-celular .lin.on span:last-child { color: var(--rede); font-weight: 600; }
+
+/* ---------- Torre OSI (osi.js) ---------- */
+.osi { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 0; gap: 3px .5rem; max-width: 40rem; transition: grid-template-columns .4s; }
+.osi.com-tcp { grid-template-columns: 1.6rem minmax(0, 1fr) 7.5rem; }
+.osi-cab { font-style: italic; color: var(--muted); font-size: .85rem; }
+.osi-cab-tcp, .osi-tcp { overflow: hidden; opacity: 0; transition: opacity .4s; }
+.osi.com-tcp .osi-cab-tcp { opacity: 1; }
+.osi-num, .osi-cam { opacity: .18; transition: opacity .4s, background .4s, border-color .4s; }
+.osi-num.on, .osi-cam.on { opacity: 1; }
+.osi-num { font-family: var(--mono); text-align: right; padding: .25rem 0; color: var(--muted); }
+.osi-cam { border: 1px solid var(--rule); border-left: 4px solid var(--rule); border-radius: 3px; padding: .2rem .6rem; line-height: 1.3; }
+.osi-cam i { color: var(--muted); font-size: .85rem; }
+.osi-ex { display: none; font-size: .9rem; }
+.osi.com-ex .osi-ex { display: block; }
+.osi-cam.foco { border-left-color: var(--rede); background: var(--bg-2); }
+.osi-num.foco { color: var(--rede); font-weight: 600; }
+.osi-marca:not(:empty) { display: inline-block; margin-left: .4rem; font-size: .8rem; border: 1px solid var(--rede); color: var(--rede); border-radius: 3px; padding: 0 .35rem; }
+.osi-tcp { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--muted); border-radius: 3px; text-align: center; font-size: .92rem; }
+.osi.com-tcp .osi-tcp.on { opacity: 1; }
+.osi-tcp.foco { border: 2px solid var(--rede); color: var(--rede); background: var(--bg-2); }
+@media (max-width: 560px) { .osi.com-tcp { grid-template-columns: 1.3rem minmax(0, 1fr) 5.2rem; } .osi-cam i { display: none; } .osi-tcp { font-size: .8rem; } }
+
+/* ---------- Envelopes (encapsulamento) ---------- */
+.envelopes { display: flex; flex-direction: column; gap: .3rem; max-width: 34rem; }
+.envelope { border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .5rem .4rem; opacity: .15; transition: opacity .4s, border-color .4s; }
+.envelope.on { opacity: 1; }
+.envelope.aberto { border-color: var(--rede); border-width: 2px; }
+.envelope > .rot { font-size: .82rem; color: var(--muted); font-style: italic; display: block; margin-bottom: .2rem; }
+
+/* ---------- Cartões de conceito e receita ---------- */
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .5rem; max-width: 46rem; }
+.cartoes > div { border: 1px solid var(--rule); border-radius: 4px; padding: .4rem .6rem; }
+.cartoes > div i { display: block; color: var(--muted); font-size: .85rem; }
+.receita { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; max-width: 46rem; }
+.receita > div { border-top: 3px solid var(--fg); padding: .3rem .4rem; }
+.receita > div b { display: block; font-size: 1.05rem; }
+.receita > div.on { border-top-color: var(--rede); }
+@media (max-width: 560px) { .receita { grid-template-columns: 1fr; } }
+.frase30 { border: 1px solid var(--fg); border-radius: 6px; padding: .5rem .8rem; max-width: 40rem; }
+.frase30 > p { margin: .2rem 0; }
+.frase30 .t { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.frase30 .parte { font-style: italic; color: var(--muted); margin-right: .3rem; }
+
+/* ---------- Arguição (arguicao.js) ---------- */
+.arguicao { border: 1px solid var(--fg); border-radius: 6px; padding: .8rem 1rem; max-width: 44rem; }
+.arguicao .controles { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .4rem 0; }
+.arguicao .pergunta-arg { font-size: 1.2rem; margin: .6rem 0 .3rem; }
+.arguicao .relogio { height: 6px; background: var(--bg-2); border-radius: 3px; overflow: hidden; max-width: 30rem; }
+.arguicao .relogio > span { display: block; height: 100%; width: 100%; background: var(--rede); transition: width .25s linear; }
+.arguicao .relogio.fim > span { background: var(--erro); }
+.arguicao .seg { font-family: var(--mono); color: var(--muted); }
+.arguicao .modelo dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .8rem; margin: .4rem 0; }
+.arguicao .modelo dt { font-style: italic; color: var(--muted); }
+.arguicao .modelo dd { margin: 0; }
+.arguicao .modelo label { display: block; margin: .15rem 0; }
+.arguicao table { border-collapse: collapse; font-size: .92rem; margin-top: .5rem; }
+.arguicao td, .arguicao th { padding: .15rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; }
+.arguicao th { font-weight: 400; font-style: italic; color: var(--muted); }
+@media (max-width: 560px) { .arguicao .modelo dl { grid-template-columns: 1fr; } }
+@media print { .arguicao, .nao-imprime { display: none !important; } }
+
+/* ---------- Tela cheia do player ---------- */
+html.np-tela-cheia, html.np-tela-cheia body { overflow: hidden; }
+.player.tela-cheia {
+  position: fixed; inset: 0; z-index: 1000; margin: 0; border: 0;
+  width: 100vw; height: 100vh; height: 100dvh;
+  background: var(--bg); display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.player.tela-cheia:fullscreen { width: 100%; height: 100%; }
+.player.tela-cheia::backdrop { background: var(--bg); }
+.player.tela-cheia .palco {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 1rem clamp(12px, 3vw, 48px) .8rem; width: 100%; max-width: 78rem; margin: 0 auto; box-sizing: border-box;
+}
+.player.tela-cheia .palco > * { flex-shrink: 0; }
+.player.tela-cheia .palco .visual { flex: 1 0 auto; min-height: 0; justify-content: safe center; }
+.player.tela-cheia .legenda { max-width: 56rem; font-size: clamp(1rem, .9rem + .5vw, 1.35rem); }
+.player.tela-cheia .topo-svg { max-height: 52vh; }
+.player.tela-cheia .controles {
+  flex: 0 0 auto; padding: .45rem clamp(12px, 3vw, 48px); width: 100%; max-width: 78rem; margin: 0 auto; box-sizing: border-box;
+}
+.player.tela-cheia .aviso-voz { display: none; }
+@media (min-width: 1100px) and (min-height: 700px) {
+  .player.tela-cheia .palco { font-size: 1.1rem; }
+}
+/* celular deitado: pouca altura, aproveita a largura */
+@media (orientation: landscape) and (max-height: 520px) {
+  .player.tela-cheia .palco { padding-top: .4rem; padding-bottom: .3rem; }
+  .player.tela-cheia .palco .cena-titulo { margin-bottom: .3rem; font-size: .9rem; }
+  .player.tela-cheia .palco .visual { justify-content: flex-start; }
+  .player.tela-cheia .legenda { min-height: 2.6em; margin-top: .4rem; font-size: 1rem; }
+  .player.tela-cheia .topo-svg { max-height: 62vh; }
+  .player.tela-cheia .controles { flex-wrap: nowrap; padding-top: .25rem; padding-bottom: .25rem; gap: .35rem; }
+  .player.tela-cheia .controles .barra { flex: 1 1 auto; flex-basis: auto; min-width: 6rem; }
+  .player.tela-cheia .controles .tempo { min-width: 0; }
+  .player.tela-cheia .controles .espaco { display: none; }
+}
+/* celular em pé: controles em duas linhas, legenda mais legível */
+@media (orientation: portrait) and (max-width: 560px) {
+  .player.tela-cheia .palco { padding-left: 12px; padding-right: 12px; }
+  .player.tela-cheia .topo-svg { max-height: 40vh; }
+}
